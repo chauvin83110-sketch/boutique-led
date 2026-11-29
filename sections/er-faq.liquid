@@ -1,3 +1,6 @@
+{%- assign er_delivery_from = '12 jours ouvrés' -%}
+{%- assign er_delivery_to = er_delivery_from -%}
+{%- if product and product.tags contains 'livraison-15j' -%}{%- assign er_delivery_to = '15 jours ouvrés' -%}{%- endif -%}
 <section class="er er-faq">
   <div class="er__inner er-faq__grid">
     <h2 class="er-faq__title">{{ section.settings.title | escape }}</h2>
@@ -5,7 +8,7 @@
       {%- for block in section.blocks -%}
         <details {{ block.shopify_attributes }}>
           <summary>{{ block.settings.question | escape }}</summary>
-          <div class="er-faq__answer">{{ block.settings.answer }}</div>
+          <div class="er-faq__answer">{{ block.settings.answer | replace: er_delivery_from, er_delivery_to }}</div>
         </details>
       {%- endfor -%}
     </div>
@@ -17,7 +20,7 @@
         "@type": "FAQPage",
         "mainEntity": [
           {%- for block in section.blocks -%}
-            { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+            { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | replace: er_delivery_from, er_delivery_to | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ]
       }

@@ -1,3 +1,11 @@
+{%- comment -%} Délai : 15 jours ouvrés pour les produits tagués « livraison-15j » (offre duo). {%- endcomment -%}
+{%- assign er_delivery_max = section.settings.delivery_max -%}
+{%- assign er_delivery_from = section.settings.delivery_max | append: ' jours ouvrés' -%}
+{%- assign er_delivery_to = er_delivery_from -%}
+{%- if product.tags contains 'livraison-15j' -%}
+  {%- assign er_delivery_max = 15 -%}
+  {%- assign er_delivery_to = '15 jours ouvrés' -%}
+{%- endif -%}
 {%- liquid
   assign variant = product.selected_or_first_available_variant
   assign form_id = 'ErBuy-' | append: section.id
@@ -152,7 +160,7 @@
       <ol class="er-timeline" data-er-timeline aria-label="Livraison">
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_1_title | escape }}</strong><span>{{ section.settings.step_1_text | escape }}</span></li>
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_2_title | escape }}</strong><span>{{ section.settings.step_2_text | escape }}</span></li>
-        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ section.settings.delivery_max }}">{{ section.settings.step_3_title | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
+        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}">{{ section.settings.step_3_title | replace: er_delivery_from, er_delivery_to | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
       </ol>
       {%- if section.settings.delivery_dates -%}
       <script>
@@ -173,7 +181,7 @@
           {%- if block.type == 'detail' -%}
             <details class="er-accordion" {{ block.shopify_attributes }}>
               <summary>{{ block.settings.title | escape }}</summary>
-              <div class="er-accordion__body">{{ block.settings.text }}</div>
+              <div class="er-accordion__body">{{ block.settings.text | replace: er_delivery_from, er_delivery_to }}</div>
             </details>
           {%- endif -%}
         {%- endfor -%}
