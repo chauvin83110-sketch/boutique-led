@@ -16,7 +16,7 @@
       <div class="er-gallery__track" data-er-gallery-track tabindex="0" aria-label="Photos du masque">
         {%- if product.media.size > 0 -%}
           {%- for media in product.media -%}
-            <div class="er-gallery__slide">
+            <div class="er-gallery__slide" data-media-id="{{ media.id }}">
               {%- if forloop.first -%}
                 {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 800px) 50vw, 100vw', widths: '400, 600, 800, 1100, 1400', alt: media.alt }}
               {%- else -%}
@@ -49,7 +49,7 @@
         <p class="er-buy__promise">{{ section.settings.promise | escape }}</p>
       {%- endif -%}
       <p class="er-buy__price">
-        <strong>{{ price_text }}</strong>
+        <strong data-er-price>{{ price_text }}</strong>
         <span>{{ section.settings.price_note | escape }}</span>
       </p>
 
@@ -78,8 +78,28 @@
         </ul>
       </div>
 
+      {%- unless product.has_only_default_variant -%}
+        <div class="er-variants" data-er-variants>
+          {%- for option in product.options_with_values -%}
+            <fieldset class="er-variants__group">
+              <legend>{{ option.name | escape }} : <span data-er-option-label="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></legend>
+              <div class="er-variants__pills">
+                {%- for value in option.values -%}
+                  {%- assign v = value | downcase -%}
+                  <label class="er-variants__pill">
+                    <input type="radio" name="er-option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" data-er-option="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}>
+                    <span>{%- if v == 'noir' or v == 'blanc' -%}<i class="er-variants__dot er-variants__dot--{{ v }}" aria-hidden="true"></i>{%- endif -%}{{ value | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+          <script type="application/json" data-er-variants-json>{{ product.variants | json }}</script>
+        </div>
+      {%- endunless -%}
+
       {%- form 'product', product, id: form_id, class: 'er-buy__form' -%}
-        <input type="hidden" name="id" value="{{ variant.id }}">
+        <input type="hidden" name="id" value="{{ variant.id }}" data-er-variant-id>
         <input type="hidden" name="quantity" value="1">
         <button type="submit" class="er-button er-button--full" data-er-buy-button {% unless variant.available %}disabled{% endunless %}>
           {%- if variant.available -%}
@@ -89,6 +109,37 @@
           {%- endif -%}
         </button>
       {%- endform -%}
+      {%- unless product.has_only_default_variant -%}
+      <script>
+        (function () {
+          var root = document.querySelector('[data-er-variants]');
+          if (!root) return;
+          var variants = JSON.parse(root.querySelector('[data-er-variants-json]').textContent);
+          var section = root.closest('[data-er-product]');
+          var idInput = section.querySelector('[data-er-variant-id]');
+          var priceEl = section.querySelector('[data-er-price]');
+          var btn = section.querySelector('[data-er-buy-button]');
+          var label = btn ? btn.textContent.split('·')[0].trim() : '';
+          function fmt(c) { var e = Math.floor(c / 100), r = c % 100; return e + (r ? ',' + ('0' + r).slice(-2) : '') + ' €'; }
+          root.addEventListener('change', function () {
+            var sel = [].map.call(root.querySelectorAll('fieldset'), function (f) { var i = f.querySelector('input:checked'); return i ? i.value : null; });
+            sel.forEach(function (v, i) { var l = root.querySelector('[data-er-option-label="' + i + '"]'); if (l) l.textContent = v; });
+            var v = variants.find(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); });
+            if (!v) return;
+            idInput.value = v.id;
+            if (priceEl) priceEl.textContent = fmt(v.price);
+            if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + fmt(v.price) : 'Bientôt disponible'; }
+            var u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
+            if (v.featured_media) {
+              var slide = section.querySelector('[data-media-id="' + v.featured_media.id + '"]');
+              var track = section.querySelector('[data-er-gallery-track]');
+              if (slide && track) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+            }
+          });
+        })();
+      </script>
+      {%- endunless -%}
+
 
       {%- if section.settings.show_payments and shop.enabled_payment_types.size > 0 -%}
         <ul class="er-buy__payments" aria-label="Moyens de paiement acceptés">
