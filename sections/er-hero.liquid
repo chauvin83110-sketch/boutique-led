@@ -1,7 +1,11 @@
 {%- liquid
   assign product_url = routes.all_products_collection_url
+  assign hero_image = section.settings.image
   if section.settings.product != blank
     assign product_url = section.settings.product.url
+    if hero_image == blank
+      assign hero_image = section.settings.product.media[1].preview_image | default: section.settings.product.featured_image
+    endif
   endif
 -%}
 <section class="er er-hero" aria-labelledby="ErHeroTitle-{{ section.id }}">
@@ -27,8 +31,8 @@
       </ul>
     </div>
     <div class="er-hero__media">
-      {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 800px) 45vw, 90vw', widths: '400, 700, 1000, 1400', alt: section.settings.image.alt }}
+      {%- if hero_image != blank -%}
+        {{ hero_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 800px) 45vw, 90vw', widths: '400, 700, 1000, 1400', alt: hero_image.alt }}
       {%- else -%}
         <div class="er-hero__empty">
           <img src="{{ 'eclat-rubis-icone.svg' | asset_url }}" alt="" width="84" height="84">

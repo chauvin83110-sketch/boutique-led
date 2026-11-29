@@ -159,19 +159,31 @@
       });
     }
 
-    /* Apparitions au défilement, regroupées pour rester légères. */
+    /* Apparitions au défilement. On s'appuie sur IntersectionObserver (natif, fiable sur
+       tous les téléphones, y compris les navigateurs d'Instagram et TikTok) et non sur
+       ScrollTrigger : un texte ne doit jamais rester invisible. */
+    function onVisible(els, cb) {
+      els = Array.prototype.slice.call(els);
+      if (!els.length) return;
+      if (!('IntersectionObserver' in window)) { cb(els); return; }
+      var io = new IntersectionObserver(function (entries) {
+        var batch = [];
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { batch.push(e.target); io.unobserve(e.target); }
+        });
+        if (batch.length) cb(batch);
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
     function initReveals() {
       var targets = Array.prototype.filter.call(document.querySelectorAll('[data-er-reveal]'), function (el) {
         return !el.closest('.er-hero');
       });
       if (!targets.length) return;
       gsap.set(targets, { opacity: 0, y: 20 });
-      ScrollTrigger.batch(targets, {
-        start: 'top 85%',
-        once: true,
-        onEnter: function (batch) {
-          gsap.to(batch, { opacity: 1, y: 0, duration: D.std, ease: EASE, stagger: 0.08, overwrite: true });
-        }
+      onVisible(targets, function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: D.std, ease: EASE, stagger: 0.08, overwrite: true });
       });
     }
 
@@ -181,12 +193,14 @@
         var end = parseFloat(el.getAttribute('data-er-count'));
         var obj = { v: 0 };
         el.textContent = '0';
-        gsap.to(obj, {
-          v: end,
-          duration: D.slow,
-          ease: 'power1.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-          onUpdate: function () { el.textContent = Math.round(obj.v); }
+        onVisible([el], function () {
+          gsap.to(obj, {
+            v: end,
+            duration: D.slow,
+            ease: 'power1.out',
+            onUpdate: function () { el.textContent = Math.round(obj.v); },
+            onComplete: function () { el.textContent = el.getAttribute('data-er-count'); }
+          });
         });
       });
     }
@@ -202,14 +216,15 @@
         gsap.set(arc, { strokeDasharray: len, strokeDashoffset: len });
 
         if (!isDesktop) {
-          gsap.to(arc, {
-            strokeDashoffset: 0,
-            duration: D.slow * 1.5,
-            ease: 'power1.inOut',
-            scrollTrigger: { trigger: section, start: 'top 70%', once: true },
-            onUpdate: function () {
-              if (minutes) minutes.textContent = Math.round(this.progress() * 10);
-            }
+          onVisible([section], function () {
+            gsap.to(arc, {
+              strokeDashoffset: 0,
+              duration: D.slow * 1.5,
+              ease: 'power1.inOut',
+              onUpdate: function () {
+                if (minutes) minutes.textContent = Math.round(this.progress() * 10);
+              }
+            });
           });
           return;
         }
@@ -244,13 +259,8 @@
         var items = list.children;
         if (!items.length) return;
         gsap.set(items, { opacity: 0, y: 14 });
-        ScrollTrigger.create({
-          trigger: list,
-          start: 'top 88%',
-          once: true,
-          onEnter: function () {
-            gsap.to(items, { opacity: 1, y: 0, duration: D.std, ease: EASE, stagger: 0.07, clearProps: 'transform' });
-          }
+        onVisible([list], function () {
+          gsap.to(items, { opacity: 1, y: 0, duration: D.std, ease: EASE, stagger: 0.07, clearProps: 'transform' });
         });
       });
     }
@@ -261,9 +271,11 @@
         var dots = tl.querySelectorAll('.er-timeline__dot');
         tl.style.setProperty('--er-tl', 0);
         gsap.set(dots, { scale: 0.4, opacity: 0 });
-        var t = gsap.timeline({ scrollTrigger: { trigger: tl, start: 'top 90%', once: true } });
-        t.to(tl, { '--er-tl': 1, duration: D.slow, ease: 'power1.inOut' }, 0);
-        t.to(dots, { scale: 1, opacity: 1, duration: D.quick, ease: EASE, stagger: D.slow / 2.2 }, 0);
+        onVisible([tl], function () {
+          var t = gsap.timeline();
+          t.to(tl, { '--er-tl': 1, duration: D.slow, ease: 'power1.inOut' }, 0);
+          t.to(dots, { scale: 1, opacity: 1, duration: D.quick, ease: EASE, stagger: D.slow / 2.2 }, 0);
+        });
       });
     }
 
@@ -292,5 +304,21 @@
 
     /* Les polices et images changent la hauteur des sections : on recalcule une fois tout chargé. */
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+
+    /* Filet de sécurité : tout ce qui est déjà passé à l'écran et resterait caché est affiché. */
+    function rescue() {
+      var limit = window.innerHeight;
+      document.querySelectorAll('[data-er-reveal], [data-er-stagger] > *, .er-timeline__dot').forEach(function (el) {
+        if (parseFloat(getComputedStyle(el).opacity) < 0.05 && el.getBoundingClientRect().top < limit) {
+          gsap.to(el, { opacity: 1, y: 0, duration: D.quick, overwrite: true });
+        }
+      });
+    }
+    var rescueTimer;
+    window.addEventListener('scroll', function () {
+      clearTimeout(rescueTimer);
+      rescueTimer = setTimeout(rescue, 900);
+    }, { passive: true });
+    setTimeout(rescue, 2500);
   });
 })();
