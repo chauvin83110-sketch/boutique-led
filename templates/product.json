@@ -21,7 +21,7 @@
         "c2": {
           "type": "check",
           "settings": {
-            "text": "Le visage et le cou en une seule séance de 10 minutes"
+            "text": "Une séance de 10 minutes, le soir chez vous"
           }
         },
         "c3": {
@@ -100,9 +100,9 @@
         "d4"
       ],
       "settings": {
-        "tag_1": "Visage et cou",
+        "tag_1": "Rouge + infrarouge",
         "tag_2": "10 minutes par séance",
-        "tag_3": "Sans fil",
+        "tag_3": "Silicone souple",
         "promise": "Revoyez dans le miroir la femme que vous étiez, en 10 minutes par jour.",
         "price_note": "Livraison offerte, TVA incluse",
         "offer_title": "Compris dans votre commande",
