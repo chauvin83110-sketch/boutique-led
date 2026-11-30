@@ -64,7 +64,7 @@
                   {{ p.featured_image | image_url: width: 500 | image_tag: loading: 'eager', sizes: '(min-width: 800px) 20vw, 45vw', widths: '250, 500', alt: p.featured_image.alt | default: p.title }}
                   <span class="er-hero__card-text">
                     <span>{{ label | default: p.title | escape }}</span>
-                    <span class="er-hero__card-price">{{ p.price | money_without_trailing_zeros }}</span>
+                    <span class="er-hero__card-price">{{ p.price | divided_by: 100 }} €</span>
                   </span>
                 </a>
               </li>
