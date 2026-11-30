@@ -66,6 +66,42 @@
         <span>{{ section.settings.price_note | escape }}</span>
       </p>
 
+      {%- unless product.has_only_default_variant -%}
+        <div class="er-variants" data-er-variants>
+          {%- for option in product.options_with_values -%}
+            <fieldset class="er-variants__group">
+              <legend>{{ option.name | escape }} : <span data-er-option-label="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></legend>
+              {%- if product.options.size == 1 and product.variants.first.featured_image -%}
+                <div class="er-variants__cards">
+                  {%- for pv in product.variants -%}
+                    {%- assign e = pv.price | divided_by: 100 -%}
+                    <label class="er-variants__card">
+                      <input type="radio" name="er-option-0" value="{{ pv.option1 | escape }}" data-er-option="0" {% if option.selected_value == pv.option1 %}checked{% endif %}>
+                      <span class="er-variants__card-box">
+                        {%- if pv.featured_image -%}{{ pv.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', sizes: '110px', widths: '150, 300', alt: pv.option1 }}{%- endif -%}
+                        <span class="er-variants__card-name">{{ pv.option1 | escape }}</span>
+                        <span class="er-variants__card-price">{{ e }} €</span>
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+              <div class="er-variants__pills">
+                {%- for value in option.values -%}
+                  {%- assign v = value | downcase -%}
+                  <label class="er-variants__pill">
+                    <input type="radio" name="er-option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" data-er-option="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}>
+                    <span>{%- if v == 'noir' or v == 'blanc' -%}<i class="er-variants__dot er-variants__dot--{{ v }}" aria-hidden="true"></i>{%- endif -%}{{ value | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+              {%- endif -%}
+            </fieldset>
+          {%- endfor -%}
+          <script type="application/json" data-er-variants-json>{{ product.variants | json }}</script>
+        </div>
+      {%- endunless -%}
+
       <ul class="er-buy__checks" data-er-stagger>
         {%- for block in section.blocks -%}
           {%- if block.type == 'check' -%}
@@ -91,25 +127,6 @@
         </ul>
       </div>
 
-      {%- unless product.has_only_default_variant -%}
-        <div class="er-variants" data-er-variants>
-          {%- for option in product.options_with_values -%}
-            <fieldset class="er-variants__group">
-              <legend>{{ option.name | escape }} : <span data-er-option-label="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></legend>
-              <div class="er-variants__pills">
-                {%- for value in option.values -%}
-                  {%- assign v = value | downcase -%}
-                  <label class="er-variants__pill">
-                    <input type="radio" name="er-option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" data-er-option="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}>
-                    <span>{%- if v == 'noir' or v == 'blanc' -%}<i class="er-variants__dot er-variants__dot--{{ v }}" aria-hidden="true"></i>{%- endif -%}{{ value | escape }}</span>
-                  </label>
-                {%- endfor -%}
-              </div>
-            </fieldset>
-          {%- endfor -%}
-          <script type="application/json" data-er-variants-json>{{ product.variants | json }}</script>
-        </div>
-      {%- endunless -%}
 
       {%- form 'product', product, id: form_id, class: 'er-buy__form' -%}
         <input type="hidden" name="id" value="{{ variant.id }}" data-er-variant-id>
@@ -155,7 +172,11 @@
             if (v.featured_media) {
               var slide = section.querySelector('[data-media-id="' + v.featured_media.id + '"]');
               var track = section.querySelector('[data-er-gallery-track]');
-              if (slide && track) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+              if (slide && track) {
+                var x = slide.offsetLeft - track.offsetLeft;
+                track.scrollTo({ left: x, behavior: 'smooth' });
+                setTimeout(function () { if (Math.abs(track.scrollLeft - x) > 4) track.scrollLeft = x; }, 600);
+              }
             }
           });
         })();
