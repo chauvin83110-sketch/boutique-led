@@ -170,12 +170,10 @@
   font-variant-numeric: lining-nums tabular-nums;
   font-family: var(--er-serif);
   font-size: 28px;
-  color: var(--er-champagne);
+  color: var(--er-ivoire);
 }
 .er-ritual__step h3 { font-family: var(--er-sans); font-weight: 500; font-size: 18px; margin-bottom: 4px; }
-.er-ritual__step p { margin: 0; color: rgba(251, 237, 234, 0.8); }
-.er-ritual.is-scrubbing .er-ritual__step { opacity: 0.4; }
-.er-ritual.is-scrubbing .er-ritual__step.is-active { opacity: 1; }
+.er-ritual__step p { margin: 0; color: var(--er-ivoire); }
 .er-ritual__dial { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin-inline: auto; }
 .er-ritual__dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .er-ritual__track { fill: none; stroke: rgba(251, 237, 234, 0.18); stroke-width: 2; }

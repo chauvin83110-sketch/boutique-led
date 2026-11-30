@@ -131,7 +131,7 @@
         initHero();
         initReveals();
         initCounts();
-        initRitual(c.desktop);
+        initRitual(false); /* plus de section bloquée au défilement : pas d’espace vide, textes toujours lisibles */
         initStagger();
         initTimeline();
         initAccordions();
