@@ -1,6 +1,6 @@
 {%- assign er_delivery_from = '12 jours ouvrés' -%}
 {%- assign er_delivery_to = er_delivery_from -%}
-{%- if product and product.tags contains 'livraison-15j' -%}{%- assign er_delivery_to = '15 jours ouvrés' -%}{%- endif -%}
+{%- if product and product.tags contains 'livraison-15j' -%}{%- assign er_delivery_to = '15 jours ouvrés' -%}{%- else -%}{%- assign er_delivery_to = '12 jours ouvrés (15 pour l’ensemble visage + cou)' -%}{%- endif -%}
 <section class="er er-faq">
   <div class="er__inner er-faq__grid">
     <h2 class="er-faq__title">{{ section.settings.title | escape }}</h2>

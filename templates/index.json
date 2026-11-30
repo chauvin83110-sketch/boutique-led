@@ -13,17 +13,18 @@
       "type": "er-hero",
       "settings": {
         "product": "masque-led-lumiere-rouge-visage-et-cou",
-        "product_2": "masque-led-lumiere-rouge-cou",
         "card_1_label": "Masque visage",
         "card_2_label": "Masque cou",
         "line_1": "Revoyez dans le miroir",
         "line_2": "la femme que vous étiez,",
         "line_3": "en 10 minutes par jour.",
         "text": "<p>Autour de la ménopause, la peau change vite. Le masque Éclat Rubis apporte chez vous la lumière rouge des instituts, pour le visage et le cou. Dix minutes le soir, sans aiguille et sans rendez-vous.</p>",
-        "button_label": "Voir le masque, 249 €",
+        "button_label": "Découvrir le masque",
         "proof_1": "Satisfaite ou remboursée 30 jours",
         "proof_2": "Livraison offerte et suivie",
-        "proof_3": "Visage et cou en une séance"
+        "proof_3": "Visage et cou en une séance",
+        "card_1_variant": "Visage",
+        "card_2_variant": "Cou"
       }
     },
     "signs": {
@@ -104,18 +105,6 @@
         "r4"
       ]
     },
-    "compare": {
-      "type": "er-compare",
-      "settings": {
-        "title": "Le prix de trois ou quatre séances en institut.",
-        "them_label": "10 séances de lumière LED en institut",
-        "them_amount": 700,
-        "them_note": "Une séance coûte 50 à 90 € selon l'institut. Il faut ajouter les trajets.",
-        "us_label": "Le masque Éclat Rubis",
-        "us_amount": 249,
-        "us_note": "Vous payez une fois. Ensuite, vous faites autant de séances que vous voulez."
-      }
-    },
     "guarantee": {
       "type": "er-guarantee",
       "settings": {
@@ -188,7 +177,7 @@
       "settings": {
         "product": "masque-led-lumiere-rouge-visage-et-cou",
         "title": "Ce soir, dix minutes pour vous.",
-        "button_label": "Commander le masque, 249 €",
+        "button_label": "Découvrir le masque",
         "note": "Appareil à usage esthétique, sans finalité médicale."
       }
     },
@@ -246,17 +235,9 @@
         "title_accent": "ou l'institut ?",
         "us": "Éclat Rubis",
         "them": "Institut",
-        "note": "Prix d'une séance de LED relevés dans des instituts en France : 50 à 90 €."
+        "note": ""
       },
       "blocks": {
-        "t1": {
-          "type": "row",
-          "settings": {
-            "label": "Prix",
-            "us": "249 €, une seule fois",
-            "them": "50 à 90 € la séance"
-          }
-        },
         "t2": {
           "type": "row",
           "settings": {
@@ -291,7 +272,6 @@
         }
       },
       "block_order": [
-        "t1",
         "t2",
         "t3",
         "t4",
@@ -422,7 +402,6 @@
     "stats",
     "essentials",
     "ritual",
-    "compare",
     "table",
     "guarantee",
     "faq",

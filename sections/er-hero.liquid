@@ -41,31 +41,28 @@
           </div>
         {%- endif -%}
       </div>
-      {%- liquid
-        assign card_products = ''
-        if section.settings.product != blank and section.settings.product.featured_image != blank
-          assign card_products = 'a'
-        endif
-        if section.settings.product_2 != blank and section.settings.product_2.featured_image != blank
-          assign card_products = card_products | append: 'b'
-        endif
-      -%}
-      {%- if card_products != blank -%}
+      {%- if section.settings.product != blank -%}
+        {%- assign mp = section.settings.product -%}
         <ul class="er-hero__cards" data-er-reveal>
           {%- for i in (1..2) -%}
             {%- if i == 1 -%}
-              {%- assign p = section.settings.product -%}{%- assign label = section.settings.card_1_label -%}
+              {%- assign want = section.settings.card_1_variant -%}{%- assign label = section.settings.card_1_label -%}
             {%- else -%}
-              {%- assign p = section.settings.product_2 -%}{%- assign label = section.settings.card_2_label -%}
+              {%- assign want = section.settings.card_2_variant -%}{%- assign label = section.settings.card_2_label -%}
             {%- endif -%}
-            {%- if p != blank and p.featured_image != blank -%}
+            {%- assign card_img = blank -%}{%- assign card_url = mp.url -%}
+            {%- for v in mp.variants -%}
+              {%- if v.title == want -%}
+                {%- assign card_url = v.url -%}
+                {%- if v.featured_image -%}{%- assign card_img = v.featured_image -%}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if card_img == blank and i == 1 -%}{%- assign card_img = mp.featured_image -%}{%- endif -%}
+            {%- if card_img != blank -%}
               <li>
-                <a class="er-hero__card" href="{{ p.url }}">
-                  {{ p.featured_image | image_url: width: 500 | image_tag: loading: 'eager', sizes: '(min-width: 800px) 20vw, 45vw', widths: '250, 500', alt: p.featured_image.alt | default: p.title }}
-                  <span class="er-hero__card-text">
-                    <span>{{ label | default: p.title | escape }}</span>
-                    <span class="er-hero__card-price">{{ p.price | divided_by: 100 }} €</span>
-                  </span>
+                <a class="er-hero__card" href="{{ card_url }}">
+                  {{ card_img | image_url: width: 500 | image_tag: loading: 'eager', sizes: '(min-width: 800px) 20vw, 45vw', widths: '250, 500', alt: label }}
+                  <span class="er-hero__card-text"><span>{{ label | escape }}</span></span>
                 </a>
               </li>
             {%- endif -%}
@@ -82,9 +79,10 @@
   "tag": "div",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo (portrait, 4:5)" },
-    { "type": "product", "id": "product", "label": "Produit du bouton (vignette 1)" },
+    { "type": "product", "id": "product", "label": "Produit du bouton et des vignettes" },
+    { "type": "text", "id": "card_1_variant", "label": "Vignette 1 : variante", "default": "Visage" },
     { "type": "text", "id": "card_1_label", "label": "Vignette 1 : nom", "default": "Masque visage" },
-    { "type": "product", "id": "product_2", "label": "Vignette 2 : produit" },
+    { "type": "text", "id": "card_2_variant", "label": "Vignette 2 : variante", "default": "Cou" },
     { "type": "text", "id": "card_2_label", "label": "Vignette 2 : nom", "default": "Masque cou" },
     { "type": "select", "id": "heading_tag", "label": "Niveau du titre", "options": [{ "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }], "default": "h1" },
     { "type": "text", "id": "line_1", "label": "Titre, ligne 1", "default": "En deux ans," },

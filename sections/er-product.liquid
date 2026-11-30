@@ -1,10 +1,15 @@
-{%- comment -%} Délai : 15 jours ouvrés pour les produits tagués « livraison-15j » (offre duo). {%- endcomment -%}
+{%- comment -%} Délai : 15 jours ouvrés pour l'ensemble visage + cou (variante dont le nom contient « + ») ou les produits tagués « livraison-15j ». {%- endcomment -%}
 {%- assign er_delivery_max = section.settings.delivery_max -%}
 {%- assign er_delivery_from = section.settings.delivery_max | append: ' jours ouvrés' -%}
 {%- assign er_delivery_to = er_delivery_from -%}
+{%- assign er_has_duo = false -%}
+{%- for v in product.variants -%}{%- if v.title contains '+' -%}{%- assign er_has_duo = true -%}{%- endif -%}{%- endfor -%}
 {%- if product.tags contains 'livraison-15j' -%}
   {%- assign er_delivery_max = 15 -%}
   {%- assign er_delivery_to = '15 jours ouvrés' -%}
+{%- elsif er_has_duo -%}
+  {%- assign er_delivery_to = er_delivery_from | append: ' (15 pour l’ensemble visage + cou)' -%}
+  {%- if product.selected_or_first_available_variant.title contains '+' -%}{%- assign er_delivery_max = 15 -%}{%- endif -%}
 {%- endif -%}
 {%- liquid
   assign variant = product.selected_or_first_available_variant
@@ -137,6 +142,15 @@
             idInput.value = v.id;
             if (priceEl) priceEl.textContent = fmt(v.price);
             if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + fmt(v.price) : 'Bientôt disponible'; }
+            var sp = section.querySelector('[data-er-sticky-price]');
+            if (sp) sp.textContent = fmt(v.price);
+            var sb = section.querySelector('[data-er-sticky] button');
+            if (sb) sb.disabled = !v.available;
+            var del = section.querySelector('[data-er-delivery]');
+            if (del) {
+              del.dataset.days = /\+/.test(v.title) ? 15 : (parseInt(del.dataset.daysBase, 10) || 12);
+              if (del.erRender) del.erRender();
+            }
             var u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
             if (v.featured_media) {
               var slide = section.querySelector('[data-media-id="' + v.featured_media.id + '"]');
@@ -160,18 +174,22 @@
       <ol class="er-timeline" data-er-timeline aria-label="Livraison">
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_1_title | escape }}</strong><span>{{ section.settings.step_1_text | escape }}</span></li>
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_2_title | escape }}</strong><span>{{ section.settings.step_2_text | escape }}</span></li>
-        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}">{{ section.settings.step_3_title | replace: er_delivery_from, er_delivery_to | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
+        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}" data-days-base="{{ section.settings.delivery_max }}">{%- assign er_step3 = er_delivery_max | append: ' jours ouvrés' -%}{{ section.settings.step_3_title | replace: er_delivery_from, er_step3 | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
       </ol>
       {%- if section.settings.delivery_dates -%}
       <script>
         (function () {
           var el = document.currentScript.previousElementSibling.querySelector('[data-er-delivery]');
           if (!el) return;
-          var days = parseInt(el.dataset.days, 10);
-          if (!(days > 0)) return;
-          var d = new Date();
-          while (days > 0) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) days--; }
-          el.textContent = 'Au plus tard le ' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+          function render() {
+            var days = parseInt(el.dataset.days, 10);
+            if (!(days > 0)) return;
+            var d = new Date();
+            while (days > 0) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) days--; }
+            el.textContent = 'Au plus tard le ' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+          }
+          el.erRender = render;
+          render();
         })();
       </script>
       {%- endif -%}
@@ -192,7 +210,7 @@
   <div class="er-sticky" data-er-sticky hidden>
     <div class="er-sticky__text">
       <strong>{{ section.settings.sticky_title | default: product.title | escape }}</strong>
-      <span>{{ price_text }} · {{ section.settings.sticky_note | escape }}</span>
+      <span><span data-er-sticky-price>{{ price_text }}</span> · {{ section.settings.sticky_note | escape }}</span>
     </div>
     <button type="submit" form="{{ form_id }}" class="er-button" {% unless variant.available %}disabled{% endunless %}>{{ section.settings.sticky_button | escape }}</button>
   </div>
