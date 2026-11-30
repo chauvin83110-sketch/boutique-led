@@ -228,56 +228,6 @@
         "e4"
       ]
     },
-    "table": {
-      "type": "er-table",
-      "settings": {
-        "title": "Le masque",
-        "title_accent": "ou l'institut ?",
-        "us": "Éclat Rubis",
-        "them": "Institut",
-        "note": ""
-      },
-      "blocks": {
-        "t2": {
-          "type": "row",
-          "settings": {
-            "label": "Où",
-            "us": "Chez vous",
-            "them": "Sur place"
-          }
-        },
-        "t3": {
-          "type": "row",
-          "settings": {
-            "label": "Rendez-vous",
-            "us": "Aucun",
-            "them": "À chaque séance"
-          }
-        },
-        "t4": {
-          "type": "row",
-          "settings": {
-            "label": "Quand",
-            "us": "Le soir qui vous arrange",
-            "them": "Aux horaires d'ouverture"
-          }
-        },
-        "t5": {
-          "type": "row",
-          "settings": {
-            "label": "Séances",
-            "us": "Autant que vous voulez",
-            "them": "Payées une par une"
-          }
-        }
-      },
-      "block_order": [
-        "t2",
-        "t3",
-        "t4",
-        "t5"
-      ]
-    },
     "menopause": {
       "type": "er-text",
       "settings": {
@@ -402,7 +352,6 @@
     "stats",
     "essentials",
     "ritual",
-    "table",
     "guarantee",
     "faq",
     "cta"
