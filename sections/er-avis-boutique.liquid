@@ -2,11 +2,11 @@
   Avis laissés par les clientes de la boutique, collectés par Judge.me.
   Le widget est rendu par l'intégration Judge.me (app embed activé dans le thème).
 {%- endcomment -%}
-{%- if product -%}
+{%- if product and product.metafields.judgeme.widget != blank -%}
 <section class="er er-avis-boutique">
   <div class="er__inner">
     <h2 class="er-avis-boutique__title">{{ section.settings.title | escape }}</h2>
-    <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}"></div>
+    <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}">{{ product.metafields.judgeme.widget }}</div>
   </div>
 </section>
 <style>
