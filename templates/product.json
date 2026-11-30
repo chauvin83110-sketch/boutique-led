@@ -806,6 +806,7 @@
   },
   "order": [
     "main",
+    "avis_fabricant",
     "signs",
     "menopause",
     "science",
@@ -815,7 +816,6 @@
     "timeline",
     "results",
     "reviews",
-    "avis_fabricant",
     "avis_clientes",
     "compare",
     "table",
