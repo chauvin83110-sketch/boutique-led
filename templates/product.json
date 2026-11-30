@@ -640,7 +640,7 @@
       "settings": {
         "title": "Ce que disent les acheteurs",
         "title_accent": "de notre fabricant",
-        "mockup": true,
+        "mockup": false,
         "origin": "Avis publiés sur notre fabricant (livraison et service).",
         "more_label": "En savoir plus",
         "score": "4,8 sur 5",
