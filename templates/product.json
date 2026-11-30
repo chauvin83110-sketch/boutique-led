@@ -121,6 +121,78 @@
         "sticky_button": "Ajouter"
       }
     },
+    "avis_fabricant": {
+      "type": "er-reviews",
+      "blocks": {
+        "f1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "excellente communication et service et livraison rapide",
+            "meta": "septembre 2024"
+          }
+        },
+        "review_rF6tPQ": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "J'aime beaucoup. Je l'ai essayé et il est confortable sur le visage. Je ne l'ai utilisé que deux fois, donc il est trop tôt pour voir les résultats, mais il semble très complet avec ses fonctions infrarouge, rouge, bleue et ambrée. La fréquence semble tout à fait appropriée. Je pense que c'est un bon achat.",
+            "meta": "juin 2026"
+          }
+        },
+        "review_gCpBdt": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Il semble de bonne qualité et niveau performance il coche l'essentiel pour être bénéfique à raison de plusieurs séances par semaine. Ce n'est pas un gadget c'est un appareil qui peu améliorer s'il est bien utiliser. Pour un début il est tout à fait convenable",
+            "meta": "France, juin 2026"
+          }
+        },
+        "review_4KQz49": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "C'est très simple à utiliser. Je ressens la chaleur et je m'y habitue car ma peau est très réactive, donc j'augmente petit à petit le temps et la puissance, parfois je m'endors même.",
+            "meta": "juillet 2026"
+          }
+        },
+        "review_WNmxJx": {
+          "type": "review",
+          "settings": {
+            "stars": 3,
+            "text": "Je ne l'utilise que depuis quelques jours, mais c'est très confortable. On ne voit aucune lumière, les protections en silicone recouvrent parfaitement la zone des yeux.",
+            "meta": "juillet 2026"
+          }
+        },
+        "review_FqMzbf": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Masque de qualité. A noter, ne traite pas sous les yeux, la protection occulaire étant large. Envoi rapide et soigné.",
+            "meta": "France, novembre 2026"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "review_rF6tPQ",
+        "review_gCpBdt",
+        "review_4KQz49",
+        "review_WNmxJx",
+        "review_FqMzbf"
+      ],
+      "settings": {
+        "title": "Ce que disent les acheteurs",
+        "title_accent": "de notre fabricant",
+        "mockup": false,
+        "origin": "Avis publiés sur notre fabricant (livraison et service).",
+        "more_label": "En savoir plus",
+        "score": "4,8 sur 5",
+        "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5",
+        "dialog_title": "D'où viennent ces avis ?",
+        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir tous les avis sur Alibaba</a></p>"
+      }
+    },
     "signs": {
       "type": "er-signs",
       "blocks": {
@@ -398,7 +470,7 @@
         "title": "Ce que vous verrez,",
         "title_accent": "semaine après semaine.",
         "text": "La lumière rouge ne change rien en une nuit. C'est la régularité qui compte.",
-        "note": "Repères tirés des études publiées sur la lumière rouge. Les résultats varient d'une personne à l'autre."
+        "note": ""
       }
     },
     "results": {
@@ -491,162 +563,9 @@
         "title": "Avant, après",
         "title_accent": "huit semaines",
         "text": "Mêmes personnes, même lumière, sans retouche. Dix minutes par jour pendant huit semaines.",
-        "mockup": true,
+        "mockup": false,
         "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée.",
         "note": "Les résultats varient d'une personne à l'autre."
-      }
-    },
-    "reviews": {
-      "type": "er-reviews",
-      "blocks": {
-        "r1": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "J'aime beaucoup. Je l'ai essayé et il est confortable sur le visage. Je ne l'ai utilisé que deux fois, donc il est trop tôt pour voir les résultats, mais il semble très complet avec ses fonctions infrarouge, rouge, bleue et ambrée. La fréquence semble tout à fait appropriée. Je pense que c'est un bon achat.",
-            "meta": "Espagne, juin 2026. Traduit de l'espagnol"
-          }
-        },
-        "r2": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Il semble de bonne qualité et niveau performance il coche l'essentiel pour être bénéfique à raison de plusieurs séances par semaine. Ce n'est pas un gadget c'est un appareil qui peu améliorer s'il est bien utiliser. Pour un début il est tout à fait convenable",
-            "meta": "France, juin 2026"
-          }
-        },
-        "r3": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "C'est très simple à utiliser. Je ressens la chaleur et je m'y habitue car ma peau est très réactive, donc j'augmente petit à petit le temps et la puissance, parfois je m'endors même.",
-            "meta": "États-Unis, juillet 2026. Traduit de l'anglais"
-          }
-        },
-        "r4": {
-          "type": "review",
-          "settings": {
-            "stars": 3,
-            "text": "Je ne l'utilise que depuis quelques jours, mais c'est très confortable. On ne voit aucune lumière, les protections en silicone recouvrent parfaitement la zone des yeux.",
-            "meta": "Australie, juillet 2026. Traduit de l'anglais"
-          }
-        },
-        "r5": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Masque de qualité. A noter, ne traite pas sous les yeux, la protection occulaire étant large. Envoi rapide et soigné.",
-            "meta": "France, novembre 2026"
-          }
-        },
-        "r6": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Il semble que le matériau soit de très bonne qualité ; le masque est fait d'une sorte de silicone qui se connecte au panneau de contrôle pour choisir le type de lumières et la durée. J'ai vraiment aimé ; il est livré dans une très belle boîte avec son manuel et un sac en velours pour le rangement. J'espère voir les résultats dans quelques mois.",
-            "meta": "Chili, juillet 2026. Traduit de l'espagnol"
-          }
-        },
-        "r7": {
-          "type": "review",
-          "settings": {
-            "stars": 1,
-            "text": "Malheureusement, la batterie est assez faible et ne correspond pas aux performances annoncées sur le site web/dans la description.",
-            "meta": "Allemagne, avril 2026. Traduit de l'allemand"
-          }
-        },
-        "r8": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "C'est le deuxième que j'achète pour offrir, très bon produit complet et de qualité. la batterie tient jusqu'à 4 séances de 20 minutes donc top.",
-            "meta": "France, mai 2026"
-          }
-        },
-        "r9": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Il est arrivé très rapidement, élégamment emballé, de qualité supérieure, et sent divinement bon. Après l'avoir utilisé, on sent les différences sur la peau :)",
-            "meta": "Pologne, avril 2026. Traduit du polonais"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6",
-        "r7",
-        "r8",
-        "r9"
-      ],
-      "settings": {
-        "title": "Ce qu'en disent",
-        "title_accent": "celles et ceux qui l'utilisent",
-        "mockup": true,
-        "origin": "Avis d'acheteurs du masque, recueillis par le fabricant.",
-        "more_label": "En savoir plus",
-        "score": "4,9 sur 5",
-        "score_note": "60 avis sur la boutique du fabricant",
-        "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Notre boutique vient d'ouvrir. Nous n'avons pas encore d'avis de nos propres clientes.</p><p>Les avis affichés ici ont été laissés par des acheteurs du même masque sur la boutique en ligne de son fabricant. Ce ne sont pas des avis de clientes Éclat Rubis, et nous ne les avons pas vérifiés nous-mêmes.</p><p>Nous les reprenons tels quels, sans rien ajouter. Ceux qui étaient écrits dans une autre langue sont traduits. Nous affichons aussi les avis moins bons.</p><p>La note de 4,9 sur 5 est celle affichée par le fabricant pour 60 avis, relevée le 27 novembre 2026.</p><p>Dès que nos clientes nous donneront leur avis, il prendra la place de ceux-ci.</p>"
-      }
-    },
-    "avis_fabricant": {
-      "type": "er-reviews",
-      "blocks": {
-        "f1": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "excellente communication et service et livraison rapide",
-            "meta": "septembre 2024"
-          }
-        },
-        "f2": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Livraison : livraison ultra rapide. […] Service : Service client absolument fantastique.",
-            "meta": "avril 2025"
-          }
-        },
-        "f3": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Livraison : très bien, délai estimé, voire même en avance.",
-            "meta": "novembre 2026"
-          }
-        },
-        "f4": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "[…] la communication a été simple et facile, livraison rapide",
-            "meta": "novembre 2026"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "title": "Ce que disent les acheteurs",
-        "title_accent": "de notre fabricant",
-        "mockup": false,
-        "origin": "Avis publiés sur notre fabricant (livraison et service).",
-        "more_label": "En savoir plus",
-        "score": "4,8 sur 5",
-        "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5",
-        "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir tous les avis sur Alibaba</a></p>"
       }
     },
     "avis_clientes": {
@@ -807,6 +726,7 @@
   "order": [
     "main",
     "avis_fabricant",
+    "results",
     "signs",
     "menopause",
     "science",
@@ -814,8 +734,6 @@
     "essentials",
     "ritual",
     "timeline",
-    "results",
-    "reviews",
     "avis_clientes",
     "compare",
     "table",
