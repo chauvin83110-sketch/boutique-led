@@ -744,6 +744,60 @@
       "settings": {
         "title": "Vos avis sur Éclat Rubis"
       }
+    },
+    "avis_fabricant": {
+      "type": "er-reviews",
+      "blocks": {
+        "f1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "excellente communication et service et livraison rapide",
+            "meta": "Australie, septembre 2024. Traduit automatiquement"
+          }
+        },
+        "f2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Livraison : livraison ultra rapide. […] Service : Service client absolument fantastique.",
+            "meta": "États-Unis, avril 2025. Traduit automatiquement"
+          }
+        },
+        "f3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Livraison : très bien, délai estimé, voire même en avance.",
+            "meta": "Espagne, novembre 2026. Traduit automatiquement"
+          }
+        },
+        "f4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "[…] la communication a été simple et facile, livraison rapide",
+            "meta": "Australie, novembre 2026. Traduit automatiquement"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "title": "Ce que disent les acheteurs",
+        "title_accent": "de notre fabricant",
+        "mockup": true,
+        "origin": "Avis publiés sur Alibaba au sujet de notre fabricant (livraison et service). Ce ne sont pas des avis de clientes Éclat Rubis.",
+        "more_label": "En savoir plus",
+        "score": "4,8 sur 5",
+        "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5 pour la livraison",
+        "dialog_title": "D'où viennent ces avis ?",
+        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\" rel=\"noopener\">Voir tous les avis sur Alibaba</a></p>"
+      }
     }
   },
   "order": [
@@ -757,6 +811,7 @@
     "timeline",
     "results",
     "reviews",
+    "avis_fabricant",
     "avis_clientes",
     "compare",
     "table",
