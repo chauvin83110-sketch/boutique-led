@@ -739,7 +739,7 @@
         "note": "Repères tirés des études publiées sur la lumière rouge. Les résultats varient d'une personne à l'autre."
       }
     },
-    "avis_boutique": {
+    "avis_clientes": {
       "type": "er-avis-boutique",
       "settings": {
         "title": "Vos avis sur Éclat Rubis"
@@ -757,7 +757,7 @@
     "timeline",
     "results",
     "reviews",
-    "avis_boutique",
+    "avis_clientes",
     "compare",
     "table",
     "guarantee",
