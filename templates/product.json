@@ -738,6 +738,12 @@
         "text": "La lumière rouge ne change rien en une nuit. C'est la régularité qui compte.",
         "note": "Repères tirés des études publiées sur la lumière rouge. Les résultats varient d'une personne à l'autre."
       }
+    },
+    "avis_boutique": {
+      "type": "er-avis-boutique",
+      "settings": {
+        "title": "Vos avis sur Éclat Rubis"
+      }
     }
   },
   "order": [
@@ -751,6 +757,7 @@
     "timeline",
     "results",
     "reviews",
+    "avis_boutique",
     "compare",
     "table",
     "guarantee",

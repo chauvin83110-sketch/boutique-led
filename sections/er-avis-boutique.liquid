@@ -1,0 +1,27 @@
+{%- comment -%}
+  Avis laissés par les clientes de la boutique, collectés par Judge.me.
+  Le widget est rendu par l'intégration Judge.me (app embed activé dans le thème).
+{%- endcomment -%}
+{%- if product -%}
+<section class="er er-avis-boutique">
+  <div class="er__inner">
+    <h2 class="er-avis-boutique__title">{{ section.settings.title | escape }}</h2>
+    <div class="jdgm-widget jdgm-review-widget jdgm-outside-widget" data-id="{{ product.id }}"></div>
+  </div>
+</section>
+<style>
+  .er-avis-boutique { padding-block: clamp(40px, 6vw, 80px); }
+  .er-avis-boutique__title { text-align: center; margin: 0 0 24px; }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Éclat Rubis : avis boutique",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "Vos avis sur Éclat Rubis" }
+  ],
+  "presets": [{ "name": "Éclat Rubis : avis boutique" }]
+}
+{% endschema %}
