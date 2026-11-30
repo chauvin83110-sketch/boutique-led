@@ -13,6 +13,9 @@
       "type": "er-hero",
       "settings": {
         "product": "masque-led-lumiere-rouge-visage-et-cou",
+        "product_2": "masque-led-lumiere-rouge-cou",
+        "card_1_label": "Masque visage",
+        "card_2_label": "Masque cou",
         "line_1": "Revoyez dans le miroir",
         "line_2": "la femme que vous étiez,",
         "line_3": "en 10 minutes par jour.",

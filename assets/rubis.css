@@ -108,6 +108,17 @@
   list-style: none;
   padding: 0;
 }
+.er-hero__visual { display: grid; gap: 16px; }
+.er-hero__cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.er-hero__card {
+  display: block; text-decoration: none; color: var(--er-ivoire);
+  background: rgba(251, 237, 234, 0.06); border: 1px solid rgba(247, 222, 218, 0.18);
+  border-radius: 18px; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.er-hero__card:hover { transform: translateY(-3px); border-color: rgba(247, 222, 218, 0.4); }
+.er-hero__card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.er-hero__card-text { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; font-size: 14px; }
+.er-hero__card-price { color: var(--er-champagne); white-space: nowrap; }
 .er-hero__media { position: relative; aspect-ratio: 4 / 5; }
 .er-hero__media img, .er-hero__media svg {
   width: 100%;
@@ -237,7 +248,9 @@
   .er-hero { min-height: auto; padding-block: 48px 64px; }
   .er-hero__title { font-size: clamp(28px, 8.3vw, 44px); text-wrap: balance; }
   .er-hero__grid, .er-signs__head, .er-ritual__grid, .er-faq__grid { grid-template-columns: 1fr; }
-  .er-hero__media { order: -1; max-width: 240px; width: 100%; margin-inline: auto; }
+  .er-hero__visual { order: -1; width: 100%; max-width: 360px; margin-inline: auto; }
+  .er-hero__media { max-width: 240px; width: 100%; margin-inline: auto; }
+  .er-hero__card-text { font-size: 13px; padding: 8px 10px; }
   .er-hero__glow { inset: -10% -30% 40% -30%; }
   .er-signs__list { grid-template-columns: 1fr; margin-top: 36px; }
   .er-ritual__dial { width: min(70vw, 280px); order: -1; }
