@@ -361,6 +361,141 @@
         "minutes": 10
       }
     },
+    "timeline": {
+      "type": "er-weeks",
+      "blocks": {
+        "t1": {
+          "type": "step",
+          "settings": {
+            "when": "Semaines 1 et 2",
+            "title": "Vous prenez le pli",
+            "text": "Rien ne se voit encore, et c'est normal : la lumière agit en profondeur. Prenez une photo le premier jour, toujours dans la même lumière."
+          }
+        },
+        "t2": {
+          "type": "step",
+          "settings": {
+            "when": "Vers 4 semaines",
+            "title": "Les premiers changements",
+            "text": "Dans les études, c'est à ce moment que les premiers changements commencent à se mesurer, à raison de trois à cinq séances par semaine."
+          }
+        },
+        "t3": {
+          "type": "step",
+          "settings": {
+            "when": "Vers 8 semaines",
+            "title": "Le moment de comparer vos photos",
+            "text": "Comparez avec votre photo du premier jour. Dans les études, les changements continuent de progresser jusqu'à douze à seize semaines."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "settings": {
+        "title": "Ce que vous verrez,",
+        "title_accent": "semaine après semaine.",
+        "text": "La lumière rouge ne change rien en une nuit. C'est la régularité qui compte.",
+        "note": "Repères tirés des études publiées sur la lumière rouge. Les résultats varient d'une personne à l'autre."
+      }
+    },
+    "results": {
+      "type": "er-results",
+      "blocks": {
+        "p1": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-01-contour-oeil.jpg",
+            "caption": "Contour de l'œil"
+          }
+        },
+        "p2": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-02-sillons-bouche.jpg",
+            "caption": "Sillons autour de la bouche"
+          }
+        },
+        "p3": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-03-cou-machoire.jpg",
+            "caption": "Cou et mâchoire"
+          }
+        },
+        "p4": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-04-front.jpg",
+            "caption": "Front"
+          }
+        },
+        "p5": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-05-joue-pommette.jpg",
+            "caption": "Joue et pommette"
+          }
+        },
+        "p6": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-06-contour-des-yeux.jpg",
+            "caption": "Contour des yeux"
+          }
+        },
+        "p7": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-07-bouche-menton.jpg",
+            "caption": "Bouche et menton"
+          }
+        },
+        "p8": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-08-pattes-d-oie.jpg",
+            "caption": "Coin de l'œil"
+          }
+        },
+        "p9": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-09-cou-decollete.jpg",
+            "caption": "Cou et décolleté"
+          }
+        },
+        "p10": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-10-joue-sillon.jpg",
+            "caption": "Joue"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "settings": {
+        "title": "Avant, après",
+        "title_accent": "huit semaines",
+        "text": "Mêmes personnes, même lumière, sans retouche. Dix minutes par jour pendant huit semaines.",
+        "mockup": true,
+        "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée.",
+        "note": "Les résultats varient d'une personne à l'autre."
+      }
+    },
     "reviews": {
       "type": "er-reviews",
       "blocks": {
@@ -451,13 +586,73 @@
       "settings": {
         "title": "Ce qu'en disent",
         "title_accent": "celles et ceux qui l'utilisent",
+        "mockup": true,
         "origin": "Avis d'acheteurs du masque, recueillis par le fabricant.",
         "more_label": "En savoir plus",
         "score": "4,9 sur 5",
         "score_note": "60 avis sur la boutique du fabricant",
         "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Notre boutique vient d'ouvrir. Nous n'avons pas encore d'avis de nos propres clientes.</p><p>Les avis affichés ici ont été laissés par des acheteurs du même masque sur la boutique en ligne de son fabricant. Ce ne sont pas des avis de clientes Éclat Rubis, et nous ne les avons pas vérifiés nous-mêmes.</p><p>Nous les reprenons tels quels, sans rien ajouter. Ceux qui étaient écrits dans une autre langue sont traduits. Nous affichons aussi les avis moins bons.</p><p>La note de 4,9 sur 5 est celle affichée par le fabricant pour 60 avis, relevée le 27 novembre 2026.</p><p>Dès que nos clientes nous donneront leur avis, il prendra la place de ceux-ci.</p>",
-        "mockup": true
+        "dialog_text": "<p>Notre boutique vient d'ouvrir. Nous n'avons pas encore d'avis de nos propres clientes.</p><p>Les avis affichés ici ont été laissés par des acheteurs du même masque sur la boutique en ligne de son fabricant. Ce ne sont pas des avis de clientes Éclat Rubis, et nous ne les avons pas vérifiés nous-mêmes.</p><p>Nous les reprenons tels quels, sans rien ajouter. Ceux qui étaient écrits dans une autre langue sont traduits. Nous affichons aussi les avis moins bons.</p><p>La note de 4,9 sur 5 est celle affichée par le fabricant pour 60 avis, relevée le 27 novembre 2026.</p><p>Dès que nos clientes nous donneront leur avis, il prendra la place de ceux-ci.</p>"
+      }
+    },
+    "avis_fabricant": {
+      "type": "er-reviews",
+      "blocks": {
+        "f1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "excellente communication et service et livraison rapide",
+            "meta": "septembre 2024"
+          }
+        },
+        "f2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Livraison : livraison ultra rapide. […] Service : Service client absolument fantastique.",
+            "meta": "avril 2025"
+          }
+        },
+        "f3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Livraison : très bien, délai estimé, voire même en avance.",
+            "meta": "novembre 2026"
+          }
+        },
+        "f4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "[…] la communication a été simple et facile, livraison rapide",
+            "meta": "novembre 2026"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "title": "Ce que disent les acheteurs",
+        "title_accent": "de notre fabricant",
+        "mockup": true,
+        "origin": "Avis publiés sur notre fabricant (livraison et service).",
+        "more_label": "En savoir plus",
+        "score": "4,8 sur 5",
+        "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5",
+        "dialog_title": "D'où viennent ces avis ?",
+        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir tous les avis sur Alibaba</a></p>"
+      }
+    },
+    "avis_clientes": {
+      "type": "er-avis-boutique",
+      "settings": {
+        "title": "Vos avis sur Éclat Rubis"
       }
     },
     "compare": {
@@ -606,197 +801,6 @@
         "note": "Appareil à usage esthétique, sans finalité médicale.",
         "title": "Ce soir, dix minutes pour vous.",
         "button_label": "Commander le masque, 249 €"
-      }
-    },
-    "results": {
-      "type": "er-results",
-      "blocks": {
-        "p1": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-01-contour-oeil.jpg",
-            "caption": "Contour de l'œil"
-          }
-        },
-        "p2": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-02-sillons-bouche.jpg",
-            "caption": "Sillons autour de la bouche"
-          }
-        },
-        "p3": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-03-cou-machoire.jpg",
-            "caption": "Cou et mâchoire"
-          }
-        },
-        "p4": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-04-front.jpg",
-            "caption": "Front"
-          }
-        },
-        "p5": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-05-joue-pommette.jpg",
-            "caption": "Joue et pommette"
-          }
-        },
-        "p6": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-06-contour-des-yeux.jpg",
-            "caption": "Contour des yeux"
-          }
-        },
-        "p7": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-07-bouche-menton.jpg",
-            "caption": "Bouche et menton"
-          }
-        },
-        "p8": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-08-pattes-d-oie.jpg",
-            "caption": "Coin de l'œil"
-          }
-        },
-        "p9": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-09-cou-decollete.jpg",
-            "caption": "Cou et décolleté"
-          }
-        },
-        "p10": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-10-joue-sillon.jpg",
-            "caption": "Joue"
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
-      "settings": {
-        "mockup": true,
-        "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée."
-      }
-    },
-    "timeline": {
-      "type": "er-weeks",
-      "blocks": {
-        "t1": {
-          "type": "step",
-          "settings": {
-            "when": "Semaines 1 et 2",
-            "title": "Vous prenez le pli",
-            "text": "Rien ne se voit encore, et c'est normal : la lumière agit en profondeur. Prenez une photo le premier jour, toujours dans la même lumière."
-          }
-        },
-        "t2": {
-          "type": "step",
-          "settings": {
-            "when": "Vers 4 semaines",
-            "title": "Les premiers changements",
-            "text": "Dans les études, c'est à ce moment que les premiers changements commencent à se mesurer, à raison de trois à cinq séances par semaine."
-          }
-        },
-        "t3": {
-          "type": "step",
-          "settings": {
-            "when": "Vers 8 semaines",
-            "title": "Le moment de comparer vos photos",
-            "text": "Comparez avec votre photo du premier jour. Dans les études, les changements continuent de progresser jusqu'à douze à seize semaines."
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3"
-      ],
-      "settings": {
-        "title": "Ce que vous verrez,",
-        "title_accent": "semaine après semaine.",
-        "text": "La lumière rouge ne change rien en une nuit. C'est la régularité qui compte.",
-        "note": "Repères tirés des études publiées sur la lumière rouge. Les résultats varient d'une personne à l'autre."
-      }
-    },
-    "avis_clientes": {
-      "type": "er-avis-boutique",
-      "settings": {
-        "title": "Vos avis sur Éclat Rubis"
-      }
-    },
-    "avis_fabricant": {
-      "type": "er-reviews",
-      "blocks": {
-        "f1": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "excellente communication et service et livraison rapide",
-            "meta": "Australie, septembre 2024. Traduit automatiquement"
-          }
-        },
-        "f2": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Livraison : livraison ultra rapide. […] Service : Service client absolument fantastique.",
-            "meta": "États-Unis, avril 2025. Traduit automatiquement"
-          }
-        },
-        "f3": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Livraison : très bien, délai estimé, voire même en avance.",
-            "meta": "Espagne, novembre 2026. Traduit automatiquement"
-          }
-        },
-        "f4": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "[…] la communication a été simple et facile, livraison rapide",
-            "meta": "Australie, novembre 2026. Traduit automatiquement"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "title": "Ce que disent les acheteurs",
-        "title_accent": "de notre fabricant",
-        "mockup": true,
-        "origin": "Avis publiés sur Alibaba au sujet de notre fabricant (livraison et service). Ce ne sont pas des avis de clientes Éclat Rubis.",
-        "more_label": "En savoir plus",
-        "score": "4,8 sur 5",
-        "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5 pour la livraison",
-        "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\" rel=\"noopener\">Voir tous les avis sur Alibaba</a></p>"
       }
     }
   },
