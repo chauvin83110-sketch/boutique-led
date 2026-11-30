@@ -250,7 +250,7 @@
   .er-hero__grid, .er-signs__head, .er-ritual__grid, .er-faq__grid { grid-template-columns: 1fr; }
   .er-hero__visual { order: -1; width: 100%; max-width: 360px; margin-inline: auto; }
   .er-hero__media { max-width: 240px; width: 100%; margin-inline: auto; }
-  .er-hero__card-text { font-size: 13px; padding: 8px 10px; }
+  .er-hero__card-text { font-size: 13px; padding: 8px 10px; flex-direction: column; align-items: flex-start; gap: 2px; }
   .er-hero__glow { inset: -10% -30% 40% -30%; }
   .er-signs__list { grid-template-columns: 1fr; margin-top: 36px; }
   .er-ritual__dial { width: min(70vw, 280px); order: -1; }
