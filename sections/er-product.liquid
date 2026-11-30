@@ -173,7 +173,7 @@
               var slide = section.querySelector('[data-media-id="' + v.featured_media.id + '"]');
               var track = section.querySelector('[data-er-gallery-track]');
               if (slide && track) {
-                var x = slide.offsetLeft - track.offsetLeft;
+                var x = Math.round(track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left);
                 track.scrollTo({ left: x, behavior: 'smooth' });
                 setTimeout(function () { if (Math.abs(track.scrollLeft - x) > 4) track.scrollLeft = x; }, 600);
               }
