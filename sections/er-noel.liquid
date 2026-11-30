@@ -1,0 +1,73 @@
+{%- comment -%}
+  Bandeau Noël avec compte à rebours réel jusqu'à la date limite de livraison avant Noël
+  (12 jours ouvrés). Disparaît tout seul une fois la date passée.
+{%- endcomment -%}
+{%- if section.settings.enabled -%}
+<a class="er-noel" id="ErNoel" href="{{ section.settings.link | default: '/products/masque-led-lumiere-rouge-visage-et-cou' }}"
+  data-er-noel data-deadline="{{ section.settings.deadline | escape }}" hidden>
+  <span class="er-noel__text">
+    <span class="er-noel__long">{{ section.settings.text_long | escape }}</span>
+    <span class="er-noel__short">{{ section.settings.text_short | escape }}</span>
+  </span>
+  <span class="er-noel__timer" aria-live="off">
+    <span data-er-d>0</span>&nbsp;j <span data-er-h>00</span>&nbsp;h <span data-er-m>00</span>&nbsp;min <span data-er-s>00</span>&nbsp;s
+  </span>
+</a>
+<style>
+  .er-noel {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 4px 12px; padding: 9px 16px; text-align: center; text-decoration: none;
+    background: #3a1e19; color: #f7deda;
+    font-family: 'Montserrat', system-ui, sans-serif; font-size: 0.78rem; line-height: 1.35; letter-spacing: 0.01em;
+  }
+  .er-noel[hidden] { display: none; }
+  .er-noel:hover .er-noel__text { text-decoration: underline; text-underline-offset: 3px; }
+  .er-noel__timer {
+    font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap;
+    background: #a3122a; color: #fff; padding: 3px 9px; border-radius: 999px;
+  }
+  .er-noel__short { display: none; }
+  @media (max-width: 749px) {
+    .er-noel { font-size: 0.72rem; padding: 8px 12px; gap: 4px 8px; }
+    .er-noel__long { display: none; }
+    .er-noel__short { display: inline; }
+  }
+</style>
+<script>
+  (function () {
+    var bar = document.getElementById('ErNoel');
+    if (!bar) return;
+    var end = Date.parse(bar.getAttribute('data-deadline'));
+    if (isNaN(end)) return;
+    var d = bar.querySelector('[data-er-d]'), h = bar.querySelector('[data-er-h]'),
+        m = bar.querySelector('[data-er-m]'), s = bar.querySelector('[data-er-s]');
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function tick() {
+      var left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) { bar.remove(); return false; }
+      d.textContent = Math.floor(left / 86400);
+      h.textContent = pad(Math.floor(left % 86400 / 3600));
+      m.textContent = pad(Math.floor(left % 3600 / 60));
+      s.textContent = pad(left % 60);
+      return true;
+    }
+    if (tick()) {
+      bar.hidden = false;
+      var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
+    }
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Éclat Rubis : Noël",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Afficher le bandeau Noël", "default": true },
+    { "type": "text", "id": "deadline", "label": "Fin du compte à rebours (AAAA-MM-JJTHH:MM:SS+01:00)", "default": "2026-12-08T23:59:59+01:00" },
+    { "type": "text", "id": "text_long", "label": "Texte (ordinateur)", "default": "Pour une livraison avant Noël, commandez avant le mardi 8 décembre au soir" },
+    { "type": "text", "id": "text_short", "label": "Texte (téléphone)", "default": "Livré avant Noël, commandez sous" },
+    { "type": "url", "id": "link", "label": "Lien" }
+  ]
+}
+{% endschema %}
