@@ -33,7 +33,7 @@
               {%- if forloop.first -%}
                 {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 800px) 50vw, 100vw', widths: '400, 600, 800, 1100, 1400', alt: media.alt }}
               {%- else -%}
-                {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 800px) 50vw, 100vw', widths: '400, 600, 800, 1100, 1400', alt: media.alt }}
+                {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', fetchpriority: 'low', sizes: '(min-width: 800px) 50vw, 100vw', widths: '400, 600, 800, 1100, 1400', alt: media.alt }}
               {%- endif -%}
             </div>
           {%- endfor -%}
