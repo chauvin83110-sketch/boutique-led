@@ -82,23 +82,7 @@
         assign account_actions_style = '--header-actions-font-family: ' | append: font_family_safe | append: '; --header-actions-font-weight: ' | append: font_obj.weight | append: ';'
       endif
     %}
-    {%- comment -%} Vitesse : pour une visiteuse non connectée, simple lien vers le compte (même icône)
-      au lieu du composant shopify-account, qui charge ~80 Ko de scripts et une police en plus. {%- endcomment -%}
-    {%- unless customer -%}
-      <a
-        href="{{ routes.account_login_url }}"
-        class="account-button header-actions__action{% if display_style == 'text' %} account-button--text header-actions__text-style{% endif %}"
-        aria-label="{{ 'content.account_title' | t }}"
-        {% if account_actions_style != blank %}
-          style="{{ account_actions_style }}"
-        {% endif %}
-      >
-        <span class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
-          {{- 'content.account_title' | t -}}
-        </span>
-        <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">{{ account_icon }}</span>
-      </a>
-    {%- else -%}
+    {%- if customer -%}
     <div
       class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-custom-popover"
     >
@@ -128,7 +112,21 @@
         {% endif %}
       </shopify-account>
     </div>
-    {%- endunless -%}
+    {%- else -%}
+      <a
+        href="{{ routes.account_login_url }}"
+        class="account-button header-actions__action{% if display_style == 'text' %} account-button--text header-actions__text-style{% endif %}"
+        aria-label="{{ 'content.account_title' | t }}"
+        {% if account_actions_style != blank %}
+          style="{{ account_actions_style }}"
+        {% endif %}
+      >
+        <span class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
+          {{- 'content.account_title' | t -}}
+        </span>
+        <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">{{ account_icon }}</span>
+      </a>
+    {%- endif -%}
   {% endif %}
 
   {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
