@@ -82,6 +82,23 @@
         assign account_actions_style = '--header-actions-font-family: ' | append: font_family_safe | append: '; --header-actions-font-weight: ' | append: font_obj.weight | append: ';'
       endif
     %}
+    {%- comment -%} Vitesse : pour une visiteuse non connectée, simple lien vers le compte (même icône)
+      au lieu du composant shopify-account, qui charge ~80 Ko de scripts et une police en plus. {%- endcomment -%}
+    {%- unless customer -%}
+      <a
+        href="{{ routes.account_login_url }}"
+        class="account-button header-actions__action{% if display_style == 'text' %} account-button--text header-actions__text-style{% endif %}"
+        aria-label="{{ 'content.account_title' | t }}"
+        {% if account_actions_style != blank %}
+          style="{{ account_actions_style }}"
+        {% endif %}
+      >
+        <span class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
+          {{- 'content.account_title' | t -}}
+        </span>
+        <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">{{ account_icon }}</span>
+      </a>
+    {%- else -%}
     <div
       class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-custom-popover"
     >
@@ -111,6 +128,7 @@
         {% endif %}
       </shopify-account>
     </div>
+    {%- endunless -%}
   {% endif %}
 
   {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
@@ -188,6 +206,17 @@
       /* Match the line height of the other buttons */
       line-height: normal;
     }
+  }
+
+  a.account-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    height: 44px;
+    line-height: normal;
+    color: inherit;
+    text-decoration: none;
   }
 
   .account-button__fallback {
