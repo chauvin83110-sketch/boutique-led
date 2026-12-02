@@ -1,0 +1,60 @@
+{%- comment -%}
+  Bloc « À lire » : 3 articles du journal, avec lien vers le journal.
+  Les articles se choisissent par leur adresse (ex. masque-led-efficace), séparés par des virgules.
+{%- endcomment -%}
+{%- assign handles = section.settings.handles | split: ',' -%}
+<section class="er er-alire">
+  <div class="er__inner">
+    <div class="er-alire__head" data-er-reveal>
+      <h2 class="er-alire__title">{{ section.settings.title | escape }}</h2>
+      <a class="er-alire__all" href="{{ section.settings.blog_url | default: '/blogs/journal' }}">Tout le journal</a>
+    </div>
+    <ul class="er-alire__list" role="list">
+      {%- for h in handles -%}
+        {%- assign key = 'journal/' | append: h | strip -%}
+        {%- assign a = articles[key] -%}
+        {%- if a != blank -%}
+          <li class="er-alire__item" data-er-reveal>
+            <a class="er-alire__card" href="{{ a.url }}">
+              {%- if a.image -%}
+                {%- assign img_alt = a.image.alt | default: a.title -%}
+                {{ a.image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360, 540, 720', sizes: '(min-width: 750px) 33vw, 100vw', class: 'er-alire__img', alt: img_alt }}
+              {%- endif -%}
+              <span class="er-alire__name">{{ a.title | escape }}</span>
+              <span class="er-alire__more">Lire l'article</span>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% style %}
+  .er-alire { padding-block: clamp(48px, 8vw, 104px); }
+  .er-alire__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(24px, 4vw, 40px); }
+  .er-alire__title { font-size: clamp(30px, 4vw, 52px); color: var(--er-rubis); }
+  .er-alire__all { color: var(--er-rubis); font-weight: 500; font-size: 15px; text-underline-offset: 4px; }
+  .er-alire__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 750px) { .er-alire__list { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+  .er-alire__card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--er-encre); background: #fff; border: 1px solid var(--er-line); border-radius: 14px; overflow: hidden; transition: transform 200ms var(--er-ease), box-shadow 200ms var(--er-ease); }
+  .er-alire__card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(58, 30, 25, 0.08); }
+  .er-alire__card:focus-visible { outline: 2px solid var(--er-rubis); outline-offset: 3px; }
+  .er-alire__img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .er-alire__name { font-family: var(--er-serif); font-size: 23px; line-height: 1.2; padding: 18px 20px 8px; }
+  .er-alire__more { margin-top: auto; padding: 0 20px 20px; color: var(--er-rubis); font-size: 14px; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .er-alire__card { transition: none; } .er-alire__card:hover { transform: none; } }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Éclat Rubis : à lire",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Titre", "default": "À lire avant de choisir" },
+    { "type": "text", "id": "handles", "label": "Articles (adresses séparées par des virgules)", "default": "masque-led-efficace,masque-led-avis,comment-utiliser-masque-led" },
+    { "type": "text", "id": "blog_url", "label": "Lien « Tout le journal »", "default": "/blogs/journal" }
+  ],
+  "presets": [{ "name": "Éclat Rubis : à lire" }]
+}
+{% endschema %}

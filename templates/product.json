@@ -721,6 +721,14 @@
         "title": "Ce soir, dix minutes pour vous.",
         "button_label": "Commander le masque, 249 €"
       }
+    },
+    "a_lire": {
+      "type": "er-a-lire",
+      "settings": {
+        "title": "À lire avant de choisir",
+        "handles": "masque-led-efficace,masque-led-avis,comment-utiliser-masque-led",
+        "blog_url": "/blogs/journal"
+      }
     }
   },
   "order": [
@@ -739,6 +747,7 @@
     "table",
     "guarantee",
     "faq",
+    "a_lire",
     "cta"
   ]
 }
