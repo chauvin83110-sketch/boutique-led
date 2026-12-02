@@ -15,25 +15,25 @@
         "c1": {
           "type": "check",
           "settings": {
-            "text": "Les deux lumières des soins en institut : rouge (630 nm) et proche infrarouge (850 nm)"
+            "text": "Un teint plus frais au réveil, au lieu de ce visage fatigué qu'on ne reconnaît plus"
           }
         },
         "c2": {
           "type": "check",
           "settings": {
-            "text": "Une séance de 10 minutes, le soir chez vous"
+            "text": "Des rides autour des yeux et sur le front qui paraissent moins marquées, semaine après semaine"
           }
         },
         "c3": {
           "type": "check",
           "settings": {
-            "text": "Souple et léger, il tient seul sur le visage"
+            "text": "Une peau qui paraît plus ferme : un ovale et un cou plus nets, même sur les photos de profil"
           }
         },
         "c4": {
           "type": "check",
           "settings": {
-            "text": "Sans aiguille, sans produit, sans rendez-vous"
+            "text": "Sans aiguille ni institut : dix minutes le soir chez vous, les mains libres"
           }
         },
         "i1": {
@@ -100,9 +100,9 @@
         "d4"
       ],
       "settings": {
-        "tag_1": "Rouge + infrarouge",
-        "tag_2": "10 minutes par séance",
-        "tag_3": "Silicone souple",
+        "tag_1": "Teint plus lumineux",
+        "tag_2": "Aspect plus ferme",
+        "tag_3": "10 min, sans aiguille",
         "promise": "Revoyez dans le miroir la femme que vous étiez, en 10 minutes par jour.",
         "price_note": "Livraison offerte, TVA incluse",
         "offer_title": "Compris dans votre commande",
@@ -350,24 +350,24 @@
           "type": "point",
           "settings": {
             "icon": "light",
-            "title": "La lumière des instituts",
-            "text": "Lumière rouge (630 nm) et proche infrarouge (850 nm) : les deux lumières des soins LED en institut."
+            "title": "Un teint qui retrouve de l'éclat",
+            "text": "Séance après séance, le teint paraît plus reposé et plus lumineux, même les matins où vous avez mal dormi."
           }
         },
         "e2": {
           "type": "point",
           "settings": {
             "icon": "face",
-            "title": "Le visage et le cou",
-            "text": "Le masque descend sous le menton. Le cou est éclairé en même temps que le visage."
+            "title": "Un visage et un cou plus fermes d'aspect",
+            "text": "Le masque éclaire aussi le cou, la zone qui marque souvent en premier. Avec la régularité, la peau paraît plus tonique et l'ovale plus net."
           }
         },
         "e3": {
           "type": "point",
           "settings": {
             "icon": "hands",
-            "title": "Les mains libres",
-            "text": "Il est souple et tient seul sur le visage. Pendant la séance, vous pouvez lire ou vous détendre."
+            "title": "Dix minutes pour vous, sans contrainte",
+            "text": "Pas d'aiguille, pas de rendez-vous, pas de trajet. Vous le posez, il tient seul, et vous lisez ou vous vous détendez."
           }
         },
         "e4": {
@@ -375,7 +375,7 @@
           "settings": {
             "icon": "shield",
             "title": "30 jours pour juger",
-            "text": "Essayez-le chez vous. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
+            "text": "Vous jugez sur votre propre visage, chez vous. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
           }
         }
       },
@@ -386,8 +386,8 @@
         "e4"
       ],
       "settings": {
-        "title": "L'essentiel",
-        "title_accent": "en quatre points."
+        "title": "Ce que le masque",
+        "title_accent": "change pour vous."
       }
     },
     "ritual": {
@@ -577,13 +577,13 @@
     "compare": {
       "type": "er-compare",
       "settings": {
-        "title": "Le prix de trois ou quatre séances en institut.",
+        "title": "La lumière des instituts, au prix de trois ou quatre séances.",
         "them_label": "10 séances de lumière LED en institut",
         "them_amount": 700,
         "them_note": "Une séance coûte 50 à 90 € selon l'institut. Il faut ajouter les trajets.",
         "us_label": "Le masque Éclat Rubis",
         "us_amount": 249,
-        "us_note": "Vous payez une fois. Ensuite, vous faites autant de séances que vous voulez."
+        "us_note": "Vous payez une fois. Ensuite, vos séances se font le soir chez vous, aussi souvent que vous le voulez."
       }
     },
     "table": {
@@ -718,7 +718,7 @@
       "settings": {
         "product": "masque-led-lumiere-rouge-visage-et-cou",
         "note": "Appareil à usage esthétique, sans finalité médicale.",
-        "title": "Ce soir, dix minutes pour vous.",
+        "title": "Ce soir, commencez à vous retrouver dans le miroir.",
         "button_label": "Commander le masque, 249 €"
       }
     },
