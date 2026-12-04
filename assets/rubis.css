@@ -271,9 +271,7 @@
 .er-head { padding: 18px var(--er-gutter) 0; }
 .er-head__title { margin: 0; font: 600 12px/1.3 var(--er-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--er-sub); }
 .er .er-head__promise { margin: 6px 0 0; font: italic 500 clamp(22px, 6vw, 28px)/1.15 var(--er-serif); color: var(--er-rubis); }
-.er-buy__old { font-size: 17px; color: var(--er-sub); text-decoration: line-through; }
-.er-buy__off { font: 700 12.5px/1 var(--er-sans); letter-spacing: 0.02em; padding: 5px 9px; border-radius: 999px; background: var(--er-rubis); color: var(--er-ivoire); align-self: center; }
-.er-buy__old[hidden], .er-buy__off[hidden], .er-code[hidden] { display: none; }
+.er-code[hidden] { display: none; }
 .er-code { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; background: #fff; border: 1px dashed var(--er-rubis); font-size: 13.5px; line-height: 1.35; color: var(--er-encre); }
 .er-code strong { color: var(--er-rubis); letter-spacing: 0.04em; }
 .er-trust { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; font-size: 14px; line-height: 1.3; }

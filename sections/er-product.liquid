@@ -32,18 +32,6 @@
     assign er_pct = section.settings.offer_percent
   endif
   assign display_text = price_text
-  if er_pct > 0
-    assign er_factor = 100 | minus: er_pct
-    assign sale = variant.price | times: er_factor | divided_by: 100
-    assign sale_euros = sale | divided_by: 100
-    assign sale_cents = sale | modulo: 100
-    if sale_cents == 0
-      assign display_text = sale_euros | append: ' €'
-    else
-      assign sale_cents_text = sale_cents | prepend: '0' | slice: -2, 2
-      assign display_text = sale_euros | append: ',' | append: sale_cents_text | append: ' €'
-    endif
-  endif
 -%}
 <section class="er er-product" data-er-product data-er-pct="{{ er_pct }}" data-er-end="{{ section.settings.offer_deadline | escape }}" data-er-code="{{ section.settings.offer_code | escape }}">
   <div class="er__inner er-product__grid">
@@ -90,13 +78,11 @@
       {%- endif -%}
       <p class="er-buy__price">
         <strong data-er-price>{{ display_text }}</strong>
-        <s class="er-buy__old" data-er-price-old {% if er_pct == 0 %}hidden{% endif %}>{{ price_text }}</s>
-        <b class="er-buy__off" data-er-off {% if er_pct == 0 %}hidden{% endif %}>-{{ er_pct }} %</b>
         <span>{{ section.settings.price_note | escape }}</span>
       </p>
       {%- if section.settings.offer_code != blank -%}
         <div class="er-code" data-er-code-box {% if er_pct == 0 %}hidden{% endif %}>
-          <span>Offre de Noël : code <strong>{{ section.settings.offer_code | escape }}</strong>, appliqué automatiquement à votre commande.</span>
+          <span>Offre de Noël : -{{ er_pct }} % avec le code <strong>{{ section.settings.offer_code | escape }}</strong>, appliqué automatiquement au paiement.</span>
         </div>
       {%- endif -%}
       <ul class="er-trust">
@@ -195,10 +181,8 @@
             var v = variants.find(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); });
             if (!v) return;
             idInput.value = v.id;
-            var shown = fmt(section.erPrice ? section.erPrice(v.price) : v.price);
+            var shown = fmt(v.price);
             if (priceEl) priceEl.textContent = shown;
-            var oldEl = section.querySelector('[data-er-price-old]');
-            if (oldEl) oldEl.textContent = fmt(v.price);
             if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + shown : 'Bientôt disponible'; }
             var sp = section.querySelector('[data-er-sticky-price]');
             if (sp) sp.textContent = shown;
@@ -265,19 +249,11 @@
           if (!section) return;
           var pct = parseInt(section.dataset.erPct, 10) || 0;
           var end = Date.parse(section.dataset.erEnd);
-          /* Offre terminée (page en cache) : on revient au prix normal. */
+          /* Offre terminée (page en cache) : on masque l'encadré. */
           if (pct && end && Date.now() > end) {
             pct = 0;
-            section.querySelectorAll('[data-er-price-old],[data-er-off],[data-er-code-box]').forEach(function (n) { n.hidden = true; });
-            var oldEl = section.querySelector('[data-er-price-old]'), pe = section.querySelector('[data-er-price]');
-            var bt = section.querySelector('[data-er-buy-button]'), sp = section.querySelector('[data-er-sticky-price]');
-            if (oldEl && pe) {
-              if (bt && pe.textContent) bt.textContent = bt.textContent.replace(pe.textContent, oldEl.textContent);
-              if (sp) sp.textContent = oldEl.textContent;
-              pe.textContent = oldEl.textContent;
-            }
+            section.querySelectorAll('[data-er-code-box]').forEach(function (n) { n.hidden = true; });
           }
-          section.erPrice = function (cents) { return pct ? Math.round(cents * (100 - pct) / 100) : cents; };
           if (pct && section.dataset.erCode) {
             /* Applique le code automatiquement : il sera déduit au paiement. */
             try {
