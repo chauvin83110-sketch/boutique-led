@@ -94,14 +94,14 @@
           "days": 7,
           "eyebrow": "Noël : -25 % sur votre masque",
           "title": "Ce serait bête de rater ces 25 %",
-          "text": "Laissez votre adresse e-mail. Nous vous envoyons votre code Noël, valable jusqu'au 8 décembre pour une livraison avant Noël.",
+          "text": "Laissez votre adresse e-mail pour découvrir votre code Noël, valable jusqu'au 8 décembre.",
           "label": "Votre adresse e-mail",
           "button": "Recevoir mon code",
           "decline": "Non merci",
           "legal": "En validant, vous acceptez de recevoir les e-mails d'Éclat Rubis. Vous pouvez vous désinscrire à tout moment.",
           "error_text": "Cette adresse ne fonctionne pas. Vérifiez-la, ou essayez-en une autre.",
           "done_title": "C'est noté, merci",
-          "done_text": "Votre code Noël de 25 % arrive dans votre boîte mail. S'il n'y est pas dans quelques minutes, regardez dans vos courriers indésirables.",
+          "done_text": "Votre code Noël : NOEL25 (-25 %). Saisissez-le au moment du paiement, il est valable jusqu'au 8 décembre.",
           "done_button": "Continuer"
         }
       }
