@@ -1,0 +1,30 @@
+{
+  "name": "ad",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/effects": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/sfx": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "@types/react": "^18.3.32",
+    "enhanced-resolve": "5.17.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "5.6"
+  },
+  "overrides": {
+    "enhanced-resolve": "5.17.1"
+  }
+}
