@@ -670,3 +670,26 @@
 #shopify-pc__banner .shopify-pc__banner__btns button { margin: 0 !important; padding: 10px 12px !important; font-size: 13px !important; min-height: 40px !important; }
 #shopify-pc__banner #shopify-pc__banner__btn-accept, #shopify-pc__banner #shopify-pc__banner__btn-decline { flex: 1 1 0 !important; order: 1 !important; }
 #shopify-pc__banner #shopify-pc__banner__btn-manage-prefs { flex: 1 1 100% !important; order: 2 !important; min-height: 0 !important; padding: 2px !important; }
+
+/* Bannière cookies : habillage Éclat Rubis */
+#shopify-pc__banner.shopify-pc__banner__dialog {
+  position: fixed !important; background: #fbedea !important; color: #3a1e19 !important;
+  font-family: 'Montserrat', sans-serif !important;
+  margin: 0 !important; width: auto !important; left: 8px !important; right: 8px !important; bottom: 8px !important; box-sizing: border-box !important;
+  border-radius: 18px !important; border: 1px solid rgba(163, 18, 42, 0.15) !important;
+  box-shadow: 0 8px 24px rgba(58, 30, 25, 0.18) !important;
+}
+#shopify-pc__banner #shopify-pc__banner__body-title {
+  font-family: 'Cormorant Garamond', serif !important; font-weight: 600 !important;
+  font-size: 18px !important; color: #a3122a !important;
+}
+#shopify-pc__banner .shopify-pc__banner__body, #shopify-pc__banner .shopify-pc__banner__body p { color: #7a4f49 !important; }
+#shopify-pc__banner a { color: #a3122a !important; }
+#shopify-pc__banner .shopify-pc__banner__btns button {
+  border-radius: 999px !important; font-family: inherit !important; font-weight: 600 !important;
+  background: #a3122a !important; color: #fff !important; border: 1.5px solid #a3122a !important;
+}
+#shopify-pc__banner #shopify-pc__banner__btn-manage-prefs {
+  background: transparent !important; border: 0 !important; color: #7a4f49 !important;
+  font-weight: 500 !important; font-size: 12px !important; text-decoration: underline !important;
+}
