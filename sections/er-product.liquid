@@ -22,9 +22,36 @@
     assign cents_text = cents | prepend: '0' | slice: -2, 2
     assign price_text = euros | append: ',' | append: cents_text | append: ' €'
   endif
+  comment
+    Offre de lancement : remise affichée sur la page tant que la date limite n'est pas passée.
+  endcomment
+  assign er_pct = 0
+  assign er_end = section.settings.offer_deadline | date: '%s' | plus: 0
+  assign er_now = 'now' | date: '%s' | plus: 0
+  if section.settings.offer_code != blank and section.settings.offer_percent > 0 and er_now < er_end
+    assign er_pct = section.settings.offer_percent
+  endif
+  assign display_text = price_text
+  if er_pct > 0
+    assign er_factor = 100 | minus: er_pct
+    assign sale = variant.price | times: er_factor | divided_by: 100
+    assign sale_euros = sale | divided_by: 100
+    assign sale_cents = sale | modulo: 100
+    if sale_cents == 0
+      assign display_text = sale_euros | append: ' €'
+    else
+      assign sale_cents_text = sale_cents | prepend: '0' | slice: -2, 2
+      assign display_text = sale_euros | append: ',' | append: sale_cents_text | append: ' €'
+    endif
+  endif
 -%}
-<section class="er er-product" data-er-product>
+<section class="er er-product" data-er-product data-er-pct="{{ er_pct }}" data-er-end="{{ section.settings.offer_deadline | escape }}" data-er-code="{{ section.settings.offer_code | escape }}">
   <div class="er__inner er-product__grid">
+    <div class="er-head">
+      <p class="er-head__title">{{ product.title | escape }}</p>
+      {%- if section.settings.promise != blank -%}<p class="er-head__promise">{{ section.settings.promise | escape }}</p>{%- endif -%}
+    </div>
+
     <div class="er-gallery" data-er-gallery>
       <div class="er-gallery__track" data-er-gallery-track tabindex="0" aria-label="Photos du masque">
         {%- if product.media.size > 0 -%}
@@ -62,9 +89,20 @@
         <p class="er-buy__promise">{{ section.settings.promise | escape }}</p>
       {%- endif -%}
       <p class="er-buy__price">
-        <strong data-er-price>{{ price_text }}</strong>
+        <strong data-er-price>{{ display_text }}</strong>
+        <s class="er-buy__old" data-er-price-old {% if er_pct == 0 %}hidden{% endif %}>{{ price_text }}</s>
+        <b class="er-buy__off" data-er-off {% if er_pct == 0 %}hidden{% endif %}>-{{ er_pct }} %</b>
         <span>{{ section.settings.price_note | escape }}</span>
       </p>
+      {%- if section.settings.offer_code != blank -%}
+        <div class="er-code" data-er-code-box {% if er_pct == 0 %}hidden{% endif %}>
+          <span>Offre de Noël : code <strong>{{ section.settings.offer_code | escape }}</strong>, appliqué automatiquement à votre commande.</span>
+        </div>
+      {%- endif -%}
+      <ul class="er-trust">
+        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.trust_text | escape }}</li>
+        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-er-delivery-date>Livraison offerte et suivie</span></li>
+      </ul>
 
       {%- unless product.has_only_default_variant -%}
         <div class="er-variants" data-er-variants>
@@ -133,7 +171,7 @@
         <input type="hidden" name="quantity" value="1">
         <button type="submit" class="er-button er-button--full" data-er-buy-button {% unless variant.available %}disabled{% endunless %}>
           {%- if variant.available -%}
-            {{ section.settings.button_label | escape }} · {{ price_text }}
+            {{ section.settings.button_label | escape }} · {{ display_text }}
           {%- else -%}
             Bientôt disponible
           {%- endif -%}
@@ -157,10 +195,13 @@
             var v = variants.find(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); });
             if (!v) return;
             idInput.value = v.id;
-            if (priceEl) priceEl.textContent = fmt(v.price);
-            if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + fmt(v.price) : 'Bientôt disponible'; }
+            var shown = fmt(section.erPrice ? section.erPrice(v.price) : v.price);
+            if (priceEl) priceEl.textContent = shown;
+            var oldEl = section.querySelector('[data-er-price-old]');
+            if (oldEl) oldEl.textContent = fmt(v.price);
+            if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + shown : 'Bientôt disponible'; }
             var sp = section.querySelector('[data-er-sticky-price]');
-            if (sp) sp.textContent = fmt(v.price);
+            if (sp) sp.textContent = shown;
             var sb = section.querySelector('[data-er-sticky] button');
             if (sb) sb.disabled = !v.available;
             var del = section.querySelector('[data-er-delivery]');
@@ -207,13 +248,48 @@
             if (!(days > 0)) return;
             var d = new Date();
             while (days > 0) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) days--; }
-            el.textContent = 'Au plus tard le ' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+            var txt = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+            el.textContent = 'Au plus tard le ' + txt;
+            var short = el.closest('[data-er-product]').querySelector('[data-er-delivery-date]');
+            if (short) short.textContent = 'Livré au plus tard le ' + txt + ', livraison offerte';
           }
           el.erRender = render;
           render();
         })();
       </script>
       {%- endif -%}
+
+      <script>
+        (function () {
+          var section = document.currentScript.closest('[data-er-product]');
+          if (!section) return;
+          var pct = parseInt(section.dataset.erPct, 10) || 0;
+          var end = Date.parse(section.dataset.erEnd);
+          /* Offre terminée (page en cache) : on revient au prix normal. */
+          if (pct && end && Date.now() > end) {
+            pct = 0;
+            section.querySelectorAll('[data-er-price-old],[data-er-off],[data-er-code-box]').forEach(function (n) { n.hidden = true; });
+            var oldEl = section.querySelector('[data-er-price-old]'), pe = section.querySelector('[data-er-price]');
+            var bt = section.querySelector('[data-er-buy-button]'), sp = section.querySelector('[data-er-sticky-price]');
+            if (oldEl && pe) {
+              if (bt && pe.textContent) bt.textContent = bt.textContent.replace(pe.textContent, oldEl.textContent);
+              if (sp) sp.textContent = oldEl.textContent;
+              pe.textContent = oldEl.textContent;
+            }
+          }
+          section.erPrice = function (cents) { return pct ? Math.round(cents * (100 - pct) / 100) : cents; };
+          if (pct && section.dataset.erCode) {
+            /* Applique le code automatiquement : il sera déduit au paiement. */
+            try {
+              if (!sessionStorage.getItem('er-code-' + section.dataset.erCode)) {
+                fetch('/discount/' + encodeURIComponent(section.dataset.erCode), { credentials: 'same-origin', redirect: 'manual' })
+                  .then(function () { sessionStorage.setItem('er-code-' + section.dataset.erCode, '1'); })
+                  .catch(function () {});
+              }
+            } catch (e) {}
+          }
+        })();
+      </script>
 
       <div class="er-buy__details">
         {%- for block in section.blocks -%}
@@ -231,7 +307,7 @@
   <div class="er-sticky" data-er-sticky hidden>
     <div class="er-sticky__text">
       <strong>{{ section.settings.sticky_title | default: product.title | escape }}</strong>
-      <span><span data-er-sticky-price>{{ price_text }}</span> · {{ section.settings.sticky_note | escape }}</span>
+      <span><span data-er-sticky-price>{{ display_text }}</span> · {{ section.settings.sticky_note | escape }}</span>
     </div>
     <button type="submit" form="{{ form_id }}" class="er-button" {% unless variant.available %}disabled{% endunless %}>{{ section.settings.sticky_button | escape }}</button>
   </div>
@@ -252,6 +328,11 @@
     { "type": "text", "id": "offer_title", "label": "Encadré : titre", "default": "Compris dans votre commande" },
     { "type": "text", "id": "button_label", "label": "Bouton", "default": "Ajouter au panier" },
     { "type": "checkbox", "id": "show_payments", "label": "Afficher les moyens de paiement", "default": true },
+    { "type": "header", "content": "Offre de lancement" },
+    { "type": "text", "id": "offer_code", "label": "Code promo (vide = pas d'offre affichée)", "default": "NOEL25" },
+    { "type": "number", "id": "offer_percent", "label": "Remise du code (%)", "default": 25 },
+    { "type": "text", "id": "offer_deadline", "label": "Fin de l'offre (AAAA-MM-JJTHH:MM:SS+01:00)", "default": "2026-12-08T23:59:59+01:00" },
+    { "type": "text", "id": "trust_text", "label": "Garantie sous le prix", "default": "Satisfait ou remboursé 30 jours, retour gratuit" },
     { "type": "header", "content": "Livraison en 3 étapes" },
     { "type": "text", "id": "step_1_title", "label": "Étape 1", "default": "Aujourd'hui" },
     { "type": "text", "id": "step_1_text", "label": "Étape 1 : texte", "default": "Vous commandez" },
