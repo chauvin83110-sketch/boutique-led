@@ -54,8 +54,8 @@
       bar.hidden = false;
       var io = new IntersectionObserver(function (entries) {
         var e = entries[0];
-        /* La barre apparaît quand le bouton principal est sorti par le haut de l'écran. */
-        bar.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0);
+        /* La barre apparaît dès que le bouton principal n'est pas à l'écran (dès l'arrivée sur téléphone). */
+        bar.classList.toggle('is-on', !e.isIntersecting);
       });
       io.observe(button);
     });
