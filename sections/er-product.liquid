@@ -163,6 +163,9 @@
           {%- endif -%}
         </button>
       {%- endform -%}
+      {%- if section.settings.reassure_text != blank -%}
+        <p class="er-reassure">{{ section.settings.reassure_text | escape }}</p>
+      {%- endif -%}
       {%- unless product.has_only_default_variant -%}
       <script>
         (function () {
@@ -308,6 +311,7 @@
     { "type": "text", "id": "offer_code", "label": "Code promo (vide = pas d'offre affichée)", "default": "NOEL25" },
     { "type": "number", "id": "offer_percent", "label": "Remise du code (%)", "default": 25 },
     { "type": "text", "id": "offer_deadline", "label": "Fin de l'offre (AAAA-MM-JJTHH:MM:SS+01:00)", "default": "2026-12-08T23:59:59+01:00" },
+    { "type": "text", "id": "reassure_text", "label": "Ligne sous le bouton", "default": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 30 jours pour essayer" },
     { "type": "text", "id": "trust_text", "label": "Garantie sous le prix", "default": "Satisfait ou remboursé 30 jours, retour gratuit" },
     { "type": "header", "content": "Livraison en 3 étapes" },
     { "type": "text", "id": "step_1_title", "label": "Étape 1", "default": "Aujourd'hui" },
