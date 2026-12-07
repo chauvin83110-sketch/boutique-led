@@ -97,6 +97,18 @@
     if (seen && Date.now() - parseFloat(seen) < days * 864e5) return;
     var delay = (parseFloat(d.getAttribute('data-delay')) || 20) * 1000;
     setTimeout(open, delay);
+    // Intention de sortie : souris qui quitte la page par le haut (ordinateur)
+    // ou remontée rapide vers le haut après avoir lu (mobile).
+    document.addEventListener('mouseout', function (ev) {
+      if (!ev.relatedTarget && ev.clientY <= 0) open();
+    });
+    var lastY = window.scrollY, maxY = lastY;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (y > maxY) maxY = y;
+      if (maxY > 600 && lastY - y > 250) open();
+      lastY = y;
+    }, { passive: true });
   }
 
   ready(function () {
