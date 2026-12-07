@@ -30,7 +30,10 @@
     {%- comment -%} Éclat Rubis : typographies, direction artistique et animations {%- endcomment -%}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    {%- comment -%} Polices Google chargées sans bloquer l'affichage (vitesse) {%- endcomment -%}
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
     {{ 'rubis.css' | asset_url | stylesheet_tag }}
     <script>document.documentElement.classList.add('er-js');setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove('er-js')},3000);</script>
     <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>

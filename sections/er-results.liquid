@@ -20,9 +20,9 @@
       {%- for block in section.blocks -%}
         <li class="er-result" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
-            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.caption, class: 'er-result__img' }}
+            {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 380px, 82vw', widths: '320, 600, 900', alt: block.settings.caption, class: 'er-result__img' }}
           {%- elsif block.settings.asset != blank -%}
-            <img class="er-result__img" src="{{ block.settings.asset | asset_url }}" alt="{{ block.settings.caption | escape }}" width="578" height="578" loading="lazy">
+            <img class="er-result__img" src="{{ block.settings.asset | asset_img_url: '600x' }}" srcset="{{ block.settings.asset | asset_img_url: '320x' }} 320w, {{ block.settings.asset | asset_img_url: '600x' }} 600w" sizes="(min-width: 900px) 380px, 82vw" alt="{{ block.settings.caption | escape }}" width="578" height="578" loading="lazy">
           {%- endif -%}
           <p class="er-result__caption">{{ block.settings.caption | escape }}</p>
         </li>
