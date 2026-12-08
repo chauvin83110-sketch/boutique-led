@@ -38,6 +38,24 @@
     <div class="er-head">
       <p class="er-head__title">{{ product.title | escape }}</p>
       {%- if section.settings.promise != blank -%}<p class="er-head__promise">{{ section.settings.promise | escape }}</p>{%- endif -%}
+      {%- if section.settings.top_show -%}
+        <div class="er-top">
+          <figure class="er-top__photo">
+            <img src="{{ 'er-ia-06-apres-seance.jpg' | asset_url }}" alt="Une femme de 50 ans au teint lumineux, souriante, son masque LED à la main" width="928" height="1152" loading="eager" fetchpriority="high">
+            <figcaption>Illustration</figcaption>
+          </figure>
+          <ul class="er-top__benefits">
+            {%- for i in (1..3) -%}
+              {%- assign key = 'top_benefit_' | append: i -%}
+              {%- if section.settings[key] != blank -%}<li>{{ section.settings[key] | escape }}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <div class="er-top__buy">
+            <p class="er-top__price"><strong data-er-quick-price>{{ display_text }}</strong><span>{{ section.settings.price_note | escape }}</span></p>
+            <p class="er-top__guarantee">{{ section.settings.top_guarantee | escape }}</p>
+          </div>
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="er-gallery" data-er-gallery>
@@ -186,6 +204,7 @@
             idInput.value = v.id;
             var shown = fmt(v.price);
             if (priceEl) priceEl.textContent = shown;
+            [].forEach.call(section.querySelectorAll('[data-er-quick-price]'), function (q) { q.textContent = shown; });
             if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + shown : 'Bientôt disponible'; }
             var sp = section.querySelector('[data-er-sticky-price]');
             if (sp) sp.textContent = shown;
@@ -307,6 +326,12 @@
     { "type": "text", "id": "offer_title", "label": "Encadré : titre", "default": "Compris dans votre commande" },
     { "type": "text", "id": "button_label", "label": "Bouton", "default": "Ajouter au panier" },
     { "type": "checkbox", "id": "show_payments", "label": "Afficher les moyens de paiement", "default": true },
+    { "type": "header", "content": "Haut de page téléphone" },
+    { "type": "checkbox", "id": "top_show", "label": "Afficher la photo, les bénéfices, le prix et la garantie en haut (téléphone)", "default": true },
+    { "type": "text", "id": "top_benefit_1", "label": "Bénéfice 1", "default": "Teint lumineux" },
+    { "type": "text", "id": "top_benefit_2", "label": "Bénéfice 2", "default": "Peau plus ferme" },
+    { "type": "text", "id": "top_benefit_3", "label": "Bénéfice 3", "default": "Traits reposés" },
+    { "type": "text", "id": "top_guarantee", "label": "Garantie en haut", "default": "30 jours pour essayer, retour gratuit" },
     { "type": "header", "content": "Offre de lancement" },
     { "type": "text", "id": "offer_code", "label": "Code promo (vide = pas d'offre affichée)", "default": "NOEL25" },
     { "type": "number", "id": "offer_percent", "label": "Remise du code (%)", "default": 25 },
