@@ -287,6 +287,24 @@
 }
 @media (min-width: 800px) { .er-head { display: none; } }
 
+/* Haut de page téléphone : bénéfice sur la peau, prix et garantie sans défiler */
+.er-top { margin-top: 12px; }
+.er-top__rating { display: block; margin: 0 0 8px; text-decoration: none; color: var(--er-encre); font-size: 14px; }
+.er-top__photo { position: relative; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--er-champagne); }
+.er-top__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+.er-top__photo figcaption { position: absolute; right: 8px; bottom: 6px; font: 500 10px/1 var(--er-sans); color: #fff; opacity: 0.8; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.er .er-top__benefits { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.er .er-top__benefits li { margin: 0; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--er-rubis); color: var(--er-rubis); font: 600 12.5px/1.2 var(--er-sans); }
+.er-top__buy { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.er-top__price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.er-top__old { font-size: 16px; color: var(--er-sub); }
+.er-top__pct { padding: 3px 8px; border-radius: 999px; background: var(--er-rubis); color: #fff; font: 700 12px/1 var(--er-sans); }
+.er-top__price [hidden] { display: none; }
+.er-top__price strong { font: 700 28px/1 var(--er-serif); color: var(--er-encre); }
+.er-top__price span { font-size: 13px; color: var(--er-sub); }
+.er-top__guarantee { margin: 0; font: 600 14px/1.3 var(--er-sans); color: var(--er-rubis); }
+@media (min-width: 800px) { .er-top { display: none; } }
+
 /* Galerie : on fait glisser les photos au doigt */
 .er-gallery { position: relative; min-width: 0; }
 .er-gallery__track {
