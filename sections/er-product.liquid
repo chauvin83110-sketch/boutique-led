@@ -40,6 +40,11 @@
       {%- if section.settings.promise != blank -%}<p class="er-head__promise">{{ section.settings.promise | escape }}</p>{%- endif -%}
       {%- if section.settings.top_show -%}
         <div class="er-top">
+          {%- if product.metafields.judgeme.badge != blank -%}
+            <a class="er-top__rating" href="#judgeme_product_reviews" aria-label="Voir les avis des clientes">
+              <span class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</span>
+            </a>
+          {%- endif -%}
           <figure class="er-top__photo">
             <img src="{{ 'er-ia-06-apres-seance.jpg' | asset_url }}" alt="Une femme de 50 ans au teint lumineux, souriante, son masque LED à la main" width="928" height="1152" loading="eager" fetchpriority="high">
             <figcaption>Illustration</figcaption>
