@@ -27,7 +27,7 @@
         "c3": {
           "type": "check",
           "settings": {
-            "text": "Une peau qui paraît plus ferme : un ovale et un cou plus nets, même sur les photos de profil"
+            "text": "Un bas du visage et un cou qui paraissent plus fermes, même sur les photos de profil"
           }
         },
         "c4": {
@@ -359,7 +359,7 @@
           "settings": {
             "icon": "face",
             "title": "Un visage et un cou plus fermes d'aspect",
-            "text": "Le masque éclaire aussi le cou, la zone qui marque souvent en premier. Avec la régularité, la peau paraît plus tonique et l'ovale plus net."
+            "text": "Le masque éclaire aussi le cou, la zone qui marque souvent en premier. Avec la régularité, la peau paraît plus tonique et le bas du visage plus ferme."
           }
         },
         "e3": {
