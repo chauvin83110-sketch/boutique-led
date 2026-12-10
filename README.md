@@ -12,7 +12,7 @@ Produits, prix, pages légales et réglages restent dans l'admin Shopify. Seul l
 | `assets/gsap.min.js`, `assets/ScrollTrigger.min.js` | GSAP 3.12.5, hébergé avec le thème (pas de CDN externe) |
 | `assets/eclat-rubis-logo-horizontal-*.svg`, `assets/eclat-rubis-icone.svg`, `assets/favicon-*.png` | Logo « Aube ». Affiché automatiquement dans l'en-tête et comme favicon tant qu'aucun logo n'est choisi dans les réglages du thème (`blocks/_header-logo.liquid`, `layout/theme.liquid`) |
 | `sections/er-hero.liquid` | Héros sombre : la lumière rouge « s'allume », puis le titre apparaît ligne par ligne |
-| `sections/er-signs.liquid` | « Ce n'est pas dans votre tête » : teint, ovale, cou |
+| `sections/er-signs.liquid` | « Ce n'est pas dans votre tête » : teint, bas du visage, cou |
 | `sections/er-ritual.liquid` | Rituel de 10 minutes : section épinglée sur ordinateur, le cadran se remplit au défilement |
 | `sections/er-compare.liquid` | Institut contre masque, chiffres qui défilent |
 | `sections/er-guarantee.liquid` | Garantie 30 jours |
