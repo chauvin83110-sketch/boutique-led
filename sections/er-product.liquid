@@ -83,6 +83,15 @@
               {%- endif -%}
             </div>
           {%- endfor -%}
+          {%- assign er_car_lang = 'fr' -%}
+          {%- if request.locale.iso_code == 'de' -%}{%- assign er_car_lang = 'de' -%}{%- endif -%}
+          {%- for i in (1..5) -%}
+            {%- assign er_car_file = 'er-car-' | append: er_car_lang | append: '-' | append: i | append: '.jpg' -%}
+            {%- assign er_car_key = 'er.car_alt_' | append: i -%}
+            <div class="er-gallery__slide er-gallery__slide--car">
+              <img src="{{ er_car_file | asset_url }}" alt="{{ er_car_key | t | escape }}" width="1000" height="1000" loading="lazy" decoding="async">
+            </div>
+          {%- endfor -%}
         {%- else -%}
           {%- for i in (1..3) -%}
             <div class="er-gallery__slide er-gallery__slide--empty">

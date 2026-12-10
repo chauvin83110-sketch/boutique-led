@@ -1098,6 +1098,11 @@
     "date_locale": "de-DE",
     "minutes_session": "{{ n }} Minuten pro Anwendung",
     "stars": "{{ n }} von 5 Sternen",
-    "offer_text_html": "Weihnachtsangebot: -{{ pct }} % mit dem Code <strong>{{ code }}</strong>, wird an der Kasse automatisch angewendet."
+    "offer_text_html": "Weihnachtsangebot: -{{ pct }} % mit dem Code <strong>{{ code }}</strong>, wird an der Kasse automatisch angewendet.",
+    "car_alt_1": "Schöne Haut beginnt hier, mit rotem Licht",
+    "car_alt_2": "Warum rotes Licht Ihrer Haut guttut",
+    "car_alt_3": "Entdecken Sie die Rotlicht-Pflege für zu Hause",
+    "car_alt_4": "Ein sanftes Ritual, Ausstrahlung, die man sieht",
+    "car_alt_5": "Éclat Rubis im Vergleich"
   }
 }

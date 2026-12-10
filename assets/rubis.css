@@ -731,3 +731,7 @@
   #shopify-pc__banner .shopify-pc__banner__btns { flex: 1 1 100% !important; gap: 8px !important; }
   #shopify-pc__banner .shopify-pc__banner__btns button { min-height: 38px !important; padding: 8px 10px !important; font-size: 13px !important; }
 }
+
+/* Slides du carrousel (visuels FR/DE) : jamais rognées */
+.er-gallery__slide--car { background: #fbf1ee; }
+.er-gallery__slide--car img { object-fit: contain; object-position: center; }
