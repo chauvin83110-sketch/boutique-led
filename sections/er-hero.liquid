@@ -50,6 +50,7 @@
             {%- else -%}
               {%- assign want = section.settings.card_2_variant -%}{%- assign label = section.settings.card_2_label -%}
             {%- endif -%}
+            {%- if label == 'Masque visage' -%}{%- assign label = 'er.hero_card_face' | t -%}{%- elsif label == 'Masque cou' -%}{%- assign label = 'er.hero_card_neck' | t -%}{%- endif -%}
             {%- assign card_img = blank -%}{%- assign card_url = mp.url -%}
             {%- for v in mp.variants -%}
               {%- if v.title == want -%}

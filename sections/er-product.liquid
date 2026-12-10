@@ -65,7 +65,7 @@
               <b class="er-top__pct" data-er-quick-pct {% if er_pct == 0 %}hidden{% endif %}>-{{ er_pct }} %</b>
               <span>{{ section.settings.price_note | escape }}</span>
             </p>
-            <p class="er-top__guarantee">{{ section.settings.top_guarantee | escape }}</p>
+            <p class="er-top__guarantee">{%- if section.settings.top_guarantee == '30 jours pour essayer, retour gratuit' -%}{{ 'er.top_guarantee' | t }}{%- else -%}{{ section.settings.top_guarantee | escape }}{%- endif -%}</p>
           </div>
         </div>
       {%- endif -%}
@@ -130,7 +130,7 @@
       {%- endif -%}
       <ul class="er-trust">
         <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- if section.settings.trust_text == 'Satisfait ou remboursé 30 jours, retour gratuit' -%}{{ 'er.trust_text' | t }}{%- else -%}{{ section.settings.trust_text | escape }}{%- endif -%}</li>
-        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-er-delivery-date>Livraison offerte et suivie</span></li>
+        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-er-delivery-date>{{ 'er.delivery_line' | t }}</span></li>
       </ul>
 
       {%- unless product.has_only_default_variant -%}
