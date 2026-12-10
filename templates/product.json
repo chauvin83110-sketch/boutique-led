@@ -61,7 +61,7 @@
           "type": "detail",
           "settings": {
             "title": "Quand vais-je le recevoir ?",
-            "text": "<p>Votre masque arrive généralement en 8 à 10 jours ouvrés après votre commande. La livraison est offerte. Vous recevez un numéro de suivi par e-mail dès que le colis part.</p>"
+            "text": "<p>Votre masque arrive en 8 à 12 jours ouvrés après votre commande. La livraison est offerte. Vous recevez un numéro de suivi par e-mail dès que le colis part.</p>"
           }
         },
         "d2": {
@@ -112,7 +112,7 @@
         "step_1_text": "Vous commandez",
         "step_2_title": "Sous 1 à 3 jours",
         "step_2_text": "Votre colis part",
-        "step_3_title": "Généralement 8 à 10 jours ouvrés",
+        "step_3_title": "8 à 12 jours ouvrés",
         "step_3_text": "Il arrive chez vous",
         "delivery_dates": false,
         "delivery_max": 12,
@@ -690,7 +690,7 @@
           "type": "question",
           "settings": {
             "question": "Quand vais-je le recevoir ?",
-            "answer": "<p>Votre masque arrive généralement en 8 à 10 jours ouvrés après votre commande. La livraison est offerte. Vous recevez un numéro de suivi par e-mail dès que le colis part.</p>"
+            "answer": "<p>Votre masque arrive en 8 à 12 jours ouvrés après votre commande. La livraison est offerte. Vous recevez un numéro de suivi par e-mail dès que le colis part.</p>"
           }
         },
         "q6": {
