@@ -117,7 +117,7 @@
         </div>
       {%- endif -%}
       <ul class="er-trust">
-        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ section.settings.trust_text | escape }}</li>
+        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- if section.settings.trust_text == 'Satisfait ou remboursé 30 jours, retour gratuit' -%}{{ 'er.trust_text' | t }}{%- else -%}{{ section.settings.trust_text | escape }}{%- endif -%}</li>
         <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-er-delivery-date>Livraison offerte et suivie</span></li>
       </ul>
 
@@ -195,7 +195,7 @@
         </button>
       {%- endform -%}
       {%- if section.settings.reassure_text != blank -%}
-        <p class="er-reassure">{{ section.settings.reassure_text | escape }}</p>
+        <p class="er-reassure">{%- if section.settings.reassure_text contains 'Sans danger pour les yeux' -%}{{ 'er.reassure_text' | t }}{%- else -%}{{ section.settings.reassure_text | escape }}{%- endif -%}</p>
       {%- endif -%}
       {%- unless product.has_only_default_variant -%}
       <script>
