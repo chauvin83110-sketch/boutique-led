@@ -22,7 +22,7 @@
     <ul class="er-reviews__list" data-er-stagger>
       {%- for block in section.blocks -%}
         <li class="er-review" {{ block.shopify_attributes }}>
-          <p class="er-review__stars" role="img" aria-label="{{ block.settings.stars }} étoiles sur 5">
+          <p class="er-review__stars" role="img" aria-label="{{ 'er.stars' | t: n: block.settings.stars }}">
             {%- for i in (1..5) -%}
               {%- if i <= block.settings.stars -%}<span>★</span>{%- else -%}<span class="is-off">★</span>{%- endif -%}
             {%- endfor -%}
@@ -36,7 +36,7 @@
 
   <dialog class="er-dialog" id="ErReviews-{{ section.id }}" aria-labelledby="ErReviewsTitle-{{ section.id }}">
     <div class="er-dialog__inner">
-      <button type="button" class="er-dialog__close" data-er-dialog-close aria-label="Fermer">×</button>
+      <button type="button" class="er-dialog__close" data-er-dialog-close aria-label="{{ 'er.close' | t }}">×</button>
       <h2 id="ErReviewsTitle-{{ section.id }}">{{ section.settings.dialog_title | escape }}</h2>
       <div class="er-dialog__intro">{{ section.settings.dialog_text }}</div>
     </div>
