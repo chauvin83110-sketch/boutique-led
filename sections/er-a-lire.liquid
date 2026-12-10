@@ -7,7 +7,7 @@
   <div class="er__inner">
     <div class="er-alire__head" data-er-reveal>
       <h2 class="er-alire__title">{{ section.settings.title | escape }}</h2>
-      <a class="er-alire__all" href="{{ section.settings.blog_url | default: '/blogs/journal' }}">Tout le journal</a>
+      <a class="er-alire__all" href="{{ section.settings.blog_url | default: '/blogs/journal' }}">{{ 'er.all_journal' | t }}</a>
     </div>
     <ul class="er-alire__list" role="list">
       {%- for h in handles -%}

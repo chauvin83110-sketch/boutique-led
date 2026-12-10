@@ -13,7 +13,7 @@
         {%- endfor -%}
       </ol>
     </div>
-    <div class="er-ritual__dial" role="img" aria-label="{{ section.settings.minutes }} minutes par séance">
+    <div class="er-ritual__dial" role="img" aria-label="{{ 'er.minutes_session' | t: n: section.settings.minutes }}">
       <svg viewBox="0 0 200 200" aria-hidden="true">
         <circle class="er-ritual__track" cx="100" cy="100" r="92"></circle>
         <circle class="er-ritual__arc" cx="100" cy="100" r="92"></circle>

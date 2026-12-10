@@ -377,5 +377,26 @@
       "success_moderated": "Commentaire publié, en attente de modération",
       "success": "Commentaire publié"
     }
+  },
+  "er": {
+    "business_days": "jours ouvrés",
+    "duo_note": "15 pour l’ensemble visage + cou",
+    "unavailable": "Bientôt disponible",
+    "photo_soon": "Photo à venir",
+    "photo_n_soon": "Photo {{ n }} à venir",
+    "privacy": "Politique de confidentialité",
+    "all_journal": "Tout le journal",
+    "close": "Fermer",
+    "payments_aria": "Moyens de paiement acceptés",
+    "delivery_aria": "Livraison",
+    "gallery_aria": "Photos du masque",
+    "reviews_aria": "Voir les avis des clientes",
+    "alt_hero": "Une femme de 50 ans au teint lumineux, souriante, son masque LED à la main",
+    "latest": "Au plus tard le {{ date }}",
+    "delivered_by": "Livré au plus tard le {{ date }}, livraison offerte",
+    "date_locale": "fr-FR",
+    "minutes_session": "{{ n }} minutes par séance",
+    "stars": "{{ n }} étoiles sur 5",
+    "offer_text_html": "Offre de Noël : -{{ pct }} % avec le code <strong>{{ code }}</strong>, appliqué automatiquement au paiement."
   }
 }

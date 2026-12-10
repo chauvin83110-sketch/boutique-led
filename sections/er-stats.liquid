@@ -18,7 +18,7 @@
 
   <dialog class="er-dialog" id="ErSources-{{ section.id }}" aria-labelledby="ErSourcesTitle-{{ section.id }}">
     <div class="er-dialog__inner">
-      <button type="button" class="er-dialog__close" data-er-dialog-close aria-label="Fermer">×</button>
+      <button type="button" class="er-dialog__close" data-er-dialog-close aria-label="{{ 'er.close' | t }}">×</button>
       <h2 id="ErSourcesTitle-{{ section.id }}">{{ section.settings.sources_title | escape }}</h2>
       <div class="er-dialog__intro">{{ section.settings.sources_intro }}</div>
       <ul class="er-dialog__list">

@@ -1,14 +1,15 @@
 {%- comment -%} Délai : 15 jours ouvrés pour l'ensemble visage + cou (variante dont le nom contient « + ») ou les produits tagués « livraison-15j ». {%- endcomment -%}
 {%- assign er_delivery_max = section.settings.delivery_max -%}
-{%- assign er_delivery_from = section.settings.delivery_max | append: ' jours ouvrés' -%}
+{%- assign er_bd = 'er.business_days' | t -%}
+{%- assign er_delivery_from = section.settings.delivery_max | append: ' ' | append: er_bd -%}
 {%- assign er_delivery_to = er_delivery_from -%}
 {%- assign er_has_duo = false -%}
 {%- for v in product.variants -%}{%- if v.title contains '+' -%}{%- assign er_has_duo = true -%}{%- endif -%}{%- endfor -%}
 {%- if product.tags contains 'livraison-15j' -%}
   {%- assign er_delivery_max = 15 -%}
-  {%- assign er_delivery_to = '15 jours ouvrés' -%}
+  {%- assign er_delivery_to = '15 ' | append: er_bd -%}
 {%- elsif er_has_duo -%}
-  {%- assign er_delivery_to = er_delivery_from | append: ' (15 pour l’ensemble visage + cou)' -%}
+  {%- assign er_delivery_to = er_delivery_from | append: ' (' | append: 'er.duo_note' | t | append: ')' -%}
   {%- if product.selected_or_first_available_variant.title contains '+' -%}{%- assign er_delivery_max = 15 -%}{%- endif -%}
 {%- endif -%}
 {%- liquid
@@ -38,7 +39,7 @@
     <div class="er-head">
       <p class="er-head__title">{{ product.title | escape }}</p>
       {%- if product.metafields.judgeme.badge != blank -%}
-        <a class="er-top__rating" href="#judgeme_product_reviews" aria-label="Voir les avis des clientes">
+        <a class="er-top__rating" href="#judgeme_product_reviews" aria-label="{{ 'er.reviews_aria' | t }}">
           <span class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</span>
         </a>
       {%- endif -%}
@@ -46,7 +47,7 @@
       {%- if section.settings.top_show -%}
         <div class="er-top">
           <figure class="er-top__photo">
-            <img src="{{ 'er-ia-06-top.jpg' | asset_url }}" alt="Une femme de 50 ans au teint lumineux, souriante, son masque LED à la main" width="720" height="450" decoding="async" loading="eager" fetchpriority="high">
+            <img src="{{ 'er-ia-06-top.jpg' | asset_url }}" alt="{{ 'er.alt_hero' | t | escape }}" width="720" height="450" decoding="async" loading="eager" fetchpriority="high">
             <figcaption>Illustration</figcaption>
           </figure>
           <ul class="er-top__benefits">
@@ -71,7 +72,7 @@
     </div>
 
     <div class="er-gallery" data-er-gallery>
-      <div class="er-gallery__track" data-er-gallery-track tabindex="0" aria-label="Photos du masque">
+      <div class="er-gallery__track" data-er-gallery-track tabindex="0" aria-label="{{ 'er.gallery_aria' | t }}">
         {%- if product.media.size > 0 -%}
           {%- for media in product.media -%}
             <div class="er-gallery__slide" data-media-id="{{ media.id }}">
@@ -87,7 +88,7 @@
             <div class="er-gallery__slide er-gallery__slide--empty">
               <div class="er-gallery__glow" aria-hidden="true"></div>
               <img src="{{ 'eclat-rubis-icone.svg' | asset_url }}" alt="" width="96" height="96" loading="lazy">
-              <span>Photo {{ i }} à venir</span>
+              <span>{{ 'er.photo_n_soon' | t: n: i }}</span>
             </div>
           {%- endfor -%}
         {%- endif -%}
@@ -112,7 +113,7 @@
       </p>
       {%- if section.settings.offer_code != blank -%}
         <div class="er-code" data-er-code-box {% if er_pct == 0 %}hidden{% endif %}>
-          <span>Offre de Noël : -{{ er_pct }} % avec le code <strong>{{ section.settings.offer_code | escape }}</strong>, appliqué automatiquement au paiement.</span>
+          <span>{{ 'er.offer_text_html' | t: pct: er_pct, code: section.settings.offer_code }}</span>
         </div>
       {%- endif -%}
       <ul class="er-trust">
@@ -189,7 +190,7 @@
           {%- if variant.available -%}
             {{ section.settings.button_label | escape }} · {{ display_text }}
           {%- else -%}
-            Bientôt disponible
+            {{ 'er.unavailable' | t }}
           {%- endif -%}
         </button>
       {%- endform -%}
@@ -217,7 +218,7 @@
             var shown = fmt(v.price);
             if (priceEl) priceEl.textContent = shown;
             if (section.erQuick) section.erQuick(v.price);
-            if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + shown : 'Bientôt disponible'; }
+            if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + shown : {{ 'er.unavailable' | t | json }}; }
             var sp = section.querySelector('[data-er-sticky-price]');
             if (sp) sp.textContent = shown;
             var sb = section.querySelector('[data-er-sticky] button');
@@ -244,17 +245,17 @@
 
 
       {%- if section.settings.show_payments and shop.enabled_payment_types.size > 0 -%}
-        <ul class="er-buy__payments" aria-label="Moyens de paiement acceptés">
+        <ul class="er-buy__payments" aria-label="{{ 'er.payments_aria' | t }}">
           {%- for type in shop.enabled_payment_types -%}
             <li>{{ type | payment_type_svg_tag: class: 'er-buy__payment' }}</li>
           {%- endfor -%}
         </ul>
       {%- endif -%}
 
-      <ol class="er-timeline" data-er-timeline aria-label="Livraison">
+      <ol class="er-timeline" data-er-timeline aria-label="{{ 'er.delivery_aria' | t }}">
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_1_title | escape }}</strong><span>{{ section.settings.step_1_text | escape }}</span></li>
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_2_title | escape }}</strong><span>{{ section.settings.step_2_text | escape }}</span></li>
-        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}" data-days-base="{{ section.settings.delivery_max }}">{%- assign er_step3 = er_delivery_max | append: ' jours ouvrés' -%}{{ section.settings.step_3_title | replace: er_delivery_from, er_step3 | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
+        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}" data-days-base="{{ section.settings.delivery_max }}">{%- assign er_step3 = er_delivery_max | append: ' ' | append: er_bd -%}{{ section.settings.step_3_title | replace: er_delivery_from, er_step3 | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
       </ol>
       {%- if section.settings.delivery_dates -%}
       <script>
@@ -266,10 +267,10 @@
             if (!(days > 0)) return;
             var d = new Date();
             while (days > 0) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) days--; }
-            var txt = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-            el.textContent = 'Au plus tard le ' + txt;
+            var txt = d.toLocaleDateString({{ 'er.date_locale' | t | json }}, { weekday: 'long', day: 'numeric', month: 'long' });
+            el.textContent = {{ 'er.latest' | t: date: '__D__' | json }}.replace('__D__', txt);
             var short = el.closest('[data-er-product]').querySelector('[data-er-delivery-date]');
-            if (short) short.textContent = 'Livré au plus tard le ' + txt + ', livraison offerte';
+            if (short) short.textContent = {{ 'er.delivered_by' | t: date: '__D__' | json }}.replace('__D__', txt);
           }
           el.erRender = render;
           render();

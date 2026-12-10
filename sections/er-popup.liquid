@@ -2,7 +2,7 @@
 <dialog class="er-dialog er-popup" id="ErPopup" aria-labelledby="ErPopupTitle"
   data-er-popup data-delay="{{ section.settings.delay }}" data-days="{{ section.settings.days }}">
   <div class="er-dialog__inner er-popup__inner">
-    <button type="button" class="er-dialog__close" data-er-popup-close aria-label="Fermer">×</button>
+    <button type="button" class="er-dialog__close" data-er-popup-close aria-label="{{ 'er.close' | t }}">×</button>
     {%- form 'customer', id: 'ErPopupForm', class: 'er-popup__form' -%}
       {%- if form.posted_successfully? -%}
         <div data-er-popup-done>
@@ -27,7 +27,7 @@
         <button type="button" class="er-popup__no" data-er-popup-close>{{ section.settings.decline | escape }}</button>
         <p class="er-popup__legal">
           {{ section.settings.legal | escape }}
-          {%- if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">Politique de confidentialité</a>{%- endif -%}
+          {%- if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">{{ 'er.privacy' | t }}</a>{%- endif -%}
         </p>
       {%- endif -%}
     {%- endform -%}

@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin language editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "blocks": {
     "load_video": "Video laden: {{ description }}",
@@ -1087,5 +1078,26 @@
         }
       }
     }
+  },
+  "er": {
+    "business_days": "Werktage",
+    "duo_note": "15 für das Set Gesicht + Hals",
+    "unavailable": "Bald verfügbar",
+    "photo_soon": "Foto folgt",
+    "photo_n_soon": "Foto {{ n }} folgt",
+    "privacy": "Datenschutzerklärung",
+    "all_journal": "Das ganze Magazin",
+    "close": "Schließen",
+    "payments_aria": "Akzeptierte Zahlungsmethoden",
+    "delivery_aria": "Lieferung",
+    "gallery_aria": "Fotos der Maske",
+    "reviews_aria": "Kundenbewertungen ansehen",
+    "alt_hero": "Eine 50-jährige Frau mit strahlendem Teint, lächelnd, ihre LED-Maske in der Hand",
+    "latest": "Spätestens am {{ date }}",
+    "delivered_by": "Geliefert spätestens am {{ date }}, kostenloser Versand",
+    "date_locale": "de-DE",
+    "minutes_session": "{{ n }} Minuten pro Anwendung",
+    "stars": "{{ n }} von 5 Sternen",
+    "offer_text_html": "Weihnachtsangebot: -{{ pct }} % mit dem Code <strong>{{ code }}</strong>, wird an der Kasse automatisch angewendet."
   }
 }
