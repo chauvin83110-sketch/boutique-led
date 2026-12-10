@@ -1080,6 +1080,9 @@
     }
   },
   "er": {
+    "trust_text": "30 Tage Zufriedenheitsgarantie, kostenlose Rücksendung",
+    "reassure_text": "Augenschonend dank mitgelieferter Schutzabdeckung · Schrittweise Ergebnisse ab 4 bis 8 Wochen · 30 Tage zum Testen",
+    "minutes_per_session": "Minuten pro Anwendung",
     "business_days": "Werktage",
     "duo_note": "15 für das Set Gesicht + Hals",
     "unavailable": "Bald verfügbar",
