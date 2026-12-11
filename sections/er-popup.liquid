@@ -1,4 +1,5 @@
 {%- if section.settings.enabled -%}
+{%- assign er_de = false -%}{%- if request.locale.iso_code == 'de' -%}{%- assign er_de = true -%}{%- endif -%}
 <dialog class="er-dialog er-popup" id="ErPopup" aria-labelledby="ErPopupTitle"
   data-er-popup data-delay="{{ section.settings.delay }}" data-days="{{ section.settings.days }}">
   <div class="er-dialog__inner er-popup__inner">
@@ -6,27 +7,27 @@
     {%- form 'customer', id: 'ErPopupForm', class: 'er-popup__form' -%}
       {%- if form.posted_successfully? -%}
         <div data-er-popup-done>
-          <p class="er-popup__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-          <h2 id="ErPopupTitle">{{ section.settings.done_title | escape }}</h2>
-          <p class="er-popup__text">{{ section.settings.done_text | escape }}</p>
-          <button type="button" class="er-button er-popup__button" data-er-popup-close>{{ section.settings.done_button | escape }}</button>
+          <p class="er-popup__eyebrow">{% if er_de %}{{ 'er.popup_eyebrow' | t }}{% else %}{{ section.settings.eyebrow | escape }}{% endif %}</p>
+          <h2 id="ErPopupTitle">{% if er_de %}{{ 'er.popup_done_title' | t }}{% else %}{{ section.settings.done_title | escape }}{% endif %}</h2>
+          <p class="er-popup__text">{% if er_de %}{{ 'er.popup_done_text' | t }}{% else %}{{ section.settings.done_text | escape }}{% endif %}</p>
+          <button type="button" class="er-button er-popup__button" data-er-popup-close>{% if er_de %}{{ 'er.popup_done_button' | t }}{% else %}{{ section.settings.done_button | escape }}{% endif %}</button>
         </div>
       {%- else -%}
-        <p class="er-popup__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-        <h2 id="ErPopupTitle">{{ section.settings.title | escape }}</h2>
-        <p class="er-popup__text">{{ section.settings.text | escape }}</p>
+        <p class="er-popup__eyebrow">{% if er_de %}{{ 'er.popup_eyebrow' | t }}{% else %}{{ section.settings.eyebrow | escape }}{% endif %}</p>
+        <h2 id="ErPopupTitle">{% if er_de %}{{ 'er.popup_title' | t }}{% else %}{{ section.settings.title | escape }}{% endif %}</h2>
+        <p class="er-popup__text">{% if er_de %}{{ 'er.popup_text' | t }}{% else %}{{ section.settings.text | escape }}{% endif %}</p>
         <input type="hidden" name="contact[tags]" value="newsletter,popup-bienvenue">
-        <label class="er-popup__label" for="ErPopupEmail">{{ section.settings.label | escape }}</label>
+        <label class="er-popup__label" for="ErPopupEmail">{% if er_de %}{{ 'er.popup_label' | t }}{% else %}{{ section.settings.label | escape }}{% endif %}</label>
         <input class="er-popup__input" id="ErPopupEmail" type="email" name="contact[email]" required
-          autocomplete="email" inputmode="email" placeholder="prenom@exemple.fr"
+          autocomplete="email" inputmode="email" placeholder="{% if er_de %}vorname@beispiel.de{% else %}prenom@exemple.fr{% endif %}"
           {% if form.errors %}aria-invalid="true" aria-describedby="ErPopupError" data-er-popup-error{% endif %}>
         {%- if form.errors -%}
-          <p class="er-popup__error" id="ErPopupError">{{ section.settings.error_text | escape }}</p>
+          <p class="er-popup__error" id="ErPopupError">{% if er_de %}{{ 'er.popup_error_text' | t }}{% else %}{{ section.settings.error_text | escape }}{% endif %}</p>
         {%- endif -%}
-        <button type="submit" class="er-button er-popup__button">{{ section.settings.button | escape }}</button>
-        <button type="button" class="er-popup__no" data-er-popup-close>{{ section.settings.decline | escape }}</button>
+        <button type="submit" class="er-button er-popup__button">{% if er_de %}{{ 'er.popup_button' | t }}{% else %}{{ section.settings.button | escape }}{% endif %}</button>
+        <button type="button" class="er-popup__no" data-er-popup-close>{% if er_de %}{{ 'er.popup_decline' | t }}{% else %}{{ section.settings.decline | escape }}{% endif %}</button>
         <p class="er-popup__legal">
-          {{ section.settings.legal | escape }}
+          {% if er_de %}{{ 'er.popup_legal' | t }}{% else %}{{ section.settings.legal | escape }}{% endif %}
           {%- if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">{{ 'er.privacy' | t }}</a>{%- endif -%}
         </p>
       {%- endif -%}
