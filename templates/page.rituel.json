@@ -80,7 +80,7 @@
       "settings": {
         "dark": true,
         "title": "La technique : pourquoi la lumière rouge",
-        "text": "<p>Avec les années, et encore plus à la ménopause, la peau fabrique moins de collagène. Elle devient plus fine, moins ferme, et les rides se creusent.</p><p>La lumière rouge (630 nm) et proche infrarouge (850 nm) pénètre la peau sans la chauffer ni l'abîmer. Elle redonne de l'énergie aux cellules qui fabriquent le collagène et l'élastine. Les chercheurs appellent ça la photobiomodulation. Elle est étudiée depuis plus de 20 ans.</p><p>Le rouge agit en surface, sur l'éclat et le grain de la peau. Le proche infrarouge va plus profond, là où se trouvent les fibres de collagène. C'est pour ça que le masque Éclat Rubis réunit les deux.</p>"
+        "text": "<p>Avec les années, et encore plus à la ménopause, la peau fabrique moins de ce qui la garde ferme et souple. Elle devient plus fine, moins ferme, et les rides se creusent.</p><p>La lumière rouge entre dans la peau sans la chauffer ni l'abîmer. Elle réveille les petites cellules qui gardent la peau ferme et souple. Les chercheurs étudient ça depuis plus de 20 ans.</p><p>Une partie de la lumière travaille en surface, pour l'éclat et le grain de la peau. L'autre, invisible, va plus profond. C'est pour ça que le masque Éclat Rubis réunit les deux.</p>"
       }
     },
     "stats": {
@@ -90,8 +90,8 @@
         "title_accent": "sur la lumière rouge",
         "more_label": "En savoir plus",
         "sources_title": "D'où viennent ces chiffres ?",
-        "sources_intro": "<p>La lumière rouge et proche infrarouge est étudiée depuis plus de 20 ans par des universités et des dermatologues. Voici les études publiées dont viennent les chiffres de notre page. Elles portent sur la lumière rouge en général, avec différents appareils. Les résultats varient d'une personne à l'autre.</p>",
-        "sources_note": "Le masque Éclat Rubis utilise les longueurs d'onde étudiées (630 nm et 850 nm). Appareil à usage esthétique, sans finalité médicale."
+        "sources_intro": "<p>La lumière rouge est étudiée depuis plus de 20 ans par des universités et des dermatologues. Voici les études publiées dont viennent les chiffres de notre page. Elles portent sur la lumière rouge en général, avec différents appareils. Les résultats varient d'une personne à l'autre.</p>",
+        "sources_note": "Le masque Éclat Rubis utilise les mêmes lumières que celles étudiées. C'est un appareil de beauté : il ne soigne pas de maladie."
       },
       "blocks": {
         "n1": {
@@ -118,7 +118,7 @@
             "prefix": "+",
             "number": 19,
             "suffix": " %",
-            "text": "d'élasticité et plus de fibres de collagène observées, avec le rouge et l'infrarouge combinés."
+            "text": "de souplesse en plus et une peau plus solide à l'intérieur, avec la lumière rouge et la lumière invisible ensemble."
           }
         },
         "o1": {
@@ -237,7 +237,7 @@
         "product": "masque-led-lumiere-rouge-visage-et-cou",
         "title": "Ce soir, commencez votre rituel.",
         "button_label": "Découvrir le masque, 249 €",
-        "note": "Appareil à usage esthétique, sans finalité médicale."
+        "note": "Appareil de beauté : il ne soigne pas de maladie."
       }
     }
   },
