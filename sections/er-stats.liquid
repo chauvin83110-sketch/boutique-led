@@ -28,7 +28,7 @@
               <strong>{{ block.settings.claim | escape }}</strong>
               <span>{{ block.settings.detail | escape }}</span>
               {%- if block.settings.url != blank -%}
-                <a href="{{ block.settings.url }}" target="_blank" rel="noopener nofollow">Voir l'étude</a>
+                <a href="{{ block.settings.url }}" target="_blank" rel="noopener nofollow">{{ 'er.see_study' | t }}</a>
               {%- endif -%}
             </li>
           {%- endif -%}
