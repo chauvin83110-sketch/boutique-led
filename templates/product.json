@@ -232,7 +232,7 @@
       "type": "er-text",
       "settings": {
         "title": "Pourquoi votre peau change autant en ce moment",
-        "text": "<p>Quand les œstrogènes baissent, la peau perd une part importante de son collagène dans les premières années de la ménopause. C'est pour ça que vous avez l'impression que tout s'est accéléré.</p><p>Des chercheurs ont testé un masque à lumière rouge chez 95 femmes de 45 à 60 ans. Après 4 semaines, les rides du front et du contour de l'œil étaient plus courtes qu'avec un faux masque, et 8 femmes sur 10 se disaient satisfaites de leur visage.</p>",
+        "text": "<p>Quand les œstrogènes baissent, la peau perd une bonne partie de ce qui la garde ferme dans les premières années de la ménopause. C'est pour ça que vous avez l'impression que tout s'est accéléré.</p><p>Des chercheurs ont testé un masque à lumière rouge chez 95 femmes de 45 à 60 ans. Après 4 semaines, les rides du front et du contour de l'œil étaient plus courtes qu'avec un faux masque, et 8 femmes sur 10 se disaient satisfaites de leur visage.</p>",
         "dark": false
       }
     },
@@ -240,7 +240,7 @@
       "type": "er-text",
       "settings": {
         "title": "Ce que la lumière rouge fait à votre peau",
-        "text": "<p>Avec les années, et encore plus à la ménopause, la peau fabrique moins de collagène. Elle devient plus fine, moins ferme, et les rides se creusent.</p><p>La lumière rouge (630 nm) et proche infrarouge (850 nm) pénètre la peau sans la chauffer ni l'abîmer. Elle redonne de l'énergie aux cellules qui fabriquent le collagène et l'élastine. Les chercheurs appellent ça la photobiomodulation. Elle est étudiée depuis plus de 20 ans.</p><p>Le rouge agit en surface, sur l'éclat et le grain de la peau. Le proche infrarouge va plus profond, là où se trouvent les fibres de collagène. C'est pour ça que le masque Éclat Rubis réunit les deux.</p>",
+        "text": "<p>Avec les années, et encore plus à la ménopause, la peau fabrique moins de ce qui la garde ferme et souple. Elle devient plus fine, moins ferme, et les rides se creusent.</p><p>La lumière rouge entre dans la peau sans la chauffer ni l'abîmer. Elle réveille les petites cellules qui gardent la peau ferme et souple. Les chercheurs étudient ça depuis plus de 20 ans.</p><p>Une partie de la lumière travaille en surface, pour l'éclat et le grain de la peau. L'autre, invisible, va plus profond. C'est pour ça que le masque Éclat Rubis réunit les deux.</p>",
         "dark": true
       }
     },
@@ -271,7 +271,7 @@
             "prefix": "+",
             "number": 19,
             "suffix": "%",
-            "text": "d'élasticité et plus de fibres de collagène observées, avec le rouge et l'infrarouge combinés."
+            "text": "de souplesse en plus et une peau plus solide à l'intérieur, avec la lumière rouge et la lumière invisible ensemble."
           }
         },
         "o1": {
@@ -339,8 +339,8 @@
         "title_accent": "sur la lumière rouge",
         "more_label": "En savoir plus",
         "sources_title": "D'où viennent ces chiffres ?",
-        "sources_intro": "<p>La lumière rouge et proche infrarouge est étudiée depuis plus de 20 ans par des universités et des dermatologues. Voici les études publiées dont viennent les chiffres de notre page. Elles portent sur la lumière rouge en général, avec différents appareils. Les résultats varient d'une personne à l'autre.</p>",
-        "sources_note": "Le masque Éclat Rubis utilise les longueurs d'onde étudiées (630 nm et 850 nm). Appareil à usage esthétique, sans finalité médicale."
+        "sources_intro": "<p>La lumière rouge est étudiée depuis plus de 20 ans par des universités et des dermatologues. Voici les études publiées dont viennent les chiffres de notre page. Elles portent sur la lumière rouge en général, avec différents appareils. Les résultats varient d'une personne à l'autre.</p>",
+        "sources_note": "Le masque Éclat Rubis utilise les mêmes lumières que celles étudiées. C'est un appareil de beauté : il ne soigne pas de maladie."
       }
     },
     "essentials": {
@@ -404,7 +404,7 @@
           "type": "step",
           "settings": {
             "title": "Posez le masque et allumez-le",
-            "text": "Choisissez le mode rouge et infrarouge. Il éclaire le visage et le cou."
+            "text": "Choisissez le mode rouge. Il éclaire le visage et le cou."
           }
         },
         "r3": {
@@ -676,7 +676,7 @@
           "type": "question",
           "settings": {
             "question": "Est-ce sans danger ?",
-            "answer": "<p>La lumière LED rouge et infrarouge ne contient pas d'UV et ne chauffe pas la peau. Une revue de 8 études sur les masques à domicile (365 participantes) n'a relevé que des effets indésirables rares, légers et passagers. Une autre revue n'a trouvé aucun lien entre cette lumière et un risque de cancer de la peau.</p><p>Par précaution, demandez l'avis de votre médecin si vous êtes enceinte, si vous prenez un médicament photosensibilisant, si vous avez des antécédents d'épilepsie ou une maladie des yeux. Gardez les yeux fermés pendant la séance.</p>"
+            "answer": "<p>La lumière LED ne contient pas d'UV et ne chauffe pas la peau. Une revue de 8 études sur les masques à domicile (365 participantes) n'a relevé que des effets indésirables rares, légers et passagers. Une autre revue n'a trouvé aucun lien entre cette lumière et un risque de cancer de la peau.</p><p>Par précaution, demandez l'avis de votre médecin si vous êtes enceinte, si vous prenez un médicament qui rend la peau sensible à la lumière, si vous avez des antécédents d'épilepsie ou une maladie des yeux. Gardez les yeux fermés pendant la séance.</p>"
           }
         },
         "q4": {
@@ -717,7 +717,7 @@
       "type": "er-cta",
       "settings": {
         "product": "masque-led-lumiere-rouge-visage-et-cou",
-        "note": "Appareil à usage esthétique, sans finalité médicale.",
+        "note": "Appareil de beauté : il ne soigne pas de maladie.",
         "title": "Ce soir, commencez à vous retrouver dans le miroir.",
         "button_label": "Commander le masque, 249 €"
       }
