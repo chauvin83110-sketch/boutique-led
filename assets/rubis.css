@@ -735,3 +735,5 @@
 /* Slides du carrousel (visuels FR/DE) : jamais rognées */
 .er-gallery__slide--car { background: #fbf1ee; }
 .er-gallery__slide--car img { object-fit: contain; object-position: center; }
+
+.er-rate{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0 0 6px;font:13px/1.3 var(--er-sans);color:#3a1e19;text-decoration:none}.er-rate[hidden]{display:none}.er-rate__stars{color:#a3122a;font-size:17px;letter-spacing:2px}.er-rate__n{color:#7a4f49;white-space:nowrap}.er-rate u{color:#a3122a;font-weight:600;white-space:nowrap}.er-rate b{white-space:nowrap}
