@@ -9,7 +9,8 @@
   {%- assign er_delivery_max = 15 -%}
   {%- assign er_delivery_to = '15 ' | append: er_bd -%}
 {%- elsif er_has_duo -%}
-  {%- assign er_delivery_to = er_delivery_from | append: ' (' | append: 'er.duo_note' | t | append: ')' -%}
+  {%- assign er_duo_note = 'er.duo_note' | t -%}
+  {%- assign er_delivery_to = er_delivery_from | append: ' (' | append: er_duo_note | append: ')' -%}
   {%- if product.selected_or_first_available_variant.title contains '+' -%}{%- assign er_delivery_max = 15 -%}{%- endif -%}
 {%- endif -%}
 {%- liquid
