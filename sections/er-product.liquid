@@ -331,7 +331,7 @@
           {%- if block.type == 'detail' -%}
             <details class="er-accordion" {{ block.shopify_attributes }}>
               <summary>{{ block.settings.title | escape }}</summary>
-              <div class="er-accordion__body">{{ block.settings.text | replace: er_delivery_from, er_delivery_to }}</div>
+              <div class="er-accordion__body">{%- assign er_acc_text = block.settings.text -%}{%- assign er_from_n = er_delivery_from | append: 'n' -%}{%- if er_acc_text contains er_from_n -%}{%- assign er_to_n = er_delivery_to | replace: er_delivery_from, er_from_n -%}{%- if er_to_n == er_delivery_to -%}{%- assign er_to_n = er_delivery_to | append: 'n' -%}{%- endif -%}{{ er_acc_text | replace: er_from_n, er_to_n }}{%- else -%}{{ er_acc_text | replace: er_delivery_from, er_delivery_to }}{%- endif -%}</div>
             </details>
           {%- endif -%}
         {%- endfor -%}
