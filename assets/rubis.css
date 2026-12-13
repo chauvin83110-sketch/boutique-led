@@ -280,6 +280,7 @@
 @media (max-width: 799px) {
   .er-product__grid { gap: 12px; }
   .er-buy__title, .er-buy__promise, .er-buy__tags { display: none; }
+  .er-buy .er-rate, .er-buy .er-avatar { display: none; }
   .er-gallery__slide { aspect-ratio: 6 / 5; }
   .er-gallery__slide img { object-position: center 55%; }
   .er-gallery__dots { padding-top: 8px; }
