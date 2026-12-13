@@ -43,7 +43,7 @@
 <section class="er er-product" data-er-product data-er-pct="{{ er_pct }}" data-er-end="{{ section.settings.offer_deadline | escape }}" data-er-code="{{ section.settings.offer_code | escape }}">
   <div class="er__inner er-product__grid">
     <div class="er-head">
-      <a class="er-rate" href="#er-avis" data-er-rate><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b><span class="er-rate__n">{{ 'er.rate_label' | t }}</span><u>{{ 'er.rate_more' | t }}</u></a>
+      <a class="er-rate" href="#er-avis" data-er-rate><u>{{ 'er.rate_link' | t }}</u></a>
       <p class="er-head__title">{{ product.title | escape }}</p>
       {%- if product.metafields.judgeme.badge != blank -%}
         <a class="er-top__rating" href="#judgeme_product_reviews" aria-label="{{ 'er.reviews_aria' | t }}">
@@ -55,10 +55,6 @@
       {%- if er_avatar != blank -%}<p class="er-avatar">{{ er_avatar }}</p>{%- endif -%}
       {%- if section.settings.top_show -%}
         <div class="er-top">
-          <figure class="er-top__photo">
-            <img src="{{ 'er-ia-06-top.jpg' | asset_url }}" alt="{{ 'er.alt_hero' | t | escape }}" width="720" height="450" decoding="async" loading="eager" fetchpriority="high">
-            <figcaption>Illustration</figcaption>
-          </figure>
           <ul class="er-top__benefits">
             {%- for i in (1..3) -%}
               {%- assign key = 'top_benefit_' | append: i -%}
@@ -125,7 +121,7 @@
           {%- if request.locale.iso_code == 'de' -%}{%- assign er_dk = 'er.top_benefit_' | append: i -%}<li>{{ er_dk | t }}</li>{%- elsif section.settings[key] != blank -%}<li>{{ section.settings[key] | escape }}</li>{%- endif -%}
         {%- endfor -%}
       </ul>
-      <a class="er-rate" href="#er-avis" data-er-rate><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b><span class="er-rate__n">{{ 'er.rate_label' | t }}</span><u>{{ 'er.rate_more' | t }}</u></a>
+      <a class="er-rate" href="#er-avis" data-er-rate><u>{{ 'er.rate_link' | t }}</u></a>
       <h1 class="er-buy__title">{{ product.title | escape }}</h1>
       {%- if section.settings.promise != blank -%}
         <p class="er-buy__promise">{%- if request.locale.iso_code == 'de' -%}{{ 'er.promise' | t }}{%- else -%}{{ section.settings.promise | escape }}{%- endif -%}</p>
