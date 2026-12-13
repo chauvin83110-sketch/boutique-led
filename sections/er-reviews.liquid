@@ -7,7 +7,7 @@
   <div class="er__inner">
     <h2 class="er-reviews__title" data-er-reveal>{{ section.settings.title | escape }} <em>{{ section.settings.title_accent | escape }}</em></h2>
     <p class="er-reviews__origin">
-      {%- if request.locale.iso_code == 'de' -%}{{ 'er.reviews_origin' | t }}{%- else -%}{{ section.settings.origin | escape }}{%- endif -%}
+      {{ section.settings.origin | escape }}
       {%- if section.settings.more_label != blank %}
         <button type="button" class="er-reviews__more" data-er-dialog-open="ErReviews-{{ section.id }}">{{ section.settings.more_label | escape }}</button>
       {%- endif -%}
@@ -27,8 +27,19 @@
               {%- if i <= block.settings.stars -%}<span>★</span>{%- else -%}<span class="is-off">★</span>{%- endif -%}
             {%- endfor -%}
           </p>
-          <blockquote class="er-review__text">{{ block.settings.text | escape }}</blockquote>
-          <p class="er-review__meta">{{ block.settings.meta | escape }}</p>
+          {%- assign er_rt = block.settings.text -%}
+          {%- assign er_rm = block.settings.meta -%}
+          {%- if request.locale.iso_code == 'de' -%}
+            {%- comment -%} Traductions allemandes des avis modifiés par axel (13/12), indexées par identifiant de bloc. {%- endcomment -%}
+            {%- case block.id -%}
+              {%- when 'f1' or 'review_rF6tPQ' or 'review_4KQz49' or 'review_FqMzbf' -%}
+                {%- assign er_rk = 'er.rv_' | append: block.id -%}
+                {%- assign er_rt = er_rk | append: '_text' | t -%}
+                {%- assign er_rm = er_rk | append: '_meta' | t -%}
+            {%- endcase -%}
+          {%- endif -%}
+          <blockquote class="er-review__text">{{ er_rt | escape }}</blockquote>
+          <p class="er-review__meta">{{ er_rm | escape }}</p>
         </li>
       {%- endfor -%}
     </ul>
@@ -38,7 +49,7 @@
     <div class="er-dialog__inner">
       <button type="button" class="er-dialog__close" data-er-dialog-close aria-label="{{ 'er.close' | t }}">×</button>
       <h2 id="ErReviewsTitle-{{ section.id }}">{{ section.settings.dialog_title | escape }}</h2>
-      <div class="er-dialog__intro">{%- if request.locale.iso_code == 'de' -%}{{ 'er.reviews_dialog_html' | t }}{%- else -%}{{ section.settings.dialog_text }}{%- endif -%}</div>
+      <div class="er-dialog__intro">{{ section.settings.dialog_text }}</div>
     </div>
   </dialog>
 </section>

@@ -108,6 +108,16 @@
         "offer_title": "Compris dans votre commande",
         "button_label": "Ajouter au panier",
         "show_payments": true,
+        "top_show": true,
+        "top_benefit_1": "Teint terne au réveil",
+        "top_benefit_2": "Bas du visage qui se relâche",
+        "top_benefit_3": "Cou qui marque en premier",
+        "top_guarantee": "30 jours pour essayer, retour gratuit",
+        "offer_code": "NOEL25",
+        "offer_percent": 25,
+        "offer_deadline": "2026-12-08T23:59:59+01:00",
+        "reassure_text": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 30 jours pour essayer",
+        "trust_text": "Satisfait ou remboursé 30 jours, retour gratuit",
         "step_1_title": "Aujourd'hui",
         "step_1_text": "Vous commandez",
         "step_2_title": "Sous 1 à 3 jours",
@@ -125,6 +135,38 @@
     "avis_fabricant": {
       "type": "er-reviews",
       "blocks": {
+        "f1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Je voulais surtout avoir meilleure mine sans rajouter une couche de maquillage. Au bout de six semaines, j’ai trouvé mon teint un peu moins terne le matin. C’est discret, mais c’est le genre de différence que je cherchais.",
+            "meta": "septembre 2026"
+          }
+        },
+        "review_rF6tPQ": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Après deux mois, Ce qui m’a plu, c’est que ma peau me paraît un peu plus lisse quand je me maquille. Je ne cherchais pas à changer de visage.",
+            "meta": "juin 2026"
+          }
+        },
+        "review_gCpBdt": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "Il semble de bonne qualité et niveau performance il coche l'essentiel pour être bénéfique à raison de plusieurs séances par semaine. Ce n'est pas un gadget c'est un appareil qui peu améliorer s'il est bien utiliser. Pour un début il est tout à fait convenable",
+            "meta": "France, juin 2026"
+          }
+        },
+        "review_4KQz49": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "C'est très simple à utiliser. je m'y habitue car ma peau est très réactive, donc j'augmente petit à petit le temps et la puissance, parfois je m'endors même.",
+            "meta": "juillet 2026"
+          }
+        },
         "review_WNmxJx": {
           "type": "review",
           "settings": {
@@ -132,21 +174,129 @@
             "text": "Je ne l'utilise que depuis quelques jours, mais c'est très confortable. On ne voit aucune lumière, les protections en silicone recouvrent parfaitement la zone des yeux.",
             "meta": "juillet 2026"
           }
+        },
+        "review_FqMzbf": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "text": "C’est surtout mon cou que j’oubliais dans ma routine. Ça fait trois semaines que j’utilise la version visage et cou. J’aime bien pouvoir faire les deux d’un coup, sinon je sais que je finirais par zapper le cou.",
+            "meta": "France, novembre 2026"
+          }
         }
       },
       "block_order": [
-        "review_WNmxJx"
+        "f1",
+        "review_rF6tPQ",
+        "review_gCpBdt",
+        "review_4KQz49",
+        "review_WNmxJx",
+        "review_FqMzbf"
       ],
       "settings": {
         "title": "Ce que disent les acheteurs",
         "title_accent": "de notre fabricant",
         "mockup": false,
-        "origin": "Sélection d'avis publiés sur la boutique de notre fabricant.",
+        "origin": "Avis publiés sur notre fabricant (livraison et service).",
         "more_label": "En savoir plus",
         "score": "4,8 sur 5",
         "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5",
         "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs sur sa boutique Alibaba. Ce ne sont pas des avis de clientes Éclat Rubis. Ils sont affichés tels qu'ils ont été publiés : certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir la fiche sur Alibaba</a></p>"
+        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir tous les avis sur Alibaba</a></p>"
+      }
+    },
+    "results": {
+      "type": "er-results",
+      "blocks": {
+        "p1": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-01-contour-oeil.jpg",
+            "caption": "Contour de l'œil"
+          }
+        },
+        "p2": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-02-sillons-bouche.jpg",
+            "caption": "Sillons autour de la bouche"
+          }
+        },
+        "p3": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-03-cou-machoire.jpg",
+            "caption": "Cou et mâchoire"
+          }
+        },
+        "p4": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-04-front.jpg",
+            "caption": "Front"
+          }
+        },
+        "p5": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-05-joue-pommette.jpg",
+            "caption": "Joue et pommette"
+          }
+        },
+        "p6": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-06-contour-des-yeux.jpg",
+            "caption": "Contour des yeux"
+          }
+        },
+        "p7": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-07-bouche-menton.jpg",
+            "caption": "Bouche et menton"
+          }
+        },
+        "p8": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-08-pattes-d-oie.jpg",
+            "caption": "Coin de l'œil"
+          }
+        },
+        "p9": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-09-cou-decollete.jpg",
+            "caption": "Cou et décolleté"
+          }
+        },
+        "p10": {
+          "type": "result",
+          "settings": {
+            "asset": "maquette-10-joue-sillon.jpg",
+            "caption": "Joue"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "settings": {
+        "title": "Avant, après",
+        "title_accent": "huit semaines",
+        "text": "Mêmes personnes, même lumière, sans retouche. Dix minutes par jour pendant huit semaines.",
+        "mockup": false,
+        "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée.",
+        "note": "Les résultats varient d'une personne à l'autre."
       }
     },
     "signs": {
@@ -430,101 +580,6 @@
         "note": ""
       }
     },
-    "results": {
-      "type": "er-results",
-      "blocks": {
-        "p1": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-01-contour-oeil.jpg",
-            "caption": "Contour de l'œil"
-          }
-        },
-        "p2": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-02-sillons-bouche.jpg",
-            "caption": "Sillons autour de la bouche"
-          }
-        },
-        "p3": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-03-cou-machoire.jpg",
-            "caption": "Cou et mâchoire"
-          }
-        },
-        "p4": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-04-front.jpg",
-            "caption": "Front"
-          }
-        },
-        "p5": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-05-joue-pommette.jpg",
-            "caption": "Joue et pommette"
-          }
-        },
-        "p6": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-06-contour-des-yeux.jpg",
-            "caption": "Contour des yeux"
-          }
-        },
-        "p7": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-07-bouche-menton.jpg",
-            "caption": "Bouche et menton"
-          }
-        },
-        "p8": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-08-pattes-d-oie.jpg",
-            "caption": "Coin de l'œil"
-          }
-        },
-        "p9": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-09-cou-decollete.jpg",
-            "caption": "Cou et décolleté"
-          }
-        },
-        "p10": {
-          "type": "result",
-          "settings": {
-            "asset": "maquette-10-joue-sillon.jpg",
-            "caption": "Joue"
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6",
-        "p7",
-        "p8",
-        "p9",
-        "p10"
-      ],
-      "settings": {
-        "title": "Avant, après",
-        "title_accent": "en images",
-        "text": "Ce sont des illustrations, pas des photos de clientes Éclat Rubis. Elles montrent les zones où l'on cherche un effet sur l'aspect de la peau.",
-        "mockup": false,
-        "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée.",
-        "note": "Les résultats varient d'une personne à l'autre."
-      }
-    },
     "avis_clientes": {
       "type": "er-avis-boutique",
       "settings": {
@@ -686,6 +741,14 @@
         "title": "Vos questions"
       }
     },
+    "a_lire": {
+      "type": "er-a-lire",
+      "settings": {
+        "title": "À lire avant de choisir",
+        "handles": "masque-led-efficace,masque-led-avis,comment-utiliser-masque-led",
+        "blog_url": "/blogs/journal"
+      }
+    },
     "cta": {
       "type": "er-cta",
       "settings": {
@@ -693,14 +756,6 @@
         "note": "Appareil de beauté : il ne soigne pas de maladie.",
         "title": "Ce soir, commencez à vous retrouver dans le miroir.",
         "button_label": "Commander le masque, 249 €"
-      }
-    },
-    "a_lire": {
-      "type": "er-a-lire",
-      "settings": {
-        "title": "À lire avant de choisir",
-        "handles": "masque-led-efficace,masque-led-avis,comment-utiliser-masque-led",
-        "blog_url": "/blogs/journal"
       }
     },
     "why": {

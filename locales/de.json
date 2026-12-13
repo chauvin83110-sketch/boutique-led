@@ -1144,11 +1144,6 @@
     "stat_source_3": "Studie von Lee et al., 2007, Licht 633 + 830 nm. Anderes Gerät, nicht die Maske Éclat Rubis.",
     "stats_note": "Diese Studien wurden mit anderen Geräten durchgeführt, nicht mit der Maske Éclat Rubis. Die Maske selbst wurde in keiner Studie getestet. Sie ist ein Schönheitsgerät: Sie heilt keine Krankheit.",
     "menopause_note": "Studie von Bragato et al., 2025, mit einem anderen Gerät (rotes Licht 660 nm). Keine Studie über die Maske Éclat Rubis.",
-    "reviews_origin": "Auswahl von Bewertungen, die im Shop unseres Herstellers veröffentlicht wurden.",
-    "reviews_dialog_html": "<p>Ihre Maske wird von unserem Partner Sunglor in Shenzhen hergestellt. Diese Bewertungen wurden von Käufern im Alibaba-Shop des Herstellers abgegeben. Es sind keine Bewertungen von Kundinnen von Éclat Rubis. Sie werden so angezeigt, wie sie veröffentlicht wurden: Einige sind gekürzt ([…]) und automatisch übersetzt.</p><p>Die Bewertungen unserer Kundinnen erscheinen hier ab den ersten Lieferungen.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Zum Eintrag auf Alibaba</a></p>",
-    "results_title": "Vorher, nachher",
-    "results_accent": "in Bildern",
-    "results_text": "Das sind Illustrationen, keine Fotos von Kundinnen von Éclat Rubis. Sie zeigen die Bereiche, in denen man eine Wirkung auf das Hautbild sucht.",
     "trial_title": "30 Tage zum Ausprobieren",
     "trial_text": "Sie probieren die Maske zu Hause aus: den Komfort, das Ritual, wie Ihre Haut sie verträgt. Die Ergebnisse vergleichen Sie dagegen auf Fotos ab 4 bis 8 Wochen. Wenn sie Ihnen nicht passt, schicken Sie sie zurück und wir erstatten Ihnen den Kaufpreis.",
     "guarantee_text_html": "<p>Nutzen Sie die Maske einen Monat lang zu Hause und prüfen Sie, ob sie zu Ihnen passt: Komfort, Ritual, wie Ihre Haut sie verträgt. Die Ergebnisse vergleichen Sie dagegen auf Fotos ab 4 bis 8 Wochen. Wenn sie Ihnen nicht zusagt, schreiben Sie uns und schicken Sie sie zurück: Wir erstatten Ihnen den Kaufpreis. Diese 30 Tage kommen zu den gesetzlich vorgesehenen 14 Tagen Widerrufsrecht hinzu.</p>",
@@ -1170,6 +1165,14 @@
     "why_t6": "Kostenlose Rücksendung",
     "why_x6": "30 Tage zum Testen. Wenn die Maske nicht zu Ihnen passt, senden wir Ihnen ein vorfrankiertes Rücksendeetikett.",
     "why_t7": "Wir sind für Sie da",
-    "why_x7": "Fragen vor oder nach Ihrer Bestellung? Schreiben Sie uns an contact@eclatrubis.com."
+    "why_x7": "Fragen vor oder nach Ihrer Bestellung? Schreiben Sie uns an contact@eclatrubis.com.",
+    "rv_f1_text": "Ich wollte vor allem besser aussehen, ohne eine weitere Schicht Make-up aufzutragen. Nach sechs Wochen fand ich meinen Teint morgens etwas weniger matt. Es ist dezent, aber genau die Art von Unterschied, die ich gesucht habe.",
+    "rv_f1_meta": "September 2026",
+    "rv_review_rF6tPQ_text": "Nach zwei Monaten: Was mir gefallen hat, ist, dass meine Haut beim Schminken etwas glatter wirkt. Ich wollte mein Gesicht nicht verändern.",
+    "rv_review_rF6tPQ_meta": "Juni 2026",
+    "rv_review_4KQz49_text": "Es ist sehr einfach zu benutzen. Ich gewöhne mich daran, da meine Haut sehr empfindlich ist. Deshalb erhöhe ich nach und nach die Zeit und die Leistung. Manchmal schlafe ich dabei sogar ein.",
+    "rv_review_4KQz49_meta": "Juli 2026",
+    "rv_review_FqMzbf_text": "Ich vergesse in meiner Routine vor allem den Hals. Seit drei Wochen benutze ich die Version für Gesicht und Hals. Ich mag es, beides auf einmal machen zu können, sonst würde ich den Hals am Ende doch auslassen.",
+    "rv_review_FqMzbf_meta": "Frankreich, November 2026"
   }
 }
