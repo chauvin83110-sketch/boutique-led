@@ -260,7 +260,7 @@
 /* ============================================================
    Fiche produit : pensée d'abord pour le téléphone
    ============================================================ */
-.er :where(h1, h2, h3) em { font-style: italic; color: var(--er-rubis); }
+.er :where(h1, h2, h3) em { font-style: normal; color: var(--er-rubis); }
 .er-button--full { width: 100%; min-height: 58px; font-size: 17px; font-weight: 600; }
 .er-button[disabled] { opacity: 0.5; pointer-events: none; }
 
@@ -270,7 +270,7 @@
 /* Premier écran téléphone : promesse, photo, prix et garantie visibles sans défiler */
 .er-head { padding: 18px var(--er-gutter) 0; }
 .er-head__title { margin: 0; font: 600 12px/1.3 var(--er-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--er-sub); }
-.er .er-head__promise { margin: 6px 0 0; font: italic 500 clamp(22px, 6vw, 28px)/1.15 var(--er-serif); color: var(--er-rubis); }
+.er .er-head__promise { margin: 6px 0 0; font: normal 500 clamp(22px, 6vw, 28px)/1.15 var(--er-serif); color: var(--er-rubis); }
 .er-code[hidden] { display: none; }
 .er-code { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; background: #fff; border: 1px dashed var(--er-rubis); font-size: 13.5px; line-height: 1.35; color: var(--er-encre); }
 .er-code strong { color: var(--er-rubis); letter-spacing: 0.04em; }
@@ -357,7 +357,7 @@
   background: var(--er-champagne); color: var(--er-rubis);
 }
 .er-buy__title { font: 600 15px/1.4 var(--er-sans); letter-spacing: 0.01em; color: var(--er-sub); }
-.er .er-buy__promise { margin: 14px 0 0; font: italic 500 clamp(23px, 6.2vw, 30px)/1.2 var(--er-serif); color: var(--er-rubis); }
+.er .er-buy__promise { margin: 14px 0 0; font: normal 500 clamp(23px, 6.2vw, 30px)/1.2 var(--er-serif); color: var(--er-rubis); }
 .er-buy__price { margin: 18px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .er-buy__price strong { font: 600 30px/1 var(--er-sans); color: var(--er-rubis); font-variant-numeric: tabular-nums; }
 .er-buy__price span { font-size: 14px; color: var(--er-sub); }
@@ -494,7 +494,7 @@
 .er-dialog__list strong { font-weight: 600; }
 .er-dialog__list span { color: var(--er-sub); }
 .er-dialog__list a { color: var(--er-rubis); font-weight: 500; }
-.er .er-dialog__note, .er-dialog__note { margin: 14px 0 0; font-size: 13px; font-style: italic; color: var(--er-sub); max-width: none; }
+.er .er-dialog__note, .er-dialog__note { margin: 14px 0 0; font-size: 13px; font-style: normal; color: var(--er-sub); max-width: none; }
 .er .er-cta__note { margin: 22px auto 0; font-size: 12.5px; color: rgba(251, 237, 234, 0.75); }
 @media (prefers-reduced-motion: no-preference) {
   .er-dialog[open] { animation: er-sheet 350ms var(--er-ease); }
@@ -746,7 +746,7 @@
 .er-choose li + li { margin-top: 4px; }
 .er-choose__save { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; font-weight: 600; color: var(--er-rubis); }
 .er-delivery-note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--er-sub); }
-.er-source { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--er-sub); font-style: italic; }
+.er-source { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--er-sub); font-style: normal; }
 .er-note { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--er-sub); }
 .er-why { padding: clamp(40px, 7vw, 80px) 0; }
 .er-why__title { margin: 0 0 24px; }
