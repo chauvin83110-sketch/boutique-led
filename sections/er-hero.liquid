@@ -33,7 +33,8 @@
     <div class="er-hero__visual">
       <div class="er-hero__media">
         {%- if hero_image != blank -%}
-          {{ hero_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 800px) 45vw, 90vw', widths: '400, 700, 1000, 1400', alt: hero_image.alt }}
+          {%- if request.locale.iso_code == 'fr' -%}{%- assign er_hero_alt = hero_image.alt -%}{%- else -%}{%- assign er_hero_alt = 'er.alt_product_visual' | t -%}{%- endif -%}
+          {{ hero_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 800px) 45vw, 90vw', widths: '400, 700, 1000, 1400', alt: er_hero_alt }}
         {%- else -%}
           <div class="er-hero__empty">
             <img src="{{ 'eclat-rubis-icone.svg' | asset_url }}" alt="" width="84" height="84">
