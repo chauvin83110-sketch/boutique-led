@@ -756,3 +756,16 @@
 .er-why__item h3 { margin: 0 0 6px; font-size: 24px; }
 .er-why__item p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--er-sub); }
 @media (min-width: 900px) { .er-why__list { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+
+/* Mobile : bouton panier juste sous le choix du modèle */
+@media (max-width: 799px) {
+  .er-buy { display: flex; flex-direction: column; }
+  .er-buy > .er-buy__form { order: 1; margin: 10px 0 14px; }
+  .er-buy > .er-reassure { order: 2; }
+  .er-buy > .er-choose { order: 3; }
+  .er-buy > .er-buy__checks { order: 4; }
+  .er-buy > .er-offer { order: 5; }
+  .er-buy > .er-buy__payments, .er-buy > .er-timeline, .er-buy > .er-delivery-note, .er-buy > .er-buy__details { order: 6; }
+  .er-variants__card-box { padding: 8px 6px; }
+  .er-variants__card-box img { max-height: 70px; width: auto; }
+}
