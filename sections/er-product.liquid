@@ -43,7 +43,7 @@
 <section class="er er-product" data-er-product data-er-pct="{{ er_pct }}" data-er-end="{{ section.settings.offer_deadline | escape }}" data-er-code="{{ section.settings.offer_code | escape }}">
   <div class="er__inner er-product__grid">
     <div class="er-head">
-      <a class="er-rate" href="#er-avis" data-er-rate><u>{{ 'er.rate_link' | t }}</u></a>
+      <a class="er-rate" href="#er-avis" data-er-rate aria-label="{{ 'er.rate_link' | t }}"><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b></a>
       <p class="er-head__title">{{ product.title | escape }}</p>
       {%- if product.metafields.judgeme.badge != blank -%}
         <a class="er-top__rating" href="#judgeme_product_reviews" aria-label="{{ 'er.reviews_aria' | t }}">
@@ -121,7 +121,7 @@
           {%- if request.locale.iso_code == 'de' -%}{%- assign er_dk = 'er.top_benefit_' | append: i -%}<li>{{ er_dk | t }}</li>{%- elsif section.settings[key] != blank -%}<li>{{ section.settings[key] | escape }}</li>{%- endif -%}
         {%- endfor -%}
       </ul>
-      <a class="er-rate" href="#er-avis" data-er-rate><u>{{ 'er.rate_link' | t }}</u></a>
+      <a class="er-rate" href="#er-avis" data-er-rate aria-label="{{ 'er.rate_link' | t }}"><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b></a>
       <h1 class="er-buy__title">{{ product.title | escape }}</h1>
       {%- if section.settings.promise != blank -%}
         <p class="er-buy__promise">{%- if request.locale.iso_code == 'de' -%}{{ 'er.promise' | t }}{%- else -%}{{ section.settings.promise | escape }}{%- endif -%}</p>

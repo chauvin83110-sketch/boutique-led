@@ -108,7 +108,7 @@
         "offer_title": "Compris dans votre commande",
         "button_label": "Ajouter au panier",
         "show_payments": true,
-        "top_show": true,
+        "top_show": false,
         "top_benefit_1": "Teint terne au réveil",
         "top_benefit_2": "Bas du visage qui se relâche",
         "top_benefit_3": "Cou qui marque en premier",
