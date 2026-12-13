@@ -19,7 +19,7 @@
         "line_3": "rien que pour vous.",
         "text": "<p>Vous l'avez demandé en commentaire, le voici. Un moment à vous chaque soir, et la lumière rouge des instituts, chez vous, pour le visage et le cou.</p>",
         "button_label": "Voir le masque du rituel",
-        "proof_1": "Satisfaite ou remboursée 30 jours",
+        "proof_1": "Satisfaite ou remboursée 60 jours",
         "proof_2": "Livraison offerte et suivie",
         "proof_3": "Visage et cou en une séance"
       }
@@ -225,9 +225,9 @@
     "guarantee": {
       "type": "er-guarantee",
       "settings": {
-        "days": 30,
-        "title": "Essayez-le pendant 30 jours.",
-        "text": "<p>Utilisez le masque chez vous pendant un mois. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 30 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
+        "days": 60,
+        "title": "Essayez-le pendant 60 jours.",
+        "text": "<p>Utilisez le masque chez vous pendant deux mois. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 60 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
         "link_label": "Lire la politique de retour"
       }
     },

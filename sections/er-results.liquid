@@ -11,7 +11,7 @@
   <div class="er__inner">
     <h2 class="er-results__title" data-er-reveal>{{ section.settings.title | escape }} <em>{{ section.settings.title_accent | escape }}</em></h2>
     {%- if section.settings.text != blank -%}
-      <p class="er-results__text">{{ section.settings.text | escape }}</p>
+      <p class="er-results__text">{%- if request.locale.iso_code == 'de' -%}{{ 'er.results_text' | t }}{%- else -%}{{ section.settings.text | escape }}{%- endif -%}</p>
     {%- endif -%}
     {%- if section.settings.mockup and section.settings.mockup_note != blank -%}
       <p class="er-results__mockup">{{ section.settings.mockup_note | escape }}</p>

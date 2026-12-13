@@ -5,9 +5,9 @@
 {%- if show -%}
 <section class="er er-reviews" id="er-avis">
   <div class="er__inner">
-    <h2 class="er-reviews__title" data-er-reveal>{{ section.settings.title | escape }} <em>{{ section.settings.title_accent | escape }}</em></h2>
+    <h2 class="er-reviews__title" data-er-reveal>{%- if request.locale.iso_code == 'de' -%}{{ 'er.reviews_title' | t }} <em>{{ 'er.reviews_accent' | t }}</em>{%- else -%}{{ section.settings.title | escape }} <em>{{ section.settings.title_accent | escape }}</em>{%- endif -%}</h2>
     <p class="er-reviews__origin">
-      {{ section.settings.origin | escape }}
+      {%- if request.locale.iso_code == 'de' -%}{{ 'er.reviews_origin' | t }}{%- else -%}{{ section.settings.origin | escape }}{%- endif -%}
       {%- if section.settings.more_label != blank %}
         <button type="button" class="er-reviews__more" data-er-dialog-open="ErReviews-{{ section.id }}">{{ section.settings.more_label | escape }}</button>
       {%- endif -%}
@@ -49,7 +49,7 @@
     <div class="er-dialog__inner">
       <button type="button" class="er-dialog__close" data-er-dialog-close aria-label="{{ 'er.close' | t }}">×</button>
       <h2 id="ErReviewsTitle-{{ section.id }}">{{ section.settings.dialog_title | escape }}</h2>
-      <div class="er-dialog__intro">{{ section.settings.dialog_text }}</div>
+      <div class="er-dialog__intro">{%- if request.locale.iso_code == 'de' -%}{{ 'er.reviews_dialog_html' | t }}{%- else -%}{{ section.settings.dialog_text }}{%- endif -%}</div>
     </div>
   </dialog>
 </section>

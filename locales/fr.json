@@ -380,8 +380,8 @@
   },
   "er": {
     "days_unit": "jours",
-    "trust_text": "Satisfait ou remboursé 30 jours, retour gratuit",
-    "reassure_text": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 30 jours pour essayer",
+    "trust_text": "Satisfait ou remboursé 60 jours, retour gratuit",
+    "reassure_text": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 60 jours pour essayer",
     "minutes_per_session": "minutes par séance",
     "business_days": "jours ouvrés",
     "duo_note": "15 pour l’ensemble visage + cou",
@@ -402,7 +402,7 @@
     "rate_score": "4,8 / 5",
     "rate_label": "587 avis du fabricant",
     "rate_more": "En savoir plus",
-    "top_guarantee": "30 jours pour essayer, retour gratuit",
+    "top_guarantee": "60 jours pour essayer, retour gratuit",
     "reviews_aria": "Voir les avis des clientes",
     "alt_hero": "Une femme de 50 ans au teint lumineux, souriante, son masque LED à la main",
     "latest": "Au plus tard le {{ date }}",
@@ -437,7 +437,7 @@
     "why_t5": "Une télécommande rechargeable",
     "why_x5": "Elle se recharge en USB. Vous faites votre séance sans prise.",
     "why_t6": "Un retour gratuit",
-    "why_x6": "30 jours pour l'essayer. Si le masque ne vous convient pas, nous vous envoyons une étiquette de retour prépayée.",
+    "why_x6": "60 jours pour l'essayer. Si le masque ne vous convient pas, nous vous envoyons une étiquette de retour prépayée.",
     "why_t7": "Un accompagnement en français",
     "why_x7": "Une question avant ou après votre commande ? Écrivez-nous à contact@eclatrubis.com, nous vous répondons en français."
   }

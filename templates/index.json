@@ -24,7 +24,7 @@
         "line_3": "en 10 minutes par jour.",
         "text": "<p>Autour de la ménopause, la peau change vite. Le masque Éclat Rubis apporte chez vous la lumière rouge des instituts, pour le visage et le cou. Dix minutes le soir, sans aiguille et sans rendez-vous.</p>",
         "button_label": "Découvrir le masque",
-        "proof_1": "Satisfaite ou remboursée 30 jours",
+        "proof_1": "Satisfaite ou remboursée 60 jours",
         "proof_2": "Livraison offerte et suivie",
         "proof_3": "Visage et cou en une séance"
       }
@@ -210,8 +210,8 @@
           "type": "point",
           "settings": {
             "icon": "shield",
-            "title": "30 jours pour juger",
-            "text": "Essayez-le chez vous. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
+            "title": "60 jours pour essayer",
+            "text": "Vous essayez le masque chez vous : le confort, le rituel, comment votre peau l'accepte. Les résultats, eux, se comparent en photo à partir de 4 à 8 semaines. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
           }
         }
       },
@@ -272,9 +272,9 @@
     "guarantee": {
       "type": "er-guarantee",
       "settings": {
-        "days": 30,
-        "title": "Essayez-le pendant 30 jours.",
-        "text": "<p>Utilisez le masque chez vous pendant un mois. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 30 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
+        "days": 60,
+        "title": "Essayez-le pendant 60 jours.",
+        "text": "<p>Utilisez le masque chez vous pendant deux mois. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 60 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
         "link_label": "Lire la politique de retour",
         "link": ""
       }
@@ -321,7 +321,7 @@
           "type": "question",
           "settings": {
             "question": "Et s'il ne me convient pas ?",
-            "answer": "<p>Vous avez 30 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
+            "answer": "<p>Vous avez 60 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
           }
         }
       },

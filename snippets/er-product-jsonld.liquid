@@ -2,7 +2,7 @@
   Données structurées de la page produit (ProductGroup + variantes).
   Remplace le filtre structured_data de Shopify pour ajouter, sur chaque variante,
   la description, la livraison (gratuite en France) et la politique de retour
-  (30 jours, retour gratuit), demandées par Google (fiches de marchand).
+  (60 jours, retour gratuit), demandées par Google (fiches de marchand).
 {%- endcomment -%}
 {%- liquid
   assign er_desc = product.description | strip_html | strip_newlines | strip | truncate: 4900
@@ -64,7 +64,7 @@
           "@type": "MerchantReturnPolicy",
           "applicableCountry": "FR",
           "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-          "merchantReturnDays": 30,
+          "merchantReturnDays": 60,
           "returnMethod": "https://schema.org/ReturnByMail",
           "returnFees": "https://schema.org/FreeReturn"
         }

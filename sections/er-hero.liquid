@@ -26,7 +26,7 @@
       <ul class="er-hero__proof" data-er-reveal>
         {%- for i in (1..3) -%}
           {%- assign key = 'proof_' | append: i -%}
-          {%- if section.settings[key] != blank -%}<li>{{ section.settings[key] | escape }}</li>{%- endif -%}
+          {%- if request.locale.iso_code == 'de' and i == 1 -%}<li>{{ 'er.hero_proof_1' | t }}</li>{%- elsif section.settings[key] != blank -%}<li>{{ section.settings[key] | escape }}</li>{%- endif -%}
         {%- endfor -%}
       </ul>
     </div>
@@ -92,7 +92,7 @@
     { "type": "text", "id": "line_3", "label": "Titre, ligne 3", "default": "plus qu'en dix." },
     { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Un masque LED lumière rouge pour le visage et le cou. 10 minutes chez soi, pour une peau qui a l'air reposée.</p>" },
     { "type": "text", "id": "button_label", "label": "Bouton", "default": "Voir le masque, 249 €" },
-    { "type": "text", "id": "proof_1", "label": "Réassurance 1", "default": "Satisfaite ou remboursée 30 jours" },
+    { "type": "text", "id": "proof_1", "label": "Réassurance 1", "default": "Satisfaite ou remboursée 60 jours" },
     { "type": "text", "id": "proof_2", "label": "Réassurance 2", "default": "Livraison offerte et suivie" },
     { "type": "text", "id": "proof_3", "label": "Réassurance 3", "default": "Visage et cou en une séance" }
   ],
