@@ -1,6 +1,6 @@
 <section class="er er-guarantee">
   <div class="er__inner">
-    <div class="er-guarantee__seal" data-er-reveal><strong>{{ section.settings.days }}</strong><span>jours</span></div>
+    <div class="er-guarantee__seal" data-er-reveal><strong>{{ section.settings.days }}</strong><span>{{ 'er.days_unit' | t }}</span></div>
     <h2 class="er-guarantee__title" data-er-reveal>{{ section.settings.title | escape }}</h2>
     <div data-er-reveal>{{ section.settings.text }}</div>
     {%- if section.settings.link_label != blank -%}
