@@ -1,0 +1,28 @@
+{%- comment -%}
+  Section « Pourquoi ce masque, et pas un modèle basique » : uniquement des éléments vérifiés (page, fiche fournisseur).
+  [À CONFIRMER PAR AXEL] avant d'ajouter : nombre de LED, puissance mesurée, autonomie, garantie produit, origine/lieu d'expédition, contenu exact de la boîte.
+{%- endcomment -%}
+<section class="er er-why">
+  <div class="er__inner">
+    <h2 class="er-why__title" data-er-reveal>{{ 'er.why_title' | t }}</h2>
+    <ul class="er-why__list" data-er-stagger>
+      {%- for i in (1..7) -%}
+        {%- assign er_wt = 'er.why_t' | append: i -%}
+        {%- assign er_wx = 'er.why_x' | append: i -%}
+        <li class="er-why__item">
+          <h3>{{ er_wt | t }}</h3>
+          <p>{{ er_wx | t }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Éclat Rubis : pourquoi",
+  "tag": "div",
+  "settings": [],
+  "presets": [{ "name": "Éclat Rubis : pourquoi" }]
+}
+{% endschema %}

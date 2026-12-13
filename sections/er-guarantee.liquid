@@ -2,7 +2,7 @@
   <div class="er__inner">
     <div class="er-guarantee__seal" data-er-reveal><strong>{{ section.settings.days }}</strong><span>{{ 'er.days_unit' | t }}</span></div>
     <h2 class="er-guarantee__title" data-er-reveal>{{ section.settings.title | escape }}</h2>
-    <div data-er-reveal>{{ section.settings.text }}</div>
+    <div data-er-reveal>{%- if request.locale.iso_code == 'de' -%}{{ 'er.guarantee_text_html' | t }}{%- else -%}{{ section.settings.text }}{%- endif -%}</div>
     {%- if section.settings.link_label != blank -%}
       <a class="er-button er-button--light" href="{{ section.settings.link | default: shop.refund_policy.url | default: routes.root_url }}" data-er-reveal>{{ section.settings.link_label | escape }}</a>
     {%- endif -%}

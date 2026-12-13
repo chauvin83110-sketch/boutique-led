@@ -4,9 +4,12 @@
     <ul class="er-stats__list" data-er-stagger>
       {%- for block in section.blocks -%}
         {%- if block.type == 'stat' -%}
+          {%- assign er_si = er_si | default: 0 | plus: 1 -%}
+          {%- assign er_sk = 'er.stat_source_' | append: er_si -%}
           <li class="er-stat" {{ block.shopify_attributes }}>
             <p class="er-stat__figure">{{ block.settings.prefix | escape }}<span data-er-count="{{ block.settings.number }}">{{ block.settings.number }}</span>{{ block.settings.suffix | escape }}</p>
             <p class="er-stat__text">{{ block.settings.text | escape }}</p>
+            <p class="er-source">{{ er_sk | t }}</p>
           </li>
         {%- endif -%}
       {%- endfor -%}
@@ -35,7 +38,7 @@
         {%- endfor -%}
       </ul>
       {%- if section.settings.sources_note != blank -%}
-        <p class="er-dialog__note">{{ section.settings.sources_note | escape }}</p>
+        <p class="er-dialog__note">{%- if request.locale.iso_code == 'de' -%}{{ 'er.stats_note' | t }}{%- else -%}{{ section.settings.sources_note | escape }}{%- endif -%}</p>
       {%- endif -%}
     </div>
   </dialog>

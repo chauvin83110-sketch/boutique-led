@@ -45,7 +45,9 @@
           <span class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</span>
         </a>
       {%- endif -%}
-      {%- if section.settings.promise != blank -%}<p class="er-head__promise">{{ section.settings.promise | escape }}</p>{%- endif -%}
+      {%- if section.settings.avatar_line != blank -%}{%- capture er_avatar -%}{%- if request.locale.iso_code == 'de' -%}{{ 'er.avatar_line' | t }}{%- else -%}{{ section.settings.avatar_line | escape }}{%- endif -%}{%- endcapture -%}{%- endif -%}
+      {%- if section.settings.promise != blank -%}<p class="er-head__promise">{%- if request.locale.iso_code == 'de' -%}{{ 'er.promise' | t }}{%- else -%}{{ section.settings.promise | escape }}{%- endif -%}</p>{%- endif -%}
+      {%- if er_avatar != blank -%}<p class="er-avatar">{{ er_avatar }}</p>{%- endif -%}
       {%- if section.settings.top_show -%}
         <div class="er-top">
           <figure class="er-top__photo">
@@ -121,7 +123,8 @@
       <a class="er-rate" href="#er-avis" data-er-rate><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b><span class="er-rate__n">{{ 'er.rate_label' | t }}</span><u>{{ 'er.rate_more' | t }}</u></a>
       <h1 class="er-buy__title">{{ product.title | escape }}</h1>
       {%- if section.settings.promise != blank -%}
-        <p class="er-buy__promise">{{ section.settings.promise | escape }}</p>
+        <p class="er-buy__promise">{%- if request.locale.iso_code == 'de' -%}{{ 'er.promise' | t }}{%- else -%}{{ section.settings.promise | escape }}{%- endif -%}</p>
+        {%- if er_avatar != blank -%}<p class="er-avatar">{{ er_avatar }}</p>{%- endif -%}
       {%- endif -%}
       <p class="er-buy__price">
         <strong data-er-price>{{ display_text }}</strong>
@@ -171,6 +174,42 @@
           {%- endfor -%}
           <script type="application/json" data-er-variants-json>{{ product.variants | json }}</script>
         </div>
+        {%- liquid
+          assign g_duo = 0
+          assign g_a = 0
+          assign g_b = 0
+          for pv in product.variants
+            if pv.title contains '+'
+              assign g_duo = pv.price
+            elsif g_a == 0
+              assign g_a = pv.price
+            else
+              assign g_b = pv.price
+            endif
+          endfor
+          assign g_face = g_a | at_least: g_b
+          assign g_neck = g_a | at_most: g_b
+          assign g_sum = g_face | plus: g_neck
+          assign g_save = g_sum | minus: g_duo
+          assign e_face = g_face | divided_by: 100
+          assign e_neck = g_neck | divided_by: 100
+          assign e_sum = g_sum | divided_by: 100
+          assign e_duo = g_duo | divided_by: 100
+          assign e_save = g_save | divided_by: 100
+        -%}
+        {%- if g_duo > 0 and g_b > 0 -%}
+          <div class="er-choose">
+            <p class="er-choose__title">{{ 'er.choose_title' | t }}</p>
+            <ul>
+              <li>{{ 'er.choose_face' | t }}</li>
+              <li>{{ 'er.choose_neck' | t }}</li>
+              <li>{{ 'er.choose_duo' | t }}</li>
+            </ul>
+            {%- if g_save > 0 -%}
+              <p class="er-choose__save">{{ 'er.choose_saving' | t: face: e_face, neck: e_neck, sum: e_sum, duo: e_duo, save: e_save }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
       {%- endunless -%}
 
       <ul class="er-buy__checks" data-er-stagger>
@@ -273,6 +312,7 @@
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_2_title | escape }}</strong><span>{{ section.settings.step_2_text | escape }}</span></li>
         <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}" data-days-base="{{ section.settings.delivery_max }}">{%- assign er_step3 = er_delivery_max | append: ' ' | append: er_bd -%}{{ section.settings.step_3_title | replace: er_delivery_from, er_step3 | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
       </ol>
+      <p class="er-delivery-note">{{ 'er.delivery_note' | t }}</p>
       {%- if section.settings.delivery_dates -%}
       <script>
         (function () {
@@ -359,6 +399,7 @@
     { "type": "text", "id": "tag_1", "label": "Étiquette 1", "default": "Rouge + infrarouge" },
     { "type": "text", "id": "tag_2", "label": "Étiquette 2", "default": "10 minutes par séance" },
     { "type": "text", "id": "tag_3", "label": "Étiquette 3", "default": "Silicone souple" },
+    { "type": "textarea", "id": "avatar_line", "label": "Ligne sous la promesse (pour qui)", "default": "Pensé pour les femmes autour de la ménopause, quand la crème ne suffit plus." },
     { "type": "textarea", "id": "promise", "label": "Promesse (une phrase)", "default": "Revoyez dans le miroir la femme que vous étiez, en 10 minutes par jour." },
     { "type": "text", "id": "price_note", "label": "Précision à côté du prix", "default": "Livraison offerte, TVA incluse" },
     { "type": "text", "id": "offer_title", "label": "Encadré : titre", "default": "Compris dans votre commande" },

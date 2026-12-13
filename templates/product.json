@@ -100,10 +100,10 @@
         "d4"
       ],
       "settings": {
-        "tag_1": "Teint plus lumineux",
-        "tag_2": "Aspect plus ferme",
-        "tag_3": "10 min, sans aiguille",
-        "promise": "Revoyez dans le miroir la femme que vous étiez, en 10 minutes par jour.",
+        "tag_1": "Teint terne au réveil",
+        "tag_2": "Bas du visage qui se relâche",
+        "tag_3": "Cou qui marque en premier",
+        "promise": "Revoyez dans le miroir la femme que vous étiez : 10 minutes, 3 à 5 soirs par semaine.",
         "price_note": "Livraison offerte, TVA incluse",
         "offer_title": "Compris dans votre commande",
         "button_label": "Ajouter au panier",
@@ -118,44 +118,13 @@
         "delivery_max": 12,
         "sticky_title": "Masque LED Éclat Rubis",
         "sticky_note": "livraison offerte",
-        "sticky_button": "Ajouter"
+        "sticky_button": "Ajouter",
+        "avatar_line": "Pensé pour les femmes autour de la ménopause, quand la crème ne suffit plus."
       }
     },
     "avis_fabricant": {
       "type": "er-reviews",
       "blocks": {
-        "f1": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "excellente communication et service et livraison rapide",
-            "meta": "septembre 2024"
-          }
-        },
-        "review_rF6tPQ": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "J'aime beaucoup. Je l'ai essayé et il est confortable sur le visage. Je ne l'ai utilisé que deux fois, donc il est trop tôt pour voir les résultats, mais il semble très complet avec ses fonctions infrarouge, rouge, bleue et ambrée. La fréquence semble tout à fait appropriée. Je pense que c'est un bon achat.",
-            "meta": "juin 2026"
-          }
-        },
-        "review_gCpBdt": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Il semble de bonne qualité et niveau performance il coche l'essentiel pour être bénéfique à raison de plusieurs séances par semaine. Ce n'est pas un gadget c'est un appareil qui peu améliorer s'il est bien utiliser. Pour un début il est tout à fait convenable",
-            "meta": "France, juin 2026"
-          }
-        },
-        "review_4KQz49": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "C'est très simple à utiliser. Je ressens la chaleur et je m'y habitue car ma peau est très réactive, donc j'augmente petit à petit le temps et la puissance, parfois je m'endors même.",
-            "meta": "juillet 2026"
-          }
-        },
         "review_WNmxJx": {
           "type": "review",
           "settings": {
@@ -163,34 +132,21 @@
             "text": "Je ne l'utilise que depuis quelques jours, mais c'est très confortable. On ne voit aucune lumière, les protections en silicone recouvrent parfaitement la zone des yeux.",
             "meta": "juillet 2026"
           }
-        },
-        "review_FqMzbf": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "text": "Masque de qualité. A noter, ne traite pas sous les yeux, la protection occulaire étant large. Envoi rapide et soigné.",
-            "meta": "France, novembre 2026"
-          }
         }
       },
       "block_order": [
-        "f1",
-        "review_rF6tPQ",
-        "review_gCpBdt",
-        "review_4KQz49",
-        "review_WNmxJx",
-        "review_FqMzbf"
+        "review_WNmxJx"
       ],
       "settings": {
         "title": "Ce que disent les acheteurs",
         "title_accent": "de notre fabricant",
         "mockup": false,
-        "origin": "Avis publiés sur notre fabricant (livraison et service).",
+        "origin": "Sélection d'avis publiés sur la boutique de notre fabricant.",
         "more_label": "En savoir plus",
         "score": "4,8 sur 5",
         "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5",
         "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir tous les avis sur Alibaba</a></p>"
+        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs sur sa boutique Alibaba. Ce ne sont pas des avis de clientes Éclat Rubis. Ils sont affichés tels qu'ils ont été publiés : certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir la fiche sur Alibaba</a></p>"
       }
     },
     "signs": {
@@ -233,7 +189,8 @@
       "settings": {
         "title": "Pourquoi votre peau change autant en ce moment",
         "text": "<p>Quand les œstrogènes baissent, la peau perd une bonne partie de ce qui la garde ferme dans les premières années de la ménopause. C'est pour ça que vous avez l'impression que tout s'est accéléré.</p><p>Des chercheurs ont testé un masque à lumière rouge chez 95 femmes de 45 à 60 ans. Après 4 semaines, les rides du front et du contour de l'œil étaient plus courtes qu'avec un faux masque, et 8 femmes sur 10 se disaient satisfaites de leur visage.</p>",
-        "dark": false
+        "dark": false,
+        "note": "Étude de Bragato et al., 2025, faite avec un autre appareil (lumière rouge 660 nm). Ce n'est pas une étude sur le masque Éclat Rubis."
       }
     },
     "science": {
@@ -340,7 +297,7 @@
         "more_label": "En savoir plus",
         "sources_title": "D'où viennent ces chiffres ?",
         "sources_intro": "<p>La lumière rouge est étudiée depuis plus de 20 ans par des universités et des dermatologues. Voici les études publiées dont viennent les chiffres de notre page. Elles portent sur la lumière rouge en général, avec différents appareils. Les résultats varient d'une personne à l'autre.</p>",
-        "sources_note": "Le masque Éclat Rubis utilise les mêmes lumières que celles étudiées. C'est un appareil de beauté : il ne soigne pas de maladie."
+        "sources_note": "Ces études ont été faites avec d'autres appareils, pas avec le masque Éclat Rubis, qui n'a pas été testé lui-même dans une étude. C'est un appareil de beauté : il ne soigne pas de maladie."
       }
     },
     "essentials": {
@@ -374,8 +331,8 @@
           "type": "point",
           "settings": {
             "icon": "shield",
-            "title": "30 jours pour juger",
-            "text": "Vous jugez sur votre propre visage, chez vous. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
+            "title": "30 jours pour essayer",
+            "text": "Vous essayez le masque chez vous : le confort, le rituel, comment votre peau l'accepte. Les résultats, eux, se comparent en photo à partir de 4 à 8 semaines. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
           }
         }
       },
@@ -561,8 +518,8 @@
       ],
       "settings": {
         "title": "Avant, après",
-        "title_accent": "huit semaines",
-        "text": "Mêmes personnes, même lumière, sans retouche. Dix minutes par jour pendant huit semaines.",
+        "title_accent": "en images",
+        "text": "Ce sont des illustrations, pas des photos de clientes Éclat Rubis. Elles montrent les zones où l'on cherche un effet sur l'aspect de la peau.",
         "mockup": false,
         "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée.",
         "note": "Les résultats varient d'une personne à l'autre."
@@ -650,7 +607,7 @@
       "settings": {
         "days": 30,
         "title": "Essayez-le pendant 30 jours.",
-        "text": "<p>Utilisez le masque chez vous pendant un mois. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 30 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
+        "text": "<p>Utilisez le masque chez vous pendant un mois, pour voir s'il vous convient : le confort, le rituel, comment votre peau l'accepte. Les résultats, eux, se comparent en photo à partir de 4 à 8 semaines. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 30 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
         "link_label": "Lire la politique de retour",
         "link": ""
       }
@@ -699,6 +656,20 @@
             "question": "Et s'il ne me convient pas ?",
             "answer": "<p>Vous avez 30 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
           }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je l'utiliser avec ma crème, du rétinol ou de la vitamine C ?",
+            "answer": "<p>Posez le masque sur une peau propre et sèche, sans crème ni maquillage. Mettez vos soins après la séance.</p><p>Le rétinol et la vitamine C peuvent rendre la peau plus sensible. Si vous les utilisez le soir, évitez de les appliquer juste avant la séance. Nous n'avons pas fait de test avec ces produits : au moindre doute, demandez l'avis de votre dermatologue ou de votre pharmacien.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Et si j'ai des taches ou une peau réactive ?",
+            "answer": "<p>Le masque agit sur l'aspect de la peau. Il ne soigne ni les taches ni les problèmes de peau.</p><p>Si vous avez des taches, une peau réactive, ou une tache qui change, demandez d'abord l'avis de votre dermatologue. Arrêtez la séance si vous sentez une gêne, une rougeur ou une peau qui tire.</p>"
+          }
         }
       },
       "block_order": [
@@ -707,7 +678,9 @@
         "q3",
         "q4",
         "q5",
-        "q6"
+        "q6",
+        "q7",
+        "q8"
       ],
       "settings": {
         "title": "Vos questions"
@@ -729,6 +702,10 @@
         "handles": "masque-led-efficace,masque-led-avis,comment-utiliser-masque-led",
         "blog_url": "/blogs/journal"
       }
+    },
+    "why": {
+      "type": "er-why",
+      "settings": {}
     }
   },
   "order": [
@@ -745,6 +722,7 @@
     "avis_clientes",
     "compare",
     "table",
+    "why",
     "guarantee",
     "faq",
     "a_lire",
