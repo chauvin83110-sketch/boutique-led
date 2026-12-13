@@ -1,8 +1,8 @@
 <section class="er er-guarantee">
   <div class="er__inner">
     <div class="er-guarantee__seal" data-er-reveal><strong>{{ section.settings.days }}</strong><span>{{ 'er.days_unit' | t }}</span></div>
-    <h2 class="er-guarantee__title" data-er-reveal>{{ section.settings.title | escape }}</h2>
-    <div data-er-reveal>{{ section.settings.text }}</div>
+    <h2 class="er-guarantee__title" data-er-reveal>{%- if request.locale.iso_code == 'de' -%}{{ 'er.guarantee_title' | t }}{%- else -%}{{ section.settings.title | escape }}{%- endif -%}</h2>
+    <div data-er-reveal>{%- if request.locale.iso_code == 'de' -%}{{ 'er.guarantee_text_html' | t }}{%- else -%}{{ section.settings.text }}{%- endif -%}</div>
     {%- if section.settings.link_label != blank -%}
       <a class="er-button er-button--light" href="{{ section.settings.link | default: shop.refund_policy.url | default: routes.root_url }}" data-er-reveal>{{ section.settings.link_label | escape }}</a>
     {%- endif -%}
@@ -14,8 +14,8 @@
   "name": "Éclat Rubis : garantie",
   "tag": "div",
   "settings": [
-    { "type": "number", "id": "days", "label": "Durée (jours)", "default": 30 },
-    { "type": "text", "id": "title", "label": "Titre", "default": "Essayez-le 30 jours." },
+    { "type": "number", "id": "days", "label": "Durée (jours)", "default": 60 },
+    { "type": "text", "id": "title", "label": "Titre", "default": "Essayez-le 60 jours." },
     { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Si vous ne voyez pas la différence, renvoyez-le : on vous rembourse. Cette garantie s'ajoute au droit de rétractation légal de 14 jours.</p>" },
     { "type": "text", "id": "link_label", "label": "Lien", "default": "Lire la politique de retour" },
     { "type": "url", "id": "link", "label": "Adresse du lien" }

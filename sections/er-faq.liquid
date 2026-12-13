@@ -1,3 +1,5 @@
+{%- assign er_at = false -%}
+{%- if localization.country.iso_code == 'AT' -%}{%- assign er_at = true -%}{%- endif -%}
 {%- assign er_delivery_from = '12 jours ouvrés' -%}
 {%- assign er_delivery_to = er_delivery_from -%}
 {%- if product and product.tags contains 'livraison-15j' -%}{%- assign er_delivery_to = '15 jours ouvrés' -%}{%- else -%}{%- assign er_delivery_to = '12 jours ouvrés (15 pour l’ensemble visage + cou)' -%}{%- endif -%}
@@ -6,9 +8,15 @@
     <h2 class="er-faq__title">{{ section.settings.title | escape }}</h2>
     <div>
       {%- for block in section.blocks -%}
+        {%- assign er_q = block.settings.question -%}
+        {%- assign er_a = block.settings.answer -%}
+        {%- if request.locale.iso_code == 'de' and block.id == 'q6' -%}{%- assign er_a = 'er.faq_a6_html' | t -%}{%- endif -%}
+        {%- if request.locale.iso_code == 'de' and block.id == 'q7' -%}{%- assign er_q = 'er.faq_q7' | t -%}{%- assign er_a = 'er.faq_a7_html' | t -%}{%- endif -%}
+        {%- if request.locale.iso_code == 'de' and block.id == 'q8' -%}{%- assign er_q = 'er.faq_q8' | t -%}{%- assign er_a = 'er.faq_a8_html' | t -%}{%- endif -%}
+        {%- if er_at -%}{%- assign er_a = er_a | replace: '8 à 12', '11 à 14' | replace: '8 bis 12', '11 bis 14' | replace: '12 jours ouvrés', '14 jours ouvrés' -%}{%- endif -%}
         <details {{ block.shopify_attributes }}>
-          <summary>{{ block.settings.question | escape }}</summary>
-          <div class="er-faq__answer">{{ block.settings.answer | replace: er_delivery_from, er_delivery_to }}</div>
+          <summary>{{ er_q | escape }}</summary>
+          <div class="er-faq__answer">{{ er_a | replace: er_delivery_from, er_delivery_to }}</div>
         </details>
       {%- endfor -%}
     </div>
@@ -20,7 +28,13 @@
         "@type": "FAQPage",
         "mainEntity": [
           {%- for block in section.blocks -%}
-            { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | replace: er_delivery_from, er_delivery_to | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+            {%- assign er_q = block.settings.question -%}
+            {%- assign er_a = block.settings.answer -%}
+            {%- if request.locale.iso_code == 'de' and block.id == 'q6' -%}{%- assign er_a = 'er.faq_a6_html' | t -%}{%- endif -%}
+            {%- if request.locale.iso_code == 'de' and block.id == 'q7' -%}{%- assign er_q = 'er.faq_q7' | t -%}{%- assign er_a = 'er.faq_a7_html' | t -%}{%- endif -%}
+            {%- if request.locale.iso_code == 'de' and block.id == 'q8' -%}{%- assign er_q = 'er.faq_q8' | t -%}{%- assign er_a = 'er.faq_a8_html' | t -%}{%- endif -%}
+            {%- if er_at -%}{%- assign er_a = er_a | replace: '8 à 12', '11 à 14' | replace: '8 bis 12', '11 bis 14' | replace: '12 jours ouvrés', '14 jours ouvrés' -%}{%- endif -%}
+            { "@type": "Question", "name": {{ er_q | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ er_a | replace: er_delivery_from, er_delivery_to | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
           {%- endfor -%}
         ]
       }
@@ -53,7 +67,7 @@
         { "type": "question", "settings": { "question": "Au bout de combien de temps voit-on un effet ?", "answer": "<p>Chaque peau est différente. Il faut une utilisation régulière, 3 à 5 fois par semaine, sur plusieurs semaines.</p>" } },
         { "type": "question", "settings": { "question": "J'ai la peau sensible, est-ce adapté ?", "answer": "<p>Il n'y a ni produit ni frottement. En cas de doute (peau sensible à la lumière, traitement, grossesse, épilepsie), demandez l'avis de votre médecin.</p>" } },
         { "type": "question", "settings": { "question": "Quand vais-je le recevoir ?", "answer": "<p>La livraison est offerte et suivie. Votre masque arrive en 8 à 12 jours ouvrés après votre commande.</p>" } },
-        { "type": "question", "settings": { "question": "Et s'il ne me convient pas ?", "answer": "<p>Vous avez 30 jours pour l'essayer. S'il ne vous convient pas, renvoyez-le et on vous rembourse.</p>" } }
+        { "type": "question", "settings": { "question": "Et s'il ne me convient pas ?", "answer": "<p>Vous avez 60 jours pour l'essayer. S'il ne vous convient pas, renvoyez-le et on vous rembourse.</p>" } }
       ]
     }
   ]

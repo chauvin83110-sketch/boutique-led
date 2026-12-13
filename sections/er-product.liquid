@@ -1,7 +1,12 @@
 {%- comment -%} Délai : 15 jours ouvrés pour l'ensemble visage + cou (variante dont le nom contient « + ») ou les produits tagués « livraison-15j ». {%- endcomment -%}
-{%- assign er_delivery_max = section.settings.delivery_max -%}
+{%- comment -%} Autriche : le fournisseur annonce 11 à 14 jours ouvrés (validé par axel le 13/12). {%- endcomment -%}
+{%- assign er_at = false -%}
+{%- if localization.country.iso_code == 'AT' -%}{%- assign er_at = true -%}{%- endif -%}
+{%- assign er_dm = section.settings.delivery_max -%}
+{%- if er_at -%}{%- assign er_dm = 14 -%}{%- endif -%}
+{%- assign er_delivery_max = er_dm -%}
 {%- assign er_bd = 'er.business_days' | t -%}
-{%- assign er_delivery_from = section.settings.delivery_max | append: ' ' | append: er_bd -%}
+{%- assign er_delivery_from = er_dm | append: ' ' | append: er_bd -%}
 {%- assign er_delivery_to = er_delivery_from -%}
 {%- assign er_has_duo = false -%}
 {%- for v in product.variants -%}{%- if v.title contains '+' -%}{%- assign er_has_duo = true -%}{%- endif -%}{%- endfor -%}
@@ -38,20 +43,18 @@
 <section class="er er-product" data-er-product data-er-pct="{{ er_pct }}" data-er-end="{{ section.settings.offer_deadline | escape }}" data-er-code="{{ section.settings.offer_code | escape }}">
   <div class="er__inner er-product__grid">
     <div class="er-head">
-      <a class="er-rate" href="#er-avis" data-er-rate><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b><span class="er-rate__n">{{ 'er.rate_label' | t }}</span><u>{{ 'er.rate_more' | t }}</u></a>
+      <a class="er-rate" href="#er-avis" data-er-rate><u>{{ 'er.rate_link' | t }}</u></a>
       <p class="er-head__title">{{ product.title | escape }}</p>
       {%- if product.metafields.judgeme.badge != blank -%}
         <a class="er-top__rating" href="#judgeme_product_reviews" aria-label="{{ 'er.reviews_aria' | t }}">
           <span class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}">{{ product.metafields.judgeme.badge }}</span>
         </a>
       {%- endif -%}
-      {%- if section.settings.promise != blank -%}<p class="er-head__promise">{{ section.settings.promise | escape }}</p>{%- endif -%}
+      {%- if section.settings.avatar_line != blank -%}{%- capture er_avatar -%}{%- if request.locale.iso_code == 'de' -%}{{ 'er.avatar_line' | t }}{%- else -%}{{ section.settings.avatar_line | escape }}{%- endif -%}{%- endcapture -%}{%- endif -%}
+      {%- if section.settings.promise != blank -%}<p class="er-head__promise">{%- if request.locale.iso_code == 'de' -%}{{ 'er.promise' | t }}{%- else -%}{{ section.settings.promise | escape }}{%- endif -%}</p>{%- endif -%}
+      {%- if er_avatar != blank -%}<p class="er-avatar">{{ er_avatar }}</p>{%- endif -%}
       {%- if section.settings.top_show -%}
         <div class="er-top">
-          <figure class="er-top__photo">
-            <img src="{{ 'er-ia-06-top.jpg' | asset_url }}" alt="{{ 'er.alt_hero' | t | escape }}" width="720" height="450" decoding="async" loading="eager" fetchpriority="high">
-            <figcaption>Illustration</figcaption>
-          </figure>
           <ul class="er-top__benefits">
             {%- for i in (1..3) -%}
               {%- assign key = 'top_benefit_' | append: i -%}
@@ -67,7 +70,7 @@
               <b class="er-top__pct" data-er-quick-pct {% if er_pct == 0 %}hidden{% endif %}>-{{ er_pct }} %</b>
               <span>{{ section.settings.price_note | escape }}</span>
             </p>
-            <p class="er-top__guarantee">{%- if section.settings.top_guarantee == '30 jours pour essayer, retour gratuit' -%}{{ 'er.top_guarantee' | t }}{%- else -%}{{ section.settings.top_guarantee | escape }}{%- endif -%}</p>
+            <p class="er-top__guarantee">{%- if section.settings.top_guarantee == '60 jours pour essayer, retour gratuit' -%}{{ 'er.top_guarantee' | t }}{%- else -%}{{ section.settings.top_guarantee | escape }}{%- endif -%}</p>
           </div>
         </div>
       {%- endif -%}
@@ -118,10 +121,11 @@
           {%- if request.locale.iso_code == 'de' -%}{%- assign er_dk = 'er.top_benefit_' | append: i -%}<li>{{ er_dk | t }}</li>{%- elsif section.settings[key] != blank -%}<li>{{ section.settings[key] | escape }}</li>{%- endif -%}
         {%- endfor -%}
       </ul>
-      <a class="er-rate" href="#er-avis" data-er-rate><span class="er-rate__stars" aria-hidden="true">★★★★★</span><b>{{ 'er.rate_score' | t }}</b><span class="er-rate__n">{{ 'er.rate_label' | t }}</span><u>{{ 'er.rate_more' | t }}</u></a>
+      <a class="er-rate" href="#er-avis" data-er-rate><u>{{ 'er.rate_link' | t }}</u></a>
       <h1 class="er-buy__title">{{ product.title | escape }}</h1>
       {%- if section.settings.promise != blank -%}
-        <p class="er-buy__promise">{{ section.settings.promise | escape }}</p>
+        <p class="er-buy__promise">{%- if request.locale.iso_code == 'de' -%}{{ 'er.promise' | t }}{%- else -%}{{ section.settings.promise | escape }}{%- endif -%}</p>
+        {%- if er_avatar != blank -%}<p class="er-avatar">{{ er_avatar }}</p>{%- endif -%}
       {%- endif -%}
       <p class="er-buy__price">
         <strong data-er-price>{{ display_text }}</strong>
@@ -133,7 +137,7 @@
         </div>
       {%- endif -%}
       <ul class="er-trust">
-        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- if section.settings.trust_text == 'Satisfait ou remboursé 30 jours, retour gratuit' -%}{{ 'er.trust_text' | t }}{%- else -%}{{ section.settings.trust_text | escape }}{%- endif -%}</li>
+        <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- if section.settings.trust_text == 'Satisfait ou remboursé 60 jours, retour gratuit' -%}{{ 'er.trust_text' | t }}{%- else -%}{{ section.settings.trust_text | escape }}{%- endif -%}</li>
         <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.8 10.3l2.8 2.8 5.6-5.9" fill="none" stroke="#fbedea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-er-delivery-date>{{ 'er.delivery_line' | t }}</span></li>
       </ul>
 
@@ -171,6 +175,42 @@
           {%- endfor -%}
           <script type="application/json" data-er-variants-json>{{ product.variants | json }}</script>
         </div>
+        {%- liquid
+          assign g_duo = 0
+          assign g_a = 0
+          assign g_b = 0
+          for pv in product.variants
+            if pv.title contains '+'
+              assign g_duo = pv.price
+            elsif g_a == 0
+              assign g_a = pv.price
+            else
+              assign g_b = pv.price
+            endif
+          endfor
+          assign g_face = g_a | at_least: g_b
+          assign g_neck = g_a | at_most: g_b
+          assign g_sum = g_face | plus: g_neck
+          assign g_save = g_sum | minus: g_duo
+          assign e_face = g_face | divided_by: 100
+          assign e_neck = g_neck | divided_by: 100
+          assign e_sum = g_sum | divided_by: 100
+          assign e_duo = g_duo | divided_by: 100
+          assign e_save = g_save | divided_by: 100
+        -%}
+        {%- if g_duo > 0 and g_b > 0 -%}
+          <div class="er-choose">
+            <p class="er-choose__title">{{ 'er.choose_title' | t }}</p>
+            <ul>
+              <li>{{ 'er.choose_face' | t }}</li>
+              <li>{{ 'er.choose_neck' | t }}</li>
+              <li>{{ 'er.choose_duo' | t }}</li>
+            </ul>
+            {%- if g_save > 0 -%}
+              <p class="er-choose__save">{{ 'er.choose_saving' | t: face: e_face, neck: e_neck, sum: e_sum, duo: e_duo, save: e_save }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
       {%- endunless -%}
 
       <ul class="er-buy__checks" data-er-stagger>
@@ -191,7 +231,7 @@
             {%- if block.type == 'included' -%}
               <li {{ block.shopify_attributes }}>
                 <span>{{ block.settings.label | escape }}</span>
-                <strong>{{ block.settings.value | escape }}</strong>
+                <strong>{%- if request.locale.iso_code == 'de' and block.id == 'i2' -%}{{ 'er.included_trial_value' | t }}{%- else -%}{{ block.settings.value | escape }}{%- endif -%}</strong>
               </li>
             {%- endif -%}
           {%- endfor -%}
@@ -271,8 +311,9 @@
       <ol class="er-timeline" data-er-timeline aria-label="{{ 'er.delivery_aria' | t }}">
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_1_title | escape }}</strong><span>{{ section.settings.step_1_text | escape }}</span></li>
         <li><span class="er-timeline__dot"></span><strong>{{ section.settings.step_2_title | escape }}</strong><span>{{ section.settings.step_2_text | escape }}</span></li>
-        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}" data-days-base="{{ section.settings.delivery_max }}">{%- assign er_step3 = er_delivery_max | append: ' ' | append: er_bd -%}{{ section.settings.step_3_title | replace: er_delivery_from, er_step3 | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
+        <li><span class="er-timeline__dot"></span><strong data-er-delivery data-days="{{ er_delivery_max }}" data-days-base="{{ er_dm }}">{%- assign er_step3 = er_delivery_max | append: ' ' | append: er_bd -%}{%- assign er_s3 = section.settings.step_3_title -%}{%- if er_at -%}{%- assign er_s3 = er_s3 | replace: '8 à 12', '11 à 14' | replace: '8 bis 12', '11 bis 14' | replace: '12 jours ouvrés', '14 jours ouvrés' | replace: '12 Werktage', '14 Werktage' -%}{%- endif -%}{{ er_s3 | replace: er_delivery_from, er_step3 | escape }}</strong><span>{{ section.settings.step_3_text | escape }}</span></li>
       </ol>
+      <p class="er-delivery-note">{{ 'er.delivery_note' | t }}</p>
       {%- if section.settings.delivery_dates -%}
       <script>
         (function () {
@@ -332,7 +373,7 @@
           {%- if block.type == 'detail' -%}
             <details class="er-accordion" {{ block.shopify_attributes }}>
               <summary>{{ block.settings.title | escape }}</summary>
-              <div class="er-accordion__body">{%- assign er_acc_text = block.settings.text -%}{%- assign er_from_n = er_delivery_from | append: 'n' -%}{%- if er_acc_text contains er_from_n -%}{%- assign er_to_n = er_delivery_to | replace: er_delivery_from, er_from_n -%}{%- if er_to_n == er_delivery_to -%}{%- assign er_to_n = er_delivery_to | append: 'n' -%}{%- endif -%}{{ er_acc_text | replace: er_from_n, er_to_n }}{%- else -%}{{ er_acc_text | replace: er_delivery_from, er_delivery_to }}{%- endif -%}</div>
+              <div class="er-accordion__body">{%- assign er_acc_text = block.settings.text -%}{%- if request.locale.iso_code == 'de' and block.id == 'd2' -%}{%- assign er_acc_text = 'er.d2_text_html' | t -%}{%- endif -%}{%- if er_at -%}{%- assign er_acc_text = er_acc_text | replace: '8 à 12', '11 à 14' | replace: '8 bis 12', '11 bis 14' | replace: '12 jours ouvrés', '14 jours ouvrés' | replace: '12 Werktage', '14 Werktage' -%}{%- endif -%}{%- assign er_from_n = er_delivery_from | append: 'n' -%}{%- if er_acc_text contains er_from_n -%}{%- assign er_to_n = er_delivery_to | replace: er_delivery_from, er_from_n -%}{%- if er_to_n == er_delivery_to -%}{%- assign er_to_n = er_delivery_to | append: 'n' -%}{%- endif -%}{{ er_acc_text | replace: er_from_n, er_to_n }}{%- else -%}{{ er_acc_text | replace: er_delivery_from, er_delivery_to }}{%- endif -%}</div>
             </details>
           {%- endif -%}
         {%- endfor -%}
@@ -359,6 +400,7 @@
     { "type": "text", "id": "tag_1", "label": "Étiquette 1", "default": "Rouge + infrarouge" },
     { "type": "text", "id": "tag_2", "label": "Étiquette 2", "default": "10 minutes par séance" },
     { "type": "text", "id": "tag_3", "label": "Étiquette 3", "default": "Silicone souple" },
+    { "type": "textarea", "id": "avatar_line", "label": "Ligne sous la promesse (pour qui)", "default": "Pensé pour les femmes autour de la ménopause, quand la crème ne suffit plus." },
     { "type": "textarea", "id": "promise", "label": "Promesse (une phrase)", "default": "Revoyez dans le miroir la femme que vous étiez, en 10 minutes par jour." },
     { "type": "text", "id": "price_note", "label": "Précision à côté du prix", "default": "Livraison offerte, TVA incluse" },
     { "type": "text", "id": "offer_title", "label": "Encadré : titre", "default": "Compris dans votre commande" },
@@ -369,13 +411,13 @@
     { "type": "text", "id": "top_benefit_1", "label": "Bénéfice 1", "default": "Teint lumineux" },
     { "type": "text", "id": "top_benefit_2", "label": "Bénéfice 2", "default": "Peau plus ferme" },
     { "type": "text", "id": "top_benefit_3", "label": "Bénéfice 3", "default": "Traits reposés" },
-    { "type": "text", "id": "top_guarantee", "label": "Garantie en haut", "default": "30 jours pour essayer, retour gratuit" },
+    { "type": "text", "id": "top_guarantee", "label": "Garantie en haut", "default": "60 jours pour essayer, retour gratuit" },
     { "type": "header", "content": "Offre de lancement" },
     { "type": "text", "id": "offer_code", "label": "Code promo (vide = pas d'offre affichée)", "default": "NOEL25" },
     { "type": "number", "id": "offer_percent", "label": "Remise du code (%)", "default": 25 },
     { "type": "text", "id": "offer_deadline", "label": "Fin de l'offre (AAAA-MM-JJTHH:MM:SS+01:00)", "default": "2026-12-08T23:59:59+01:00" },
-    { "type": "text", "id": "reassure_text", "label": "Ligne sous le bouton", "default": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 30 jours pour essayer" },
-    { "type": "text", "id": "trust_text", "label": "Garantie sous le prix", "default": "Satisfait ou remboursé 30 jours, retour gratuit" },
+    { "type": "text", "id": "reassure_text", "label": "Ligne sous le bouton", "default": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 60 jours pour essayer" },
+    { "type": "text", "id": "trust_text", "label": "Garantie sous le prix", "default": "Satisfait ou remboursé 60 jours, retour gratuit" },
     { "type": "header", "content": "Livraison en 3 étapes" },
     { "type": "text", "id": "step_1_title", "label": "Étape 1", "default": "Aujourd'hui" },
     { "type": "text", "id": "step_1_text", "label": "Étape 1 : texte", "default": "Vous commandez" },

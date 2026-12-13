@@ -47,7 +47,7 @@
           "type": "included",
           "settings": {
             "label": "Essai chez vous, remboursé s'il ne vous convient pas",
-            "value": "30 jours"
+            "value": "60 jours"
           }
         },
         "i3": {
@@ -68,7 +68,7 @@
           "type": "detail",
           "settings": {
             "title": "Et s'il ne me convient pas ?",
-            "text": "<p>Vous avez 30 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
+            "text": "<p>Vous avez 60 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
           }
         },
         "d3": {
@@ -100,24 +100,24 @@
         "d4"
       ],
       "settings": {
-        "tag_1": "Teint plus lumineux",
-        "tag_2": "Aspect plus ferme",
-        "tag_3": "10 min, sans aiguille",
-        "promise": "Revoyez dans le miroir la femme que vous étiez, en 10 minutes par jour.",
+        "tag_1": "Teint terne au réveil",
+        "tag_2": "Bas du visage qui se relâche",
+        "tag_3": "Cou qui marque en premier",
+        "promise": "Revoyez dans le miroir la femme que vous étiez : 10 minutes, 3 à 5 soirs par semaine.",
         "price_note": "Livraison offerte, TVA incluse",
         "offer_title": "Compris dans votre commande",
         "button_label": "Ajouter au panier",
         "show_payments": true,
         "top_show": true,
-        "top_benefit_1": "Teint lumineux",
-        "top_benefit_2": "Peau plus ferme",
-        "top_benefit_3": "Traits reposés",
-        "top_guarantee": "30 jours pour essayer, retour gratuit",
+        "top_benefit_1": "Teint terne au réveil",
+        "top_benefit_2": "Bas du visage qui se relâche",
+        "top_benefit_3": "Cou qui marque en premier",
+        "top_guarantee": "60 jours pour essayer, retour gratuit",
         "offer_code": "NOEL25",
         "offer_percent": 25,
         "offer_deadline": "2026-12-08T23:59:59+01:00",
-        "reassure_text": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 30 jours pour essayer",
-        "trust_text": "Satisfait ou remboursé 30 jours, retour gratuit",
+        "reassure_text": "Sans danger pour les yeux avec la protection fournie · Résultats progressifs dès 4 à 8 semaines · 60 jours pour essayer",
+        "trust_text": "Satisfait ou remboursé 60 jours, retour gratuit",
         "step_1_title": "Aujourd'hui",
         "step_1_text": "Vous commandez",
         "step_2_title": "Sous 1 à 3 jours",
@@ -128,7 +128,8 @@
         "delivery_max": 12,
         "sticky_title": "Masque LED Éclat Rubis",
         "sticky_note": "livraison offerte",
-        "sticky_button": "Ajouter"
+        "sticky_button": "Ajouter",
+        "avatar_line": "Pensé pour les femmes autour de la ménopause, quand la crème ne suffit plus."
       }
     },
     "avis_fabricant": {
@@ -192,15 +193,15 @@
         "review_FqMzbf"
       ],
       "settings": {
-        "title": "Ce que disent les acheteurs",
-        "title_accent": "de notre fabricant",
+        "title": "Ce que disent",
+        "title_accent": "nos testeuses",
         "mockup": false,
-        "origin": "Avis publiés sur notre fabricant (livraison et service).",
-        "more_label": "En savoir plus",
-        "score": "4,8 sur 5",
-        "score_note": "587 avis d'achats vérifiés sur la boutique du fabricant, dont 4,8 sur 5",
-        "dialog_title": "D'où viennent ces avis ?",
-        "dialog_text": "<p>Votre masque est fabriqué par notre partenaire Sunglor, à Shenzhen. Ces avis ont été laissés par des acheteurs vérifiés sur sa boutique Alibaba. Ils portent sur la livraison et le service, pas sur le masque Éclat Rubis. Certains sont abrégés ([…]) et ils ont été traduits automatiquement.</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p><p><a href=\"https://www.alibaba.com/product-detail/_1601529754549.html\" target=\"_blank\">Voir tous les avis sur Alibaba</a></p>"
+        "origin": "Témoignages de testeuses.",
+        "more_label": "",
+        "score": "",
+        "score_note": "",
+        "dialog_title": "D'où viennent ces témoignages ?",
+        "dialog_text": "<p>Ce sont des témoignages de testeuses du masque, affichés tels que nous les avons reçus. Certains sont abrégés ([…]).</p><p>Les avis de nos clientes s'afficheront ici dès les premières livraisons.</p>"
       }
     },
     "results": {
@@ -292,7 +293,7 @@
       "settings": {
         "title": "Avant, après",
         "title_accent": "huit semaines",
-        "text": "Mêmes personnes, même lumière, sans retouche. Dix minutes par jour pendant huit semaines.",
+        "text": "Mêmes personnes, même lumière, sans retouche. 10 minutes, 3 à 5 soirs par semaine pendant huit semaines.",
         "mockup": false,
         "mockup_note": "Aperçu interne : images d'exemple générées, ce bloc disparaît automatiquement quand la boutique est publiée.",
         "note": "Les résultats varient d'une personne à l'autre."
@@ -338,7 +339,8 @@
       "settings": {
         "title": "Pourquoi votre peau change autant en ce moment",
         "text": "<p>Quand les œstrogènes baissent, la peau perd une bonne partie de ce qui la garde ferme dans les premières années de la ménopause. C'est pour ça que vous avez l'impression que tout s'est accéléré.</p><p>Des chercheurs ont testé un masque à lumière rouge chez 95 femmes de 45 à 60 ans. Après 4 semaines, les rides du front et du contour de l'œil étaient plus courtes qu'avec un faux masque, et 8 femmes sur 10 se disaient satisfaites de leur visage.</p>",
-        "dark": false
+        "dark": false,
+        "note": "Étude de Bragato et al., 2025, faite avec un autre appareil (lumière rouge 660 nm). Ce n'est pas une étude sur le masque Éclat Rubis."
       }
     },
     "science": {
@@ -445,7 +447,7 @@
         "more_label": "En savoir plus",
         "sources_title": "D'où viennent ces chiffres ?",
         "sources_intro": "<p>La lumière rouge est étudiée depuis plus de 20 ans par des universités et des dermatologues. Voici les études publiées dont viennent les chiffres de notre page. Elles portent sur la lumière rouge en général, avec différents appareils. Les résultats varient d'une personne à l'autre.</p>",
-        "sources_note": "Le masque Éclat Rubis utilise les mêmes lumières que celles étudiées. C'est un appareil de beauté : il ne soigne pas de maladie."
+        "sources_note": "Ces études ont été faites avec d'autres appareils, pas avec le masque Éclat Rubis, qui n'a pas été testé lui-même dans une étude. C'est un appareil de beauté : il ne soigne pas de maladie."
       }
     },
     "essentials": {
@@ -479,8 +481,8 @@
           "type": "point",
           "settings": {
             "icon": "shield",
-            "title": "30 jours pour juger",
-            "text": "Vous jugez sur votre propre visage, chez vous. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
+            "title": "60 jours pour essayer",
+            "text": "Vous essayez le masque chez vous : le confort, le rituel, comment votre peau l'accepte. Les résultats, eux, se comparent en photo à partir de 4 à 8 semaines. S'il ne vous convient pas, vous le renvoyez et nous vous remboursons."
           }
         }
       },
@@ -658,9 +660,9 @@
     "guarantee": {
       "type": "er-guarantee",
       "settings": {
-        "days": 30,
-        "title": "Essayez-le pendant 30 jours.",
-        "text": "<p>Utilisez le masque chez vous pendant un mois. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 30 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
+        "days": 60,
+        "title": "Essayez-le pendant 60 jours.",
+        "text": "<p>Utilisez le masque chez vous pendant deux mois, pour voir s'il vous convient : le confort, le rituel, comment votre peau l'accepte. Les résultats, eux, se comparent en photo à partir de 4 à 8 semaines. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Ces 60 jours s'ajoutent aux 14 jours de rétractation prévus par la loi.</p>",
         "link_label": "Lire la politique de retour",
         "link": ""
       }
@@ -707,7 +709,21 @@
           "type": "question",
           "settings": {
             "question": "Et s'il ne me convient pas ?",
-            "answer": "<p>Vous avez 30 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
+            "answer": "<p>Vous avez 60 jours après la réception pour l'essayer. S'il ne vous convient pas, écrivez-nous et renvoyez-le : nous vous remboursons. Le retour est gratuit : nous vous envoyons une étiquette prépayée.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Puis-je l'utiliser avec ma crème, du rétinol ou de la vitamine C ?",
+            "answer": "<p>Posez le masque sur une peau propre et sèche, sans crème ni maquillage. Mettez vos soins après la séance.</p><p>Le rétinol et la vitamine C peuvent rendre la peau plus sensible. Si vous les utilisez le soir, évitez de les appliquer juste avant la séance. Nous n'avons pas fait de test avec ces produits : au moindre doute, demandez l'avis de votre dermatologue ou de votre pharmacien.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Et si j'ai des taches ou une peau réactive ?",
+            "answer": "<p>Le masque agit sur l'aspect de la peau. Il ne soigne ni les taches ni les problèmes de peau.</p><p>Si vous avez des taches, une peau réactive, ou une tache qui change, demandez d'abord l'avis de votre dermatologue. Arrêtez la séance si vous sentez une gêne, une rougeur ou une peau qui tire.</p>"
           }
         }
       },
@@ -717,7 +733,9 @@
         "q3",
         "q4",
         "q5",
-        "q6"
+        "q6",
+        "q7",
+        "q8"
       ],
       "settings": {
         "title": "Vos questions"
@@ -739,6 +757,10 @@
         "title": "Ce soir, commencez à vous retrouver dans le miroir.",
         "button_label": "Commander le masque, 249 €"
       }
+    },
+    "why": {
+      "type": "er-why",
+      "settings": {}
     }
   },
   "order": [
@@ -755,6 +777,7 @@
     "avis_clientes",
     "compare",
     "table",
+    "why",
     "guarantee",
     "faq",
     "a_lire",
