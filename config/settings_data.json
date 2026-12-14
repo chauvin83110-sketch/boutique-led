@@ -80,9 +80,11 @@
         "type": "er-noel",
         "settings": {
           "enabled": true,
-          "deadline": "2026-12-08T23:59:59+01:00",
-          "text_long": "Pour une livraison avant Noël, commandez avant le mardi 8 décembre au soir",
-          "text_short": "Livré avant Noël, commandez sous",
+          "deadline": "2026-12-24T23:59:59+01:00",
+          "text_long": "Offre de Noël : -25 % sur votre masque, appliqué automatiquement. Se termine dans",
+          "text_long_de": "Weihnachtsangebot: -25 % auf Ihre Maske, automatisch angewendet. Endet in",
+          "text_short": "Offre de Noël -25 %, fin dans",
+          "text_short_de": "Weihnachten -25 %, endet in",
           "link": ""
         }
       },
@@ -101,7 +103,7 @@
           "legal": "En validant, vous acceptez de recevoir les e-mails d'Éclat Rubis. Vous pouvez vous désinscrire à tout moment.",
           "error_text": "Cette adresse ne fonctionne pas. Vérifiez-la, ou essayez-en une autre.",
           "done_title": "C'est noté, merci",
-          "done_text": "Votre code Noël : NOEL25 (-25 %). Saisissez-le au moment du paiement, il est valable jusqu'au 8 décembre.",
+          "done_text": "Votre code Noël : NOEL25 (-25 %). Saisissez-le au moment du paiement, il est valable jusqu'au 24 décembre.",
           "done_button": "Continuer"
         }
       }
