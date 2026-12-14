@@ -362,6 +362,9 @@
 .er-buy__price { margin: 18px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 .er-buy__price strong { font: 600 30px/1 var(--er-sans); color: var(--er-rubis); font-variant-numeric: tabular-nums; }
 .er-buy__price span { font-size: 14px; color: var(--er-sub); }
+.er-buy__old { font: 500 20px/1 var(--er-sans); color: var(--er-sub); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+.er-buy__pct { font: 600 13px/1 var(--er-sans); color: #fff; background: var(--er-rubis); padding: 5px 9px; border-radius: 999px; }
+.er-buy__old[hidden], .er-buy__pct[hidden] { display: none; }
 
 .er-buy__checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 11px; }
 .er-buy__checks li { display: grid; grid-template-columns: 20px 1fr; gap: 11px; align-items: start; font-size: 15.5px; line-height: 1.4; }

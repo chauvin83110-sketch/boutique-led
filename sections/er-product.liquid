@@ -37,8 +37,20 @@
   assign er_now = 'now' | date: '%s' | plus: 0
   if section.settings.offer_code != blank and section.settings.offer_percent > 0 and er_now < er_end
     assign er_pct = section.settings.offer_percent
+    assign er_left_pct = 100 | minus: er_pct
   endif
   assign display_text = price_text
+  if er_pct > 0
+    assign er_new_price = variant.price | times: er_left_pct | divided_by: 100
+    assign er_new_euros = er_new_price | divided_by: 100
+    assign er_new_rest = er_new_price | modulo: 100
+    if er_new_rest == 0
+      assign display_text = er_new_euros | append: ' €'
+    else
+      assign er_new_rest_text = er_new_rest | prepend: '0' | slice: -2, 2
+      assign display_text = er_new_euros | append: ',' | append: er_new_rest_text | append: ' €'
+    endif
+  endif
 -%}
 <section class="er er-product" data-er-product data-er-pct="{{ er_pct }}" data-er-end="{{ section.settings.offer_deadline | escape }}" data-er-code="{{ section.settings.offer_code | escape }}">
   <div class="er__inner er-product__grid">
@@ -128,7 +140,9 @@
         {%- if er_avatar != blank -%}<p class="er-avatar">{{ er_avatar }}</p>{%- endif -%}
       {%- endif -%}
       <p class="er-buy__price">
+        <s class="er-buy__old" data-er-old {% if er_pct == 0 %}hidden{% endif %}>{{ price_text }}</s>
         <strong data-er-price>{{ display_text }}</strong>
+        <b class="er-buy__pct" data-er-pct-badge {% if er_pct == 0 %}hidden{% endif %}>-{{ er_pct }} %</b>
         <span>{{ section.settings.price_note | escape }}</span>
       </p>
       {%- if section.settings.offer_code != blank -%}
@@ -271,7 +285,9 @@
             var v = variants.find(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); });
             if (!v) return;
             idInput.value = v.id;
-            var shown = fmt(v.price);
+            var shown = fmt(section.erDisc ? section.erDisc(v.price) : v.price);
+            var oldEl = section.querySelector('[data-er-old]');
+            if (oldEl) oldEl.textContent = fmt(v.price);
             if (priceEl) priceEl.textContent = shown;
             if (section.erQuick) section.erQuick(v.price);
             if (btn) { btn.disabled = !v.available; btn.textContent = v.available ? label + ' · ' + shown : {{ 'er.unavailable' | t | json }}; }
@@ -345,6 +361,12 @@
           if (pct && end && Date.now() > end) {
             pct = 0;
             section.querySelectorAll('[data-er-code-box]').forEach(function (n) { n.hidden = true; });
+          }
+          section.erDisc = function (c) { return pct ? Math.round(c * (100 - pct) / 100) : c; };
+          if (!pct) {
+            section.querySelectorAll('[data-er-old],[data-er-pct-badge]').forEach(function (n) { n.hidden = true; });
+            var vr = section.querySelector('[data-er-variants]');
+            if (vr && Date.now() > end) vr.dispatchEvent(new Event('change', { bubbles: true }));
           }
           /* Prix du haut de page : barré + remise tant que l'offre court. */
           section.erQuick = function (cents) {
