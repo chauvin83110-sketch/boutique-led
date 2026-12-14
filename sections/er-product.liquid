@@ -169,7 +169,15 @@
                       <span class="er-variants__card-box">
                         {%- if pv.featured_image -%}{{ pv.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', sizes: '110px', widths: '150, 300', alt: pv.option1 }}{%- endif -%}
                         <span class="er-variants__card-name">{{ pv.option1 | escape }}</span>
-                        <span class="er-variants__card-price">{{ e }} €</span>
+                        {%- if er_pct > 0 -%}
+                          {%- assign er_cn = pv.price | times: er_left_pct | divided_by: 100 -%}
+                          {%- assign er_cn_e = er_cn | divided_by: 100 -%}
+                          {%- assign er_cn_r = er_cn | modulo: 100 -%}
+                          {%- if er_cn_r == 0 -%}{%- assign er_cn_t = er_cn_e | append: ' €' -%}{%- else -%}{%- assign er_cn_rt = er_cn_r | prepend: '0' | slice: -2, 2 -%}{%- assign er_cn_t = er_cn_e | append: ',' | append: er_cn_rt | append: ' €' -%}{%- endif -%}
+                          <span class="er-variants__card-price"><s data-er-card-old>{{ e }} €</s><b data-er-card-new data-base="{{ e }} €">{{ er_cn_t }}</b></span>
+                        {%- else -%}
+                          <span class="er-variants__card-price">{{ e }} €</span>
+                        {%- endif -%}
                       </span>
                     </label>
                   {%- endfor -%}
@@ -361,6 +369,8 @@
           if (pct && end && Date.now() > end) {
             pct = 0;
             section.querySelectorAll('[data-er-code-box]').forEach(function (n) { n.hidden = true; });
+            section.querySelectorAll('[data-er-card-old]').forEach(function (n) { n.remove(); });
+            section.querySelectorAll('[data-er-card-new]').forEach(function (n) { n.textContent = n.dataset.base; });
           }
           section.erDisc = function (c) { return pct ? Math.round(c * (100 - pct) / 100) : c; };
           if (!pct) {
