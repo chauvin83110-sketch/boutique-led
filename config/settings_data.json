@@ -80,7 +80,7 @@
         "type": "er-noel",
         "settings": {
           "enabled": true,
-          "deadline": "2026-12-24T23:59:59+01:00",
+          "end_date": "2026-12-24T23:59:59+01:00",
           "text_long": "Offre de Noël : -25 % sur votre masque, appliqué automatiquement. Se termine dans",
           "text_long_de": "Weihnachtsangebot: -25 % auf Ihre Maske, automatisch angewendet. Endet in",
           "text_short": "Offre de Noël -25 %, fin dans",

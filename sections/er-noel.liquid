@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- if section.settings.enabled -%}
 <a class="er-noel" id="ErNoel" href="{{ section.settings.link | default: '/products/masque-led-lumiere-rouge-visage-et-cou' }}"
-  data-er-noel data-deadline="{{ section.settings.deadline | escape }}" hidden>
+  data-er-noel data-deadline="{{ section.settings.end_date | escape }}" hidden>
   <span class="er-noel__text">
     {%- if request.locale.iso_code == 'de' -%}
       <span class="er-noel__long">{{ section.settings.text_long_de | escape }}</span>
@@ -69,7 +69,7 @@
   "name": "Éclat Rubis : Noël",
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Afficher le bandeau Noël", "default": true },
-    { "type": "text", "id": "deadline", "label": "Fin du compte à rebours (AAAA-MM-JJTHH:MM:SS+01:00)", "default": "2026-12-24T23:59:59+01:00" },
+    { "type": "text", "id": "end_date", "label": "Fin du compte à rebours (AAAA-MM-JJTHH:MM:SS+01:00)", "default": "2026-12-24T23:59:59+01:00" },
     { "type": "text", "id": "text_long", "label": "Texte (ordinateur)", "default": "Offre de Noël : -25 % sur votre masque, appliqué automatiquement. Se termine dans" },
     { "type": "text", "id": "text_short", "label": "Texte (téléphone)", "default": "Offre de Noël -25 %, fin dans" },
     { "type": "text", "id": "text_long_de", "label": "Texte allemand (ordinateur)", "default": "Weihnachtsangebot: -25 % auf Ihre Maske, automatisch angewendet. Endet in" },
