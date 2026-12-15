@@ -781,14 +781,14 @@
   .er-head { padding-top: 10px; }
   .er-head__title, .er-head .er-avatar { display: none; }
   .er .er-head__promise { margin-top: 4px; font-size: clamp(19px, 5.2vw, 22px); line-height: 1.15; }
-  .er-gallery__slide { aspect-ratio: 4 / 3; }
-  .er-gallery__slide--lead img { object-position: center 30%; }
+  .er-gallery__slide { aspect-ratio: 16 / 10; }
+  .er-gallery__slide--lead img { object-position: center 28%; }
   .er-gallery__dots { padding-top: 6px; }
   .er-product__grid { gap: 8px; }
-  .er-buy .er-code { display: none; }
+  .er-buy .er-code, .er-buy > .er-buy__tags { display: none; }
   .er-buy > .er-trust { order: 2; margin-top: 10px; }
   .er-buy__price { margin-top: 0; }
   .er-buy > .er-variants { margin-top: 8px; }
-  .er-variants__card-box img { max-height: 54px; }
+  .er-variants__card-box img { max-height: 40px; }
   .er-variants__group { margin: 0; }
 }
